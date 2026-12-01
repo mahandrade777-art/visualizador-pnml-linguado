@@ -58,10 +58,11 @@
     }
     #controls-panel {
       position: absolute;
-      top: 85px;
+      top: 114px;
       left: 16px;
       width: 330px;
-      max-height: calc(100vh - 105px);
+      max-height: calc(100vh - 132px);
+      transition: top 0.22s ease, max-height 0.22s ease;
       overflow-y: auto;
       background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(12px);
@@ -290,8 +291,8 @@
     /* Rosa dos Ventos Dinâmica */
     #compass-container {
       position: absolute;
-      top: 75px;
-      right: 20px;
+      top: 96px;
+      right: 16px;
       width: 58px;
       height: 58px;
       border-radius: 50%;
@@ -690,6 +691,183 @@
         font-size: 7.2pt !important;
       }
     }
+
+    /* === CONTROLES DE ESCONDER / FECHAR PAINÉIS FLUTUANTES (TELA LIMPA) === */
+    .hud-hidden {
+      display: none !important;
+    }
+    .badge-box {
+      position: relative;
+      padding-right: 36px;
+    }
+    .panel-hide-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      font-size: 9.5pt;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      z-index: 5;
+      padding: 0;
+    }
+    .panel-hide-btn:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #f87171;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+    .controls-desktop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .controls-desktop-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .controls-hide-pill {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .controls-hide-pill:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #f87171;
+      color: #ffffff;
+    }
+    .legend-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .legend-header-row .legend-title {
+      margin-bottom: 0;
+    }
+    .legend-hide-btn {
+      position: static;
+      flex-shrink: 0;
+    }
+    #controls-panel.title-hidden-shift {
+      top: 16px;
+      max-height: calc(100vh - 32px);
+    }
+    #compass-container.datum-hidden-shift {
+      top: 16px;
+    }
+    #compass-hide-btn {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.95);
+      color: #cbd5e1;
+      font-size: 7.5pt;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1002;
+      transition: all 0.18s ease;
+      padding: 0;
+    }
+    #compass-hide-btn:hover {
+      background: #ef4444;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+    #hud-restore-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 1004;
+      pointer-events: auto;
+      max-width: calc(100vw - 32px);
+    }
+    .hud-dock-btn {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e2e8f0;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 7.6pt;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .hud-dock-btn:hover {
+      background: rgba(2, 132, 199, 0.92);
+      border-color: #7dd3fc;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .hud-dock-btn.hud-master-btn {
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #cbd5e1;
+      opacity: 0.82;
+    }
+    .hud-dock-btn.hud-master-btn:hover,
+    .hud-dock-btn.hud-master-btn.clean-active {
+      opacity: 1;
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(2, 132, 199, 0.92);
+    }
+    @media (max-width: 768px) {
+      .controls-desktop-header {
+        display: none !important;
+      }
+      #hud-restore-dock {
+        bottom: 12px;
+        left: 12px;
+        transform: none;
+        justify-content: flex-start;
+      }
+      .hud-dock-btn {
+        padding: 4px 9px;
+        font-size: 7pt;
+      }
+    }
   </style>
 </head>
 <body>
@@ -721,12 +899,14 @@
   <div id="canvas-container"></div>
 
   <div id="top-bar">
-    <div class="badge-box">
+    <div class="badge-box" id="panel-title">
+      <button class="panel-hide-btn" onclick="toggleHudPanel('title')" title="Esconder painel de título" aria-label="Esconder painel de título">✕</button>
       <div class="badge-title">PNML II — Reconstrução Tridimensional WebGL</div>
       <div class="badge-sub">Análise Espaço-Temporal e Modelagem RPAS-LiDAR no PNML II (1957–2023) | Carbono Azul e Plano de Manejo (IFC Araquari)</div>
-      <div id="temporal-badge" style="display: inline-block; background: rgba(56, 189, 248, 0.2); border: 1px solid #38bdf8; color: #38bdf8; border-radius: 4px; padding: 2px 8px; font-size: 7.5pt; font-weight: 700; margin-top: 4px;">📅 Ano Ativo: 2023 (RPAS-LiDAR Univali / GPB / MPF / Terra Brasil)</div>
+      <div id="temporal-badge" style="display: inline-block; background: rgba(56, 189, 248, 0.2); border: 1px solid #38bdf8; color: #38bdf8; border-radius: 4px; padding: 2px 8px; font-size: 7.5pt; font-weight: 700; margin-top: 4px;">📅 Ano Ativo: 2023 (RPAS-LiDAR UNIVALI / GPB / MPF / Terra Brasil)</div>
     </div>
-    <div class="badge-box" style="text-align: right;">
+    <div class="badge-box" id="panel-datum" style="text-align: right;">
+      <button class="panel-hide-btn" onclick="toggleHudPanel('datum')" title="Esconder painel de coordenadas e datum" aria-label="Esconder painel de coordenadas e datum">✕</button>
       <div style="font-weight: 700; color: #f1f5f9; font-size: 9pt;">Canal do Linguado — Baía da Babitonga</div>
       <div class="badge-sub">SIRGAS 2000 / UTM 22S • Datum Vertical Imbituba (hgeoHNOR2020) • RPAS-LiDAR</div>
     </div>
@@ -735,6 +915,7 @@
 
   <!-- Rosa dos Ventos Interativa (aponta para o Norte e rotaciona dinamicamente) -->
   <div id="compass-container" onclick="resetNorth()" title="Clique para alinhar a visão para o Norte">
+    <button id="compass-hide-btn" onclick="event.stopPropagation(); toggleHudPanel('compass')" title="Esconder bússola" aria-label="Esconder bússola">✕</button>
     <div id="compass-dial">
       <div class="compass-label compass-n">N</div>
       <div class="compass-label compass-s">S</div>
@@ -749,6 +930,10 @@
     <div class="mobile-panel-header">
       <span>🗺️ Camadas e Parâmetros 3D</span>
       <button class="mobile-close-btn" onclick="toggleMobilePanel()">✕ Fechar</button>
+    </div>
+    <div class="controls-desktop-header">
+      <span class="controls-desktop-title">🎛️ Camadas e Controles</span>
+      <button class="controls-hide-pill" onclick="toggleHudPanel('controls')" title="Esconder painel de camadas" aria-label="Esconder painel de camadas">✕ Esconder</button>
     </div>
     <!-- 1. Texturas e Camadas de Superfície -->
     <div class="panel-section">
@@ -859,10 +1044,23 @@
 
   <!-- Legenda Dinâmica -->
   <div id="legend-panel">
-    <div class="legend-title" id="leg-title">🛰️ Ortofoto Aérea 2023</div>
+    <div class="legend-header-row">
+      <div class="legend-title" id="leg-title">🛰️ Ortofoto Aérea 2023</div>
+      <button class="panel-hide-btn legend-hide-btn" onclick="toggleHudPanel('legend')" title="Esconder legenda" aria-label="Esconder legenda">✕</button>
+    </div>
     <div id="leg-content">
       <div style="font-size: 7.5pt; color: #cbd5e1;">Mosaico fotogramétrico RGB com resolução de 1 metro. Destaque das copas florestais e franjas de maré.</div>
     </div>
+  </div>
+
+  <!-- Barra Discreta de Restauração de Painéis e Modo Tela Limpa -->
+  <div id="hud-restore-dock" aria-label="Controles de visibilidade dos painéis">
+    <button id="btn-hud-master" class="hud-dock-btn hud-master-btn" onclick="toggleAllHudPanels()" title="Ocultar ou mostrar todos os painéis (Atalho: H)">👁️ Tela Limpa</button>
+    <button id="restore-title" class="hud-dock-btn hud-hidden" onclick="toggleHudPanel('title', false)">+ 🏷️ Título</button>
+    <button id="restore-datum" class="hud-dock-btn hud-hidden" onclick="toggleHudPanel('datum', false)">+ 📍 Datum</button>
+    <button id="restore-controls" class="hud-dock-btn hud-hidden" onclick="toggleHudPanel('controls', false)">+ 🎛️ Camadas</button>
+    <button id="restore-legend" class="hud-dock-btn hud-hidden" onclick="toggleHudPanel('legend', false)">+ 🗺️ Legenda</button>
+    <button id="restore-compass" class="hud-dock-btn hud-hidden" onclick="toggleHudPanel('compass', false)">+ 🧭 Bússola</button>
   </div>
 
     <!-- Tooltip Flutuante no Hover da Nuvem 3D -->
@@ -5404,6 +5602,64 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
         openPlotModal(p);
       }
     }
+
+    // === GERENCIADOR DE VISIBILIDADE DOS PAINÉIS FLUTUANTES (INDIVIDUAL + TELA LIMPA) ===
+    const HUD_PANELS = {
+      title:    { el: 'panel-title',      restore: 'restore-title' },
+      datum:    { el: 'panel-datum',      restore: 'restore-datum' },
+      controls: { el: 'controls-panel',   restore: 'restore-controls' },
+      legend:   { el: 'legend-panel',     restore: 'restore-legend' },
+      compass:  { el: 'compass-container', restore: 'restore-compass' }
+    };
+    const hudHiddenState = { title: false, datum: false, controls: false, legend: false, compass: false };
+    let cleanViewActive = false;
+
+    function syncHudLayout() {
+      const ctrl = document.getElementById('controls-panel');
+      if (ctrl) ctrl.classList.toggle('title-hidden-shift', hudHiddenState.title);
+      const comp = document.getElementById('compass-container');
+      if (comp) comp.classList.toggle('datum-hidden-shift', hudHiddenState.datum);
+
+      const allHidden = Object.values(hudHiddenState).every(Boolean);
+      cleanViewActive = allHidden;
+      const masterBtn = document.getElementById('btn-hud-master');
+      if (masterBtn) {
+        masterBtn.innerText = allHidden ? '👁️ Mostrar Painéis' : '👁️ Tela Limpa';
+        masterBtn.classList.toggle('clean-active', allHidden);
+      }
+      const quickNav = document.getElementById('mobile-quick-nav');
+      if (quickNav) quickNav.classList.toggle('hud-hidden', allHidden);
+    }
+
+    function toggleHudPanel(key, forceHide) {
+      const cfg = HUD_PANELS[key];
+      if (!cfg) return;
+      const el = document.getElementById(cfg.el);
+      const rBtn = document.getElementById(cfg.restore);
+      if (!el) return;
+      const nextHidden = (typeof forceHide === 'boolean') ? forceHide : !hudHiddenState[key];
+      hudHiddenState[key] = nextHidden;
+      el.classList.toggle('hud-hidden', nextHidden);
+      if (rBtn) rBtn.classList.toggle('hud-hidden', !nextHidden);
+      syncHudLayout();
+    }
+
+    function toggleAllHudPanels() {
+      const hideAll = !cleanViewActive;
+      Object.keys(HUD_PANELS).forEach(k => toggleHudPanel(k, hideAll));
+      if (hideAll) {
+        if (typeof closePlotModal === 'function') closePlotModal();
+        if (typeof closePhysicalParamsTable === 'function') closePhysicalParamsTable();
+      }
+    }
+
+    // Atalho de teclado 'H' para alternar Tela Limpa (sem interferir em campos de texto)
+    document.addEventListener('keydown', function(ev) {
+      if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
+      if (ev.key === 'h' || ev.key === 'H') {
+        toggleAllHudPanels();
+      }
+    });
 
   </script>
 
