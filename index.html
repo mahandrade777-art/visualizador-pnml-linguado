@@ -890,7 +890,7 @@
 
   <!-- Controles Rápidos de Zoom e Modo Touch para Celular -->
   <div id="mobile-quick-nav">
-    <button id="touch-mode-btn" class="quick-nav-btn mode-active-btn" onpointerdown="toggleTouchMode(event)" title="Alternar entre Mover o Terreno e Girar em 3D">✋</button>
+    <button id="touch-mode-btn" class="quick-nav-btn" onpointerdown="toggleTouchMode(event)" title="Modo atual: Girar 3D (clique para alternar para Arraste para navegar)">🔄</button>
     <button class="quick-nav-btn" onpointerdown="handleQuickZoom(event, 0.65)" title="Aproximar Zoom (Mais Detalhes)">➕</button>
     <button class="quick-nav-btn" onpointerdown="handleQuickZoom(event, 1.45)" title="Afastar Zoom (Visão Geral)">➖</button>
     <button class="quick-nav-btn" onpointerdown="handleQuickZoom(event, null, 'panoramic')" title="Centralizar Ilha do Parque">🎯</button>
@@ -2376,13 +2376,13 @@ THREE.OrbitControls = function ( object, domElement ) {
 	//
 
 	var scope = this;
-	this.touchMode = 'pan'; // 'pan' (mover terreno) ou 'rotate' (girar 3D)
+	this.touchMode = 'rotate'; // 'rotate' (girar 3D, padrão) ou 'pan' (arraste para navegar)
 
 	var changeEvent = { type: 'change' };
 	var startEvent = { type: 'start' };
 	var endEvent = { type: 'end' };
 
-	var STATE = { NONE: - 1, ROTATE: 0, DOLLY: 1, PAN: 2, TOUCH_ROTATE: 3, TOUCH_DOLLY_PAN: 4 };
+	var STATE = { NONE: - 1, ROTATE: 0, DOLLY: 1, PAN: 2, TOUCH_ROTATE: 3, TOUCH_DOLLY_PAN: 4, TOUCH_PAN: 5 };
 
 	var state = STATE.NONE;
 
@@ -2812,6 +2812,16 @@ THREE.OrbitControls = function ( object, domElement ) {
 
 	}
 
+	function handleTouchStartPan( event ) {
+
+		if ( scope.enablePan ) {
+
+			panStart.set( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
+
+		}
+
+	}
+
 	function handleTouchStartDollyPan( event ) {
 
 		if ( scope.enableZoom ) {
@@ -2851,6 +2861,24 @@ THREE.OrbitControls = function ( object, domElement ) {
 		rotateStart.copy( rotateEnd );
 
 		scope.update();
+
+	}
+
+	function handleTouchMovePan( event ) {
+
+		if ( scope.enablePan ) {
+
+			panEnd.set( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
+
+			panDelta.subVectors( panEnd, panStart ).multiplyScalar( scope.panSpeed );
+
+			pan( panDelta.x, panDelta.y );
+
+			panStart.copy( panEnd );
+
+			scope.update();
+
+		}
 
 	}
 
@@ -2910,7 +2938,7 @@ THREE.OrbitControls = function ( object, domElement ) {
 
 			case scope.mouseButtons.LEFT:
 
-				if ( event.ctrlKey || event.metaKey || event.shiftKey ) {		//
+				if ( scope.touchMode === 'pan' || event.ctrlKey || event.metaKey || event.shiftKey ) {		//
 
 					if ( scope.enablePan === false ) return;
 
@@ -2944,13 +2972,25 @@ THREE.OrbitControls = function ( object, domElement ) {
 
 			case scope.mouseButtons.RIGHT:
 
-				if ( scope.enablePan === false ) return;
+				if ( scope.touchMode === 'pan' ) {
 
-				scope.screenSpacePanning = event.shiftKey;		//
+					if ( scope.enableRotate === false ) return;
 
-				handleMouseDownPan( event );
+					handleMouseDownRotate( event );
 
-				state = STATE.PAN;
+					state = STATE.ROTATE;
+
+				} else {
+
+					if ( scope.enablePan === false ) return;
+
+					scope.screenSpacePanning = event.shiftKey;		//
+
+					handleMouseDownPan( event );
+
+					state = STATE.PAN;
+
+				}
 
 				break;
 
@@ -3858,8 +3898,8 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
     // Calibração Profissional Touch (Navegação Suave e Sem Erros de Zoom)
     const isTouchMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 768);
     
-    // No celular, inicia por padrão no modo 'pan' (Mover Terreno com 1 dedo)
-    controls.touchMode = isTouchMobile ? 'pan' : 'rotate';
+    // Inicia por padrão no modo 'rotate' (Girar 3D) tanto no desktop quanto no celular
+    controls.touchMode = 'rotate';
     controls.rotateSpeed = isTouchMobile ? 0.22 : 0.65;
     controls.zoomSpeed = isTouchMobile ? 0.50 : 0.85;
     controls.panSpeed = isTouchMobile ? 0.85 : 0.80;
@@ -5315,19 +5355,19 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
             <div style="font-size: 7.5pt; color: #fef08a; font-weight: 600;">${p.conama_enquadramento}</div>
             <div style="font-size: 6.8pt; color: #cbd5e1; margin-top: 3px; line-height: 1.35;">
               • <strong>Fisionomia Herbácea:</strong> Formação pioneira clímax edáfica primária sobre cordões arenosos sob aspersão salina constante.<br>
-              • <strong>Estrato Arbustivo:</strong> Moitas esparsas em regeneração inicial (H_méd: 0,73 m | H_máx: 1,82 m | P95: 1,34 m; fração de clareiras LiDAR P_gap = 43,70%; LAI = 1,66 m²/m²).
+              • <strong>Estrato Arbustivo:</strong> Moitas esparsas em regeneração inicial (H<sub>méd</sub>: 0,73 m | H<sub>máx</sub>: 1,82 m | P95: 1,34 m; fração de clareiras LiDAR P<sub>gap</sub> = 43,70%; LAI = 1,66 m²/m²).
             </div>
           </div>
           ` : ''}
 
           <div class="modal-sec-header">📐 Arquitetura Vertical (LiDAR)</div>
           <table class="modal-table">
-            <tr><td>Altura Máxima (H_máx):</td><td class="highlight-val">${p.h_max.toFixed(2)} m</td></tr>
-            <tr><td>Altura Média (H_méd):</td><td>${p.h_med.toFixed(2)} m</td></tr>
+            <tr><td>Altura Máxima (H<sub>máx</sub>):</td><td class="highlight-val">${p.h_max.toFixed(2)} m</td></tr>
+            <tr><td>Altura Média (H<sub>méd</sub>):</td><td>${p.h_med.toFixed(2)} m</td></tr>
             <tr><td>Percentis (P50 / P95):</td><td>${p.p50.toFixed(2)} m / ${p.p95.toFixed(2)} m</td></tr>
             <tr><td>Rugosidade Vertical (σH):</td><td>${p.sigma.toFixed(2)} m</td></tr>
             <tr><td>Cobertura de Copas:</td><td class="highlight-green">${(p.cover || 100).toFixed(1)}%</td></tr>
-            <tr><td>Fração de Clareiras (P_gap):</td><td>${(p.gap || 0).toFixed(2)}%</td></tr>
+            <tr><td>Fração de Clareiras (P<sub>gap</sub>):</td><td>${(p.gap || 0).toFixed(2)}%</td></tr>
           </table>
 
           <div class="modal-sec-header">🌿 Atributos Dendrométricos e Biofísicos</div>
@@ -5382,8 +5422,8 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
 
         <div class="modal-sec-header">📐 Métricas Estruturais da Nuvem LiDAR</div>
         <table class="modal-table">
-          <tr><td>Altura Máxima (H_máx):</td><td class="highlight-val">${(p.h_max || 0).toFixed(2)} m</td></tr>
-          <tr><td>Altura Média (H_méd):</td><td>${(p.h_med || 0).toFixed(2)} m</td></tr>
+          <tr><td>Altura Máxima (H<sub>máx</sub>):</td><td class="highlight-val">${(p.h_max || 0).toFixed(2)} m</td></tr>
+          <tr><td>Altura Média (H<sub>méd</sub>):</td><td>${(p.h_med || 0).toFixed(2)} m</td></tr>
           <tr><td>Percentis Verticais:</td><td>P50: ${(p.p50 || 0).toFixed(2)} m | P95: ${(p.p95 || 0).toFixed(2)} m</td></tr>
           <tr><td>Desvio Padrão Alturas (σH):</td><td>${(p.sigma || p.h_sd || 0).toFixed(2)} m</td></tr>
           <tr><td>Cobertura de Copas:</td><td class="highlight-green">${(p.cover || p.cobertura || 100).toFixed(1)}%</td></tr>
@@ -5454,6 +5494,7 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
         if (btn) {
           btn.innerHTML = '🔄';
           btn.classList.remove('mode-active-btn');
+          btn.title = 'Modo atual: Girar 3D (clique para alternar para Arraste para navegar)';
         }
         showMobileToast('Modo: 🔄 Girar 3D (arraste para orbitar)');
       } else {
@@ -5461,6 +5502,7 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
         if (btn) {
           btn.innerHTML = '✋';
           btn.classList.add('mode-active-btn');
+          btn.title = 'Modo atual: Arraste para navegar (clique para alternar para Girar 3D)';
         }
         showMobileToast('Modo: ✋ Mover Terreno (arraste para navegar)');
       }
@@ -5612,7 +5654,7 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
               <div><strong style="color: #fbbf24;">⛰️ Geologia:</strong> ${p.geologia || 'Depósito quaternário'}</div>
               <div><strong style="color: #a78bfa;">🏔️ Geomorfologia:</strong> ${p.geomorfologia || 'Terraço pleistocênico'}</div>
               <div><strong style="color: #34d399;">🌱 Pedologia:</strong> ${p.pedologia || 'Espodossolo / Gleissolo'}</div>
-              ${p.h_max ? `<div><strong style="color: #38bdf8;">🌲 H_máx:</strong> ${p.h_max.toFixed(1)} m | <strong style="color: #4ade80;">AGB:</strong> ${(p.agb || 0).toFixed(1)} Mg/ha</div>` : ''}
+              ${p.h_max ? `<div><strong style="color: #38bdf8;">🌲 H<sub>máx</sub>:</strong> ${p.h_max.toFixed(1)} m | <strong style="color: #4ade80;">AGB:</strong> ${(p.agb || 0).toFixed(1)} Mg/ha</div>` : ''}
             </div>
             <div style="font-size: 7pt; color: #64748b; margin-top: 4px; text-align: right;">(Clique para detalhes completos)</div>
           `;
