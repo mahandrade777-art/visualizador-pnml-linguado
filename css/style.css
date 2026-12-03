@@ -1,0 +1,297 @@
+/* ============================================================================
+   Portal Digital Integrado — Parque Natural Municipal do Linguado II (PNML II)
+   Paleta costeira Baía da Babitonga + padrões responsivos mobile-first
+   ============================================================================ */
+
+:root {
+  --pnml-forest: #1B4332;
+  --pnml-restinga: #2D6A4F;
+  --pnml-estuary: #005F73;
+  --pnml-sand: #E9D8A6;
+  --pnml-bg: #F8FAFC;
+  --pnml-surface: #FFFFFF;
+  --pnml-ink: #0F172A;
+  --pnml-muted: #475569;
+  --pnml-border: #E2E8F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--pnml-bg);
+  color: var(--pnml-ink);
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .font-serif-title {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* Cabeçalho institucional com gradiente inspirado na Baía da Babitonga */
+.hero-header {
+  background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 48%, #005F73 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(233, 216, 166, 0.16), transparent 55%),
+              radial-gradient(circle at 12% 85%, rgba(255, 255, 255, 0.08), transparent 45%);
+  pointer-events: none;
+}
+
+/* Navegação principal por abas (QR Code / Mobile-first friendly) */
+.portal-nav {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pnml-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.tab-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  padding: 0.72rem 1.05rem;
+  border-radius: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pnml-muted);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab-btn:hover {
+  background-color: #EFF6F3;
+  color: var(--pnml-forest);
+}
+
+.tab-btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.scene-chip:focus-visible {
+  outline: 3px solid #0284C7;
+  outline-offset: 2px;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: var(--pnml-forest);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Cards KPI e painéis */
+.kpi-card {
+  background: var(--pnml-surface);
+  border: 1px solid var(--pnml-border);
+  border-radius: 0.95rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.chart-box {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+/* Stage WebGL 80vh + suporte Fullscreen CSS fallback */
+.webgl-stage {
+  height: 80vh;
+  min-height: 520px;
+  max-height: 860px;
+  background: #090E17;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 95, 115, 0.35);
+  position: relative;
+}
+
+.webgl-stage.css-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  border-radius: 0;
+  z-index: 9999;
+}
+
+/* Stage Pannellum 360 */
+.pano-stage {
+  height: 540px;
+  width: 100%;
+  background: #0B1320;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Customização limpa dos hotspots informativos do Pannellum */
+.pnml-hotspot {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(0, 95, 115, 0.92);
+  border: 2px solid #E9D8A6;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.pnml-hotspot:hover {
+  transform: scale(1.15);
+  background: #1B4332;
+}
+
+div.pnml-hotspot-tooltip span {
+  visibility: hidden;
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #F8FAFC;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 1px solid #E9D8A6;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.pnml-hotspot:hover span,
+.pnml-hotspot:focus span,
+.pnml-hotspot.active span {
+  visibility: visible;
+}
+
+/* Modal <dialog> nativo para leitura da Dissertação */
+dialog.pdf-dialog {
+  width: min(94vw, 1120px);
+  height: 88vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--pnml-border);
+  border-radius: 1rem;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.45);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+dialog.pdf-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Botões utilitários */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--pnml-forest);
+  color: #FFFFFF;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--pnml-restinga);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #FFFFFF;
+  color: var(--pnml-estuary);
+  padding: 0.58rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #CBD5E1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--pnml-estuary);
+  background-color: #F0F9FF;
+}
+
+.scene-chip.active {
+  background-color: var(--pnml-estuary);
+  color: #FFFFFF;
+  border-color: var(--pnml-estuary);
+}
+
+@media (max-width: 768px) {
+  .webgl-stage {
+    height: 70vh;
+    min-height: 430px;
+  }
+  .pano-stage {
+    height: 390px;
+  }
+  .chart-box {
+    height: 250px;
+  }
+}

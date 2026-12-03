@@ -5333,13 +5333,13 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
         const relTarget = p.link_360 || p.link_foto;
         if (relTarget && !relTarget.startsWith('http')) {
           if (window.location.protocol === 'file:') {
-            targetUrl = window.location.pathname.includes('/360/') ? ('../' + relTarget.replace(/^\//, '')) : relTarget;
+            targetUrl = (window.location.pathname.includes('/360/') || window.location.pathname.includes('/webgl/')) ? ('../' + relTarget.replace(/^\//, '')) : relTarget;
           } else {
             const origin = window.location.origin;
             const path = window.location.pathname;
             if (path.includes('visualizador-pnml-linguado')) {
               targetUrl = origin + '/visualizador-pnml-linguado/' + relTarget.replace(/^\//, '');
-            } else if (path.includes('/360/')) {
+            } else if (path.includes('/360/') || path.includes('/webgl/')) {
               targetUrl = '../' + relTarget.replace(/^\//, '');
             } else {
               targetUrl = relTarget;
