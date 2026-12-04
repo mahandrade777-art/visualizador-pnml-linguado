@@ -35,9 +35,11 @@ h1, h2, h3, .font-serif-title {
   font-family: 'Merriweather', Georgia, serif;
 }
 
-/* Cabeçalho institucional com gradiente inspirado na Baía da Babitonga */
+/* Cabeçalho institucional com foto aérea sutil da Ilha do Linguado + gradiente Baía da Babitonga */
 .hero-header {
-  background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 48%, #005F73 100%);
+  background:
+    linear-gradient(135deg, rgba(27, 67, 50, 0.86) 0%, rgba(45, 106, 79, 0.80) 48%, rgba(0, 95, 115, 0.86) 100%),
+    url('../assets/og_preview_pnml2.jpg') center 42% / cover no-repeat;
   position: relative;
   overflow: hidden;
 }

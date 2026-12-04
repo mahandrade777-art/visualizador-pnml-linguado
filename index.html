@@ -113,6 +113,54 @@
     <!-- ==================================================================== -->
     <section id="panel-visao-geral" role="tabpanel" aria-labelledby="tab-visao-geral" class="tab-panel space-y-8">
 
+      <!-- Vitrine Visual de Abertura: Foto Aérea Panorâmica + Vídeo 3D do Parque -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <figure class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 min-h-[260px] sm:min-h-[320px] flex flex-col justify-end group">
+          <img src="media/album/full/01_drone_panorama_ilha_linguado.jpg"
+            alt="Vista aérea panorâmica do Parque Natural Municipal do Linguado II e Canal do Linguado na Baía da Babitonga"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" aria-hidden="true"></div>
+          <figcaption class="relative z-10 p-4 sm:p-5 text-white">
+            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E9D8A6] text-[#1B4332]">
+              Vista Aérea Oficial • PNML II (176,27 ha)
+            </span>
+            <h2 class="mt-1.5 text-base sm:text-xl font-bold text-white leading-snug">
+              Ilha do Linguado — Mosaico de Restinga Arbórea, Manguezal e Apicum na Baía da Babitonga
+            </h2>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" onclick="switchTab('modelo-3d', true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#1B4332] hover:bg-[#2D6A4F] border border-white/25 text-white cursor-pointer">
+                🌐 Explorar Modelo 3D 4K
+              </button>
+              <button type="button" onclick="switchTab('tour-360', true)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#005F73] hover:bg-cyan-700 border border-white/25 text-white cursor-pointer">
+                📸 Entrar no Tour 360°
+              </button>
+              <button type="button" onclick="switchTab('album-fotos', true)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white cursor-pointer">
+                🚁 Álbum (24 Fotos)
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+          <div class="relative aspect-video lg:flex-1 bg-black">
+            <video controls muted loop playsinline preload="metadata" poster="media/videos/poster_orto_3d_2023.jpg"
+              class="w-full h-full object-cover">
+              <source src="media/videos/Video_3D_PNML_II_2023_Ortomosaico_LiDAR_web.mp4" type="video/mp4" />
+              Seu navegador não suporta vídeo HTML5.
+            </video>
+          </div>
+          <div class="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#005F73]">Sobrevoo 3D RPAS-LiDAR (2023)</div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Relevo e Dossel Florestal do Parque</div>
+            </div>
+            <button type="button" onclick="switchTab('modelo-3d', true)" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[#1B4332] hover:border-[#1B4332] cursor-pointer">
+              + Vídeos
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Cards KPI Principais -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <article class="kpi-card border-l-4 border-l-[#1B4332]">
@@ -340,6 +388,9 @@
               </a>
               <a href="assets/logos/qr_portal_pnml2.svg" download class="px-3 py-2 rounded-lg text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white">
                 ⬇ QR Code Vetorial (SVG)
+              </a>
+              <a href="mailto:matheusholowka@hotmail.com?subject=Contato%20%E2%80%94%20Portal%20PNML%20II" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-[#E9D8A6]">
+                ✉️ matheusholowka@hotmail.com
               </a>
             </div>
           </div>
@@ -801,7 +852,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs flex flex-col md:flex-row justify-between gap-4 items-start md:items-center">
       <div>
         <strong class="text-white text-sm">Portal Digital Integrado — Parque Natural Municipal do Linguado II (PNML II)</strong><br />
-        Autor: Matheus Andrade Holowka • PPGTA / IFC – Campus Araquari • Balneário Barra do Sul (SC)<br />
+        Autor: Matheus Andrade Holowka • Contato: <a href="mailto:matheusholowka@hotmail.com" class="text-[#E9D8A6] underline hover:text-white">matheusholowka@hotmail.com</a> • PPGTA / IFC – Campus Araquari • Balneário Barra do Sul (SC)<br />
         <span class="text-slate-400">Referencial Geodésico: SIRGAS 2000 / UTM 22S (EPSG:31982) • hgeoHNOR2020</span>
       </div>
       <div class="institutional-badge py-2 px-3">
