@@ -1,5 +1,316 @@
 [
   {
+    "id": "quadro-1-flora",
+    "code": "Quadro 1",
+    "title": "Quadro 1 – Composição florística do PNML II: espécies registradas nas parcelas de campo, flora ameaçada de extinção e táxons comuns da Floresta de Restinga e Manguezal de Balneário Barra do Sul (SC)",
+    "shortTitle": "Composição florística do PNML II: espécies registradas nas parcelas de campo, flora ameaçada de extinção e táxons comuns da Floresta de Restinga e Manguezal de Balneário Barra do Sul (SC)",
+    "category": "flora",
+    "categoryLabel": "Flora Ameaçada, Campo & Restinga (SC)",
+    "headers": [
+      "Ambiente / Hábito",
+      "Espécie (Nome Científico)",
+      "Nome Popular",
+      "Status / Relevância Ecológica",
+      "Registro / Fonte"
+    ],
+    "rows": [
+      [
+        "Manguezal (Arbórea)",
+        "Laguncularia racemosa",
+        "Mangue-branco",
+        "Espécie típica estruturante de manguezal (APP)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Manguezal (Arbórea)",
+        "Rhizophora mangle",
+        "Mangue-vermelho",
+        "Espécie típica estruturante de manguezal (APP)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Manguezal (Arbórea)",
+        "Avicennia schaueriana",
+        "Mangue-preto",
+        "Espécie típica estruturante de manguezal (APP)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Spartina alterniflora",
+        "Capim-do-mangue / Praturá",
+        "Marisma estabilizadora entremarés (CONAMA 261/1999)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Spartina densiflora",
+        "Capim-marinho / Espartina",
+        "Marisma de transição hipersalina (CONAMA 261/1999)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Acrostichum aureum",
+        "Samambaia-do-mangue",
+        "Pteridófita indicadora de transição restinga–manguezal",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Talipariti pernambucense (= Hibiscus tiliaceus)",
+        "Algodoeiro-da-praia",
+        "Arbórea/arbusto típico de borda estuarina (CONAMA 261)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Juncus acutus",
+        "Junco-espinho",
+        "Halófita estruturante de apicum e marisma superior",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Schoenoplectus californicus",
+        "Junco-gigante",
+        "Macrófita de zonas alagáveis e brejos salobros",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Myrsine parvifolia",
+        "Capororoca",
+        "Transição restinga–manguezal e restinga arbustiva",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Telmatoblechnum serrulatum",
+        "Samambaia-do-brejo",
+        "Pteridófita de restinga paludosa e bordas úmidas",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Apicum / Ecótono",
+        "Annona glabra",
+        "Cortiça / Araticum-do-brejo",
+        "Espécie indicadora de transição (CONAMA 261/1999)",
+        "Flora comum regional (Restinga SC; Balneário Barra do Sul)"
+      ],
+      [
+        "Arbusto (Restinga)",
+        "Pleroma urvilleanum (= Tibouchina urvilleana)",
+        "Orelha-de-onça / Quaresmeira",
+        "Melastomatácea pioneira/secundária de restinga",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Herbácea (Sub-bosque)",
+        "Heliconia farinosa",
+        "Caeté / Bico-de-papagaio",
+        "Herbácea nativa de sub-bosque úmido conservado",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Herbácea (Brejo/Borda)",
+        "Cladium mariscus",
+        "Carqueja-do-brejo",
+        "Ciperácea de depressões arenosas úmidas de restinga",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Liana (Restinga/Ecótono)",
+        "Dalbergia spp. (incl. D. ecastaphyllum)",
+        "Rabo-de-bugio",
+        "Fabácea escandente típica de borda de mangue e restinga",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Billbergia alfonsi-joannis",
+        "Bromélia-poço-de-jacó",
+        "Ameaçada — VU em SC (CONSEMA nº 51/2014); endêmica",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Aechmea blumenavii",
+        "Bromélia / Gravatá",
+        "Endêmica de SC / Mata Atlântica; relevância regional",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Nidularium innocentii",
+        "Bromélia-ninho",
+        "Epífita/terrícola nativa de interior de restinga sombreada",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Aechmea gamosepala",
+        "Bromélia-fósforo / Gravatá",
+        "Epífita nativa de restinga arbórea e FOD Terras Baixas",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Terrícola (Bromeliaceae)",
+        "Bromelia antiacantha",
+        "Bananinha-do-mato / Caraguatá",
+        "Terrícola formadora de touceiras densas em restinga",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Aechmea ornata",
+        "Bromélia / Gravatá",
+        "Epífita/terrícola nativa de formações costeiras de SC",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Vriesea friburgensis",
+        "Bromélia / Gravatá",
+        "Epífita nativa bioindicadora de umidade no dossel",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Epífita (Bromeliaceae)",
+        "Vriesea gigantea",
+        "Bromélia-gigante / Gravatá",
+        "Epífita tanque estruturante de dossel maduro",
+        "Flora comum regional / Fotolivro PNML II (Restinga SC)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Ocotea odorifera",
+        "Canela-sassafrás",
+        "Ameaçada — EN (Portaria MMA nº 148/2022; CONSEMA 51/2014)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Ocotea catharinensis",
+        "Canela-preta",
+        "Ameaçada — CR em SC (CONSEMA 51/2014) e VU (MMA 148/2022)",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Calophyllum brasiliense",
+        "Olandi / Guanandi",
+        "Ameaçada — CR em SC (CONSEMA 51/2014); estruturante",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea / Palmeira",
+        "Euterpe edulis",
+        "Palmito-juçara",
+        "Ameaçada — VU (Portaria MMA nº 148/2022); espécie-chave",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Feto Arborescente",
+        "Cyathea atrovirens",
+        "Samambaiaçu",
+        "Bioindicadora de sub-bosque úmido; proteção normativa",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Ocotea pulchella",
+        "Canela-do-brejo",
+        "Laurácea estruturante de Restinga Arbórea madura",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Clusia criuva",
+        "Mangue-de-formiga",
+        "Espécie-chave de restinga arenosa e borda florestal",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Schinus terebinthifolia",
+        "Aroeira-vermelha",
+        "Secundária inicial/média comum em bordas de restinga",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Guapira opposita",
+        "Maria-mole",
+        "Nictaginácea típica e frequente da restinga catarinense",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Fragmento)",
+        "Ficus cestrifolia",
+        "Figueira-da-folha-miúda",
+        "Morácea zoocórica de grande porte no dossel costeiro",
+        "Levantamento de campo (parcelas PNML II)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Tapirira guianensis",
+        "Cupiúva",
+        "Dominante comum em Restinga Arbórea de Barra do Sul",
+        "Flora comum regional (IFFSC; Restinga SC; Inventários locais)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Alchornea triplinervia",
+        "Tanheiro / Tapiá",
+        "Estruturante zoocórica frequente no dossel de restinga",
+        "Flora comum regional (IFFSC; Restinga SC; Inventários locais)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Cecropia pachystachya",
+        "Embaúba",
+        "Pioneira comum em clareiras naturais e bordas de restinga",
+        "Flora comum regional (Restinga SC; Fotolivro PNML II)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Nectandra oppositifolia",
+        "Canela-ferrugem",
+        "Laurácea frequente na Floresta de Restinga/Terras Baixas",
+        "Flora comum regional (IFFSC; Inventários Barra do Sul)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Cryptocarya aschersoniana",
+        "Canela-fogo",
+        "Laurácea comum de estágio médio-avançado em Barra do Sul",
+        "Flora comum regional (IFFSC; Inventários Barra do Sul)"
+      ],
+      [
+        "Arbórea / Palmeira",
+        "Syagrus romanzoffiana",
+        "Jerivá",
+        "Palmeira nativa estruturante e atrativa à avifauna",
+        "Flora comum regional (Restinga SC; Fotolivro PNML II)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Pera glabrata",
+        "Seca-ligeiro / Tabocuva",
+        "Espécie comum de restinga sobre solos arenosos de SC",
+        "Flora comum regional (IFFSC; Restinga SC; Inventários locais)"
+      ],
+      [
+        "Arbórea (Comum Regional)",
+        "Psidium cattleianum",
+        "Araçazeiro / Araçá",
+        "Mirtácea comum em sub-bosque e transição de restinga",
+        "Flora comum regional (Restinga SC; IFFSC)"
+      ]
+    ]
+  },
+  {
     "id": "tabela-1",
     "code": "Tabela 1",
     "title": "Tabela 1 – Especificações técnicas das bases aerofotogramétricas e altimétricas utilizadas na série histórica (1957–2023)",

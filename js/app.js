@@ -1,7 +1,7 @@
 /* ============================================================================
-   Portal Digital Integrado — PNML II (JavaScript Modular)
-   6 Abas WAI-ARIA, 4 Gráficos Chart.js (v9), WebGL Lazy, Pannellum 360°,
-   Álbum Público (Lightbox), 18 Pranchas Cartográficas & 23 Tabelas c/ CSV
+   Portal Digital Integrado — PNML II (JavaScript Modular • v10)
+   6 Abas WAI-ARIA, 4 Gráficos Chart.js (v10), WebGL Lazy, Pannellum 360°,
+   Álbum Público (Lightbox), 18 Pranchas Cartográficas & 24 Quadros/Tabelas CSV
    ============================================================================ */
 
 'use strict';
@@ -839,6 +839,19 @@ function setTableFilter(cat) {
   renderDissertacaoTables();
 }
 
+function openFloraTable() {
+  state.tblFilter = 'flora';
+  document.querySelectorAll('[data-tbl-filter]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tblFilter === 'flora');
+  });
+  switchTab('acervo-cientifico', true);
+  renderDissertacaoTables();
+  const box = document.getElementById('tabelas-cientificas-box');
+  if (box) {
+    setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  }
+}
+
 function renderDissertacaoTables() {
   const container = document.getElementById('tabelas-list');
   if (!container || !state.tabelasData) return;
@@ -933,7 +946,7 @@ function openDissertacaoModal() {
   if (typeof dlg.showModal === 'function') {
     dlg.showModal();
   } else {
-    window.open('docs/Dissertacao_Mestrado_PNML_II_1957_2023_v9_final.pdf', '_blank', 'noopener');
+    window.open('docs/Dissertacao_Mestrado_PNML_II_1957_2023_v10_final.pdf', '_blank', 'noopener');
   }
 }
 

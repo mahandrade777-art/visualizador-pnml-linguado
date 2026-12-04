@@ -6,6 +6,8 @@ Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / U
 - 🔗 **Portal Público ao Vivo (GitHub Pages):** https://pnml2.github.io/
 - 🌐 **Atalho direto para o Modelo 3D WebGL (4K + Outline):** https://pnml2.github.io/webgl/Visualizador_3D_Dossel_e_Terreno.html
 - 📸 **Atalho direto para o Álbum 360° Completo:** https://pnml2.github.io/360/index.html
+- 🌿 **Guia de Flora da Restinga de SC (UFSC):** https://restingasc.com/
+- 🗺️ **SIBBS — DSA/PMMA Balneário Barra do Sul:** https://www.arcgis.com/apps/instant/basic/index.html?appid=30928ab254c240f8b256e91e1354ac98
 
 ---
 
@@ -35,9 +37,9 @@ Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / U
 ├── data/
 │   ├── album_fotos.json                       # Catálogo de fotos curadas
 │   ├── figuras_dissertacao.json               # Catálogo das 18 pranchas 2023
-│   └── dissertacao_tabelas.json               # 23 tabelas científicas auditadas (Tabela 1–22 + A.1)
+│   └── dissertacao_tabelas.json               # Quadro 1 (Flora, 42 táxons) + 23 tabelas auditadas (Tabela 1–22 + A.1)
 ├── 360/                                       # Tour Pannellum completo (27 panorâmicas + miniaturas + trajetória 3D)
-├── docs/                                      # Fotolivro PDF, Dissertação v9 PDF e GeoPackages (.gpkg)
+├── docs/                                      # Fotolivro PDF, Dissertação v10 PDF (185 f.) e GeoPackages (.gpkg)
 └── README.md
 ```
 
