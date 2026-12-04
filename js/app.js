@@ -963,6 +963,13 @@ function closeDissertacaoModal() {
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
 
+  const heroVid = document.getElementById('hero-video-3d');
+  if (heroVid) {
+    heroVid.muted = true;
+    heroVid.loop = true;
+    heroVid.play().catch(() => {});
+  }
+
   const dlg = document.getElementById('dissertacao-dialog');
   if (dlg) {
     dlg.addEventListener('click', (e) => {
