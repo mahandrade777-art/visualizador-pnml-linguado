@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PNML II — Observatório Geoespacial 3D, Flora, Carbono Azul e Plano de Manejo</title>
+  <link rel="icon" type="image/png" href="assets/logos/favicon_pnml2.png" />
+  <link rel="apple-touch-icon" href="assets/logos/favicon_pnml2.png" />
   <meta name="description" content="Portal Público Integrado do Parque Natural Municipal do Linguado II (Balneário Barra do Sul, SC): Modelo 3D RPAS-LiDAR 4K, Vídeos 3D (2023), Tour Virtual 360°, Flora Ameaçada, Mapas, Quadro Florístico + 23 Tabelas Científicas e Fotolivro." />
 
   <!-- Open Graph / Compartilhamento Público (WhatsApp, Redes Sociais & QR Code) -->
@@ -39,22 +41,31 @@
   <header class="hero-header text-white shadow-lg">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="flex-1">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#E9D8A6]">
-              Observatório Digital Público • Decreto Municipal nº 2.015/2024
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-black/20 border border-white/15 text-slate-100">
-              Balneário Barra do Sul • Baía da Babitonga (SC)
-            </span>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 flex-1">
+          <!-- Símbolo Oficial do PNML II -->
+          <div class="self-start sm:self-center shrink-0 bg-white rounded-2xl p-2 sm:p-2.5 shadow-xl ring-2 ring-white/35">
+            <img src="assets/logos/logo_pnml2.png"
+              alt="Símbolo do Parque Natural Municipal do Linguado II — Santa Catarina, Brasil"
+              class="h-20 sm:h-24 lg:h-28 w-auto object-contain block" />
           </div>
 
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
-            Parque Natural Municipal do Linguado II (PNML II)
-          </h1>
-          <p class="mt-2 text-sm sm:text-base text-slate-100/95 max-w-3xl font-medium">
-            Observatório Geoespacial 3D, Dinâmica da Paisagem (1957–2023), Carbono Azul e Subsídios ao Plano de Manejo
-          </p>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#E9D8A6]">
+                Observatório Digital Público • Decreto Municipal nº 2.015/2024
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-black/20 border border-white/15 text-slate-100">
+                Balneário Barra do Sul • Baía da Babitonga (SC)
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
+              Parque Natural Municipal do Linguado II (PNML II)
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-100/95 max-w-3xl font-medium">
+              Observatório Geoespacial 3D, Dinâmica da Paisagem (1957–2023), Carbono Azul e Subsídios ao Plano de Manejo
+            </p>
+          </div>
         </div>
 
         <!-- Selo Institucional Claro (IFC + SEMMAM) com contraste garantido -->
@@ -1035,10 +1046,15 @@
   <!-- ====================================================================== -->
   <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs flex flex-col md:flex-row justify-between gap-4 items-start md:items-center">
-      <div>
-        <strong class="text-white text-sm">Portal Digital Integrado — Parque Natural Municipal do Linguado II (PNML II)</strong><br />
-        Autor: Matheus Andrade Holowka • Contato: <a href="mailto:matheusholowka@hotmail.com" class="text-[#E9D8A6] underline hover:text-white">matheusholowka@hotmail.com</a> • PPGTA / IFC – Campus Araquari • Balneário Barra do Sul (SC)<br />
-        <span class="text-slate-400">Referencial Geodésico: SIRGAS 2000 / UTM 22S (EPSG:31982) • hgeoHNOR2020</span>
+      <div class="flex items-center gap-3.5">
+        <div class="bg-white rounded-xl p-1.5 shadow shrink-0">
+          <img src="assets/logos/logo_pnml2.png" alt="Símbolo PNML II" class="h-12 w-auto object-contain block" />
+        </div>
+        <div>
+          <strong class="text-white text-sm">Portal Digital Integrado — Parque Natural Municipal do Linguado II (PNML II)</strong><br />
+          Autor: Matheus Andrade Holowka • Contato: <a href="mailto:matheusholowka@hotmail.com" class="text-[#E9D8A6] underline hover:text-white">matheusholowka@hotmail.com</a> • PPGTA / IFC – Campus Araquari • Balneário Barra do Sul (SC)<br />
+          <span class="text-slate-400">Referencial Geodésico: SIRGAS 2000 / UTM 22S (EPSG:31982) • hgeoHNOR2020</span>
+        </div>
       </div>
       <div class="institutional-badge py-2 px-3">
         <img src="assets/logos/logo_ifc.png" alt="Logo Instituto Federal Catarinense" class="h-10 w-auto object-contain" />

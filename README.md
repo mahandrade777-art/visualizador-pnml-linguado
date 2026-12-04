@@ -24,6 +24,8 @@ Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / U
 ├── assets/
 │   ├── og_preview_pnml2.jpg                   # Capa Open Graph / WhatsApp
 │   └── logos/
+│       ├── logo_pnml2.png                     # Símbolo oficial do Parque Natural Municipal do Linguado II
+│       ├── favicon_pnml2.png                  # Favicon do portal
 │       ├── logo_ifc.png                       # Logomarca oficial do Instituto Federal Catarinense
 │       ├── logo_semmam.png                    # Logomarca oficial da SEMMAM Balneário Barra do Sul
 │       └── qr_portal_pnml2.{png,svg}          # QR Code oficial para Fotolivro e sinalização
