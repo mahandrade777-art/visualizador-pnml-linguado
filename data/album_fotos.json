@@ -1,0 +1,218 @@
+[
+  {
+    "id": "01_drone_panorama_ilha_linguado",
+    "category": "drone",
+    "title": "Panorama Aéreo Integral da Ilha e Canal do Linguado",
+    "caption": "Sobrevoo em alta altitude evidenciando os 176,27 ha do PNML II, o cordão perimetral de manguezal e a matriz da Baía da Babitonga.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/01_drone_panorama_ilha_linguado.jpg",
+    "thumb": "media/album/thumbs/01_drone_panorama_ilha_linguado.jpg"
+  },
+  {
+    "id": "02_drone_canal_vila_antenor",
+    "category": "drone",
+    "title": "Canal do Linguado, Orla Noroeste e Vila Antenor",
+    "caption": "Setor noroeste articulando a interface estuarina (ZPE), a ocupação consolidada da Vila Antenor (ZOCF — 1,20 ha) e a floresta arbórea contínua.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/02_drone_canal_vila_antenor.jpg",
+    "thumb": "media/album/thumbs/02_drone_canal_vila_antenor.jpg"
+  },
+  {
+    "id": "03_drone_br280_borda_florestal",
+    "category": "drone",
+    "title": "Rodovia BR-280 e Zona de Uso Especial (ZUE)",
+    "caption": "Trecho sobre o aterramento histórico do Canal do Linguado (1907–1935) margeado pela floresta de proteção da Zona de Intangibilidade.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/03_drone_br280_borda_florestal.jpg",
+    "thumb": "media/album/thumbs/03_drone_br280_borda_florestal.jpg"
+  },
+  {
+    "id": "04_drone_cordao_manguezal_baia",
+    "category": "drone",
+    "title": "Cordão Perimetral de Manguezal na Enseada Estuarina",
+    "caption": "Bosque de franja (14,08 ha totais no PNML II) responsável pelo pico de 264,98 Mg C/ha de Carbono Azul.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/04_drone_cordao_manguezal_baia.jpg",
+    "thumb": "media/album/thumbs/04_drone_cordao_manguezal_baia.jpg"
+  },
+  {
+    "id": "05_drone_apicum_transicao_mare",
+    "category": "drone",
+    "title": "Transição Ecotonal Manguezal–Apicum em Maré Baixa",
+    "caption": "Gradiente de planície hipersalina supramareal (>40 PSU) e sedimentos anóxicos protegidos na Zona de Preservação Entremarés (ZPE).",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/05_drone_apicum_transicao_mare.jpg",
+    "thumb": "media/album/thumbs/05_drone_apicum_transicao_mare.jpg"
+  },
+  {
+    "id": "06_drone_planicie_restinga_apicum",
+    "category": "drone",
+    "title": "Mosaico Planície Herbácea, Apicum e Canal",
+    "caption": "Conectividade longitudinal entre planícies de apicum, restinga herbácea (62,81 ha) e bosques insulares de transição.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/06_drone_planicie_restinga_apicum.jpg",
+    "thumb": "media/album/thumbs/06_drone_planicie_restinga_apicum.jpg"
+  },
+  {
+    "id": "07_drone_dossel_climax_morro_sul",
+    "category": "drone",
+    "title": "Dossel de Restinga Arbórea Clímax e Sinuosidade de Copas",
+    "caption": "Maciço coalescido (86,40% em estágios Avançado e Primário c/ Emergentes), com rugosidade estrutural elevada captada no RPAS-LiDAR.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/07_drone_dossel_climax_morro_sul.jpg",
+    "thumb": "media/album/thumbs/07_drone_dossel_climax_morro_sul.jpg"
+  },
+  {
+    "id": "08_drone_meandro_setor_sudeste",
+    "category": "drone",
+    "title": "Setor Sudeste: Enseada Estuarina e Restinga Arbórea",
+    "caption": "Fronteira sul da ilha combinando braço de maré protegido e núcleo florestal contínuo.",
+    "credit": "Acervo RPAS / PNML II (DJI)",
+    "src": "media/album/full/08_drone_meandro_setor_sudeste.jpg",
+    "thumb": "media/album/thumbs/08_drone_meandro_setor_sudeste.jpg"
+  },
+  {
+    "id": "09_drone_horizonte_restinga_primaria",
+    "category": "drone",
+    "title": "Horizonte do Dossel Emergente da Restinga Arbórea",
+    "caption": "Vista obliqua sobre o dossel fechado da Zona de Intangibilidade (ZI — 86,43 ha).",
+    "credit": "Sandro / Expedição PNML II (DJI)",
+    "src": "media/album/full/09_drone_horizonte_restinga_primaria.jpg",
+    "thumb": "media/album/thumbs/09_drone_horizonte_restinga_primaria.jpg"
+  },
+  {
+    "id": "10_fauna_guara_eudocimus_ruber",
+    "category": "fauna",
+    "title": "Guará-vermelho (Eudocimus ruber) em Forrageamento",
+    "caption": "Espécie-bandeira ameaçada registrada nas planícies lodosas do Canal do Linguado, bioindicadora da qualidade trófica estuarina.",
+    "credit": "Biól. Everton da Rocha (Nikon P1000)",
+    "src": "media/album/full/10_fauna_guara_eudocimus_ruber.jpg",
+    "thumb": "media/album/thumbs/10_fauna_guara_eudocimus_ruber.jpg"
+  },
+  {
+    "id": "11_fauna_guara_empoleirado_mangue",
+    "category": "fauna",
+    "title": "Guará-vermelho (Eudocimus ruber) no Dossel de Mangue",
+    "caption": "Uso simultâneo do bosque de manguezal como sítio de pouso/abrigo e dos bancos lodosos para alimentação.",
+    "credit": "Biól. Everton da Rocha (Nikon P1000)",
+    "src": "media/album/full/11_fauna_guara_empoleirado_mangue.jpg",
+    "thumb": "media/album/thumbs/11_fauna_guara_empoleirado_mangue.jpg"
+  },
+  {
+    "id": "12_fauna_batuira_charadrius",
+    "category": "fauna",
+    "title": "Batuíra-de-bando (Charadrius semipalmatus)",
+    "caption": "Ave limícola migratória neártica registrada nos baixios arenolodosos da Baía da Babitonga.",
+    "credit": "Biól. Everton da Rocha (Nikon P1000)",
+    "src": "media/album/full/12_fauna_batuira_charadrius.jpg",
+    "thumb": "media/album/thumbs/12_fauna_batuira_charadrius.jpg"
+  },
+  {
+    "id": "13_fauna_gaivotao_larus",
+    "category": "fauna",
+    "title": "Gaivotão (Larus dominicanus)",
+    "caption": "Avifauna costeira associada às águas abrigadas e trapiches do Canal do Linguado.",
+    "credit": "Biól. Everton da Rocha (Nikon P1000)",
+    "src": "media/album/full/13_fauna_gaivotao_larus.jpg",
+    "thumb": "media/album/thumbs/13_fauna_gaivotao_larus.jpg"
+  },
+  {
+    "id": "14_fauna_pernilongo_himantopus",
+    "category": "fauna",
+    "title": "Pernilongo-de-costas-brancas (Himantopus melanurus)",
+    "caption": "Espécie característica de áreas alagadas rasas e margens lênticas protegidas pela ZPE.",
+    "credit": "Biól. Everton da Rocha (Nikon P1000)",
+    "src": "media/album/full/14_fauna_pernilongo_himantopus.jpg",
+    "thumb": "media/album/thumbs/14_fauna_pernilongo_himantopus.jpg"
+  },
+  {
+    "id": "15_fauna_garca_azul_egretta",
+    "category": "fauna",
+    "title": "Garça-azul (Egretta caerulea) no Estuário",
+    "caption": "Predadora de pequenos peixes e crustáceos sobre os canais de maré ao redor da Ilha do Linguado.",
+    "credit": "Biól. Everton da Rocha (Nikon P1000)",
+    "src": "media/album/full/15_fauna_garca_azul_egretta.jpg",
+    "thumb": "media/album/thumbs/15_fauna_garca_azul_egretta.jpg"
+  },
+  {
+    "id": "16_campo_rizoforos_mangue_vermelho",
+    "category": "ecossistemas",
+    "title": "Rizóforos de Mangue-vermelho (Rhizophora mangle)",
+    "caption": "Sistema radicular aéreo responsável pela dissipação de energia de maré e retenção de 245,00 Mg C/ha nos Gleissolos Tiomórficos.",
+    "credit": "Eduardo / Expedição PNML II",
+    "src": "media/album/full/16_campo_rizoforos_mangue_vermelho.jpg",
+    "thumb": "media/album/thumbs/16_campo_rizoforos_mangue_vermelho.jpg"
+  },
+  {
+    "id": "17_campo_dossel_interior_epifitas",
+    "category": "ecossistemas",
+    "title": "Sub-bosque e Epífitas Vasculares da Restinga Primária",
+    "caption": "Estrutura vertical multiestratificada e epifitismo característicos dos estágios Avançado e Primário pela Resolução CONAMA nº 417/2009.",
+    "credit": "Biól. Everton da Rocha",
+    "src": "media/album/full/17_campo_dossel_interior_epifitas.jpg",
+    "thumb": "media/album/thumbs/17_campo_dossel_interior_epifitas.jpg"
+  },
+  {
+    "id": "18_campo_inventario_florestal_dossel",
+    "category": "ecossistemas",
+    "title": "Vistoria Fitossociológica em Floresta Densa de Restinga",
+    "caption": "Levantamento de campo e aferição dendrométrica no interior do maciço florestal.",
+    "credit": "Eduardo / Expedição PNML II",
+    "src": "media/album/full/18_campo_inventario_florestal_dossel.jpg",
+    "thumb": "media/album/thumbs/18_campo_inventario_florestal_dossel.jpg"
+  },
+  {
+    "id": "19_campo_marisma_spartina_canal",
+    "category": "ecossistemas",
+    "title": "Marisma Estuarina (Spartina alterniflora) e Mangue",
+    "caption": "Cordão halofítico pioneiro que estabiliza as margens contra erosão e precede a colonização arbórea de manguezal.",
+    "credit": "Sandro / Expedição PNML II",
+    "src": "media/album/full/19_campo_marisma_spartina_canal.jpg",
+    "thumb": "media/album/thumbs/19_campo_marisma_spartina_canal.jpg"
+  },
+  {
+    "id": "20_campo_pegada_mastofauna_lodo",
+    "category": "ecossistemas",
+    "title": "Registro de Pegada de Mastofauna em Substrato Lodoso",
+    "caption": "Indício de uso do hábitat entremarés pela fauna silvestre, documentado com escala métrica durante a expedição.",
+    "credit": "Rodrigo / Expedição PNML II",
+    "src": "media/album/full/20_campo_pegada_mastofauna_lodo.jpg",
+    "thumb": "media/album/thumbs/20_campo_pegada_mastofauna_lodo.jpg"
+  },
+  {
+    "id": "21_360_little_planet_manguezal_ilha",
+    "category": "arte360",
+    "title": "Perspectiva Esférica (Little Planet) — Interior Florestal",
+    "caption": "Projeção estereográfica 360° registrando o fechamento integral de copas e a estratificação vertical da Restinga.",
+    "credit": "Acervo 360° / Fotolivro PNML II",
+    "src": "media/album/full/21_360_little_planet_manguezal_ilha.jpg",
+    "thumb": "media/album/thumbs/21_360_little_planet_manguezal_ilha.jpg"
+  },
+  {
+    "id": "22_360_tunel_dossel_restinga",
+    "category": "arte360",
+    "title": "Túnel Vegetal 360° — Pteridófitas e Sub-bosque",
+    "caption": "Imersão geométrica na micro-topografia e diversidade de sub-bosque das Macro-Parcelas florestais.",
+    "credit": "Acervo 360° / Fotolivro PNML II",
+    "src": "media/album/full/22_360_tunel_dossel_restinga.jpg",
+    "thumb": "media/album/thumbs/22_360_tunel_dossel_restinga.jpg"
+  },
+  {
+    "id": "23_360_little_planet_expedicao_canal",
+    "category": "arte360",
+    "title": "Perspectiva Little Planet — Jerivá (Syagrus) e Dossel",
+    "caption": "Composição hemisférica destacando palmeiras emergentes típicas da Floresta Ombrófila Densa de Terras Baixas e Restingas.",
+    "credit": "Acervo 360° / Fotolivro PNML II",
+    "src": "media/album/full/23_360_little_planet_expedicao_canal.jpg",
+    "thumb": "media/album/thumbs/23_360_little_planet_expedicao_canal.jpg"
+  },
+  {
+    "id": "24_360_panorama_180_canal_linguado",
+    "category": "arte360",
+    "title": "Panorama Amplo 180° — Apicum, Manguezal e Baía",
+    "caption": "Transição horizontal contínua entre a planície entremarés exposta e o bosque estuarino do Canal do Linguado.",
+    "credit": "Acervo 360° / Fotolivro PNML II",
+    "src": "media/album/full/24_360_panorama_180_canal_linguado.jpg",
+    "thumb": "media/album/thumbs/24_360_panorama_180_canal_linguado.jpg"
+  }
+]

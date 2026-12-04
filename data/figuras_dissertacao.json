@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fig_01_geologia",
+    "category": "mapas",
+    "title": "Figura 1 — Mapa Geológico do PNML II",
+    "caption": "Unidades geológicas costeiras quaternárias (planícies aluvio-marinhas e cordões holocênicos; base DSA/CPRM).",
+    "src": "media/figuras/fig_01_geologia.jpg",
+    "thumb": "media/figuras/thumbs/fig_01_geologia.jpg"
+  },
+  {
+    "id": "fig_02_geomorfologia",
+    "category": "mapas",
+    "title": "Figura 2 — Mapa Geomorfológico do PNML II",
+    "caption": "Compartimentos geomorfológicos: planície de maré/estuarina, terraços arenosos e morrote cristalino.",
+    "src": "media/figuras/fig_02_geomorfologia.jpg",
+    "thumb": "media/figuras/thumbs/fig_02_geomorfologia.jpg"
+  },
+  {
+    "id": "fig_03_pedologia",
+    "category": "mapas",
+    "title": "Figura 3 — Mapa Pedológico do PNML II",
+    "caption": "Distribuição de Espodossolos Ferrocárbicos/Hidromórficos e Gleissolos Tiomórficos anóxicos (reservatório principal de Carbono Azul).",
+    "src": "media/figuras/fig_03_pedologia.jpg",
+    "thumb": "media/figuras/thumbs/fig_03_pedologia.jpg"
+  },
+  {
+    "id": "fig_04_delineamento",
+    "category": "mapas",
+    "title": "Figura 4 — Delineamento Amostral Multiescalar (MP-A..D e 30 Sub-parcelas)",
+    "caption": "Posicionamento das 4 Macro-Parcelas Virtuais (600 m²) e 30 sub-parcelas ABA (200 m²) sobre o mosaico ecossistêmico.",
+    "src": "media/figuras/fig_04_delineamento.jpg",
+    "thumb": "media/figuras/thumbs/fig_04_delineamento.jpg"
+  },
+  {
+    "id": "fig_06_serie_1957_2023",
+    "category": "mapas",
+    "title": "Figura 6 — Dinâmica Multitemporal das 4 Macroclasses (1957–2023)",
+    "caption": "Painel comparativo de 66 anos (1957 DSG, 1978 SPU, 2012 ALS e 2023 RPAS-LiDAR) sob grade geodésica padronizada.",
+    "src": "media/figuras/fig_06_serie_1957_2023.jpg",
+    "thumb": "media/figuras/thumbs/fig_06_serie_1957_2023.jpg"
+  },
+  {
+    "id": "fig_10_cobertura_2023",
+    "category": "mapas",
+    "title": "Figura 10 — Mapa Consolidado de Cobertura Vegetal (2023)",
+    "caption": "Classificação pós-estratificada (OA_w = 94,14%; K̂ = 0,9128): Restinga Arbórea 77,49 ha, Herbácea 62,81 ha, Apicum 21,89 ha e Manguezal 14,08 ha.",
+    "src": "media/figuras/fig_10_cobertura_2023.jpg",
+    "thumb": "media/figuras/thumbs/fig_10_cobertura_2023.jpg"
+  },
+  {
+    "id": "fig_17_conama417",
+    "category": "mapas",
+    "title": "Figura 17 — Estágios Sucessionais CONAMA nº 417/2009 (Restinga Arbórea)",
+    "caption": "Mapeamento contínuo calibrado ao IFFSC/SC: 86,40% (66,95 ha) em Estágio Avançado ou Vegetação Primária c/ Emergentes.",
+    "src": "media/figuras/fig_17_conama417.jpg",
+    "thumb": "media/figuras/thumbs/fig_17_conama417.jpg"
+  },
+  {
+    "id": "fig_23_zoneamento_6zonas",
+    "category": "mapas",
+    "title": "Figura 23 — Proposta de Zoneamento Ambiental em 6 Zonas (SNUC)",
+    "caption": "Partição topológica exata 1:1.000 (Δ = 0,000000 m² em 176,27 ha): ZI (86,43 ha), ZPE (81,44 ha), ZUE, ZRA, ZOCF e ZSCA.",
+    "src": "media/figuras/fig_23_zoneamento_6zonas.jpg",
+    "thumb": "media/figuras/thumbs/fig_23_zoneamento_6zonas.jpg"
+  },
+  {
+    "id": "fig_nuvem_01_caixas",
+    "category": "nuvens3d",
+    "title": "Figura 14 — Caixas Axonométricas 3D das Nuvens RPAS-LiDAR (.las reais)",
+    "caption": "Extratos 3D de alta densidade (~900–1.100 pts/m²) nas Macro-Parcelas MP-A (Restinga Clímax), MP-B (Manguezal), MP-C (Apicum) e MP-D (Herbácea).",
+    "src": "media/figuras/fig_nuvem_01_caixas.jpg",
+    "thumb": "media/figuras/thumbs/fig_nuvem_01_caixas.jpg"
+  },
+  {
+    "id": "fig_nuvem_02_voxels",
+    "category": "nuvens3d",
+    "title": "Figura 15 — Voxelização 3D de Densidade Foliar (LAD e G3D-SDI)",
+    "caption": "Distribuição volumétrica da área foliar em voxels 1×1×1 m, evidenciando o adensamento estuarino (LAD = 1,69 m²/m³) na MP-B.",
+    "src": "media/figuras/fig_nuvem_02_voxels.jpg",
+    "thumb": "media/figuras/thumbs/fig_nuvem_02_voxels.jpg"
+  },
+  {
+    "id": "fig_nuvem_03_tomografia",
+    "category": "nuvens3d",
+    "title": "Figura 16 — Tomografia Explodida dos Estratos CONAMA nº 417/2009 (MP-A)",
+    "caption": "Separação vertical explícita de Solo/Serrapilheira, Herbáceo, Sub-bosque, Dossel Arbóreo e Árvores Emergentes (H_máx = 17,46 m na MP-A / 21,40 m na nuvem).",
+    "src": "media/figuras/fig_nuvem_03_tomografia.jpg",
+    "thumb": "media/figuras/thumbs/fig_nuvem_03_tomografia.jpg"
+  },
+  {
+    "id": "fig_nuvem_04_transecto",
+    "category": "nuvens3d",
+    "title": "Figura 20 — Corredor 3D de Nuvem LiDAR do Transecto Ecotonal A–A' (250 m)",
+    "caption": "Transição contínua manguezal–apicum–restinga herbácea–restinga arbórea com MDT hgeoHNOR2020 e cota crítica de maré (0,80 m).",
+    "src": "media/figuras/fig_nuvem_04_transecto.jpg",
+    "thumb": "media/figuras/thumbs/fig_nuvem_04_transecto.jpg"
+  },
+  {
+    "id": "fig_nuvem_05_manto",
+    "category": "nuvens3d",
+    "title": "Figura 24 — Confronto de Resolução LiDAR: ALS (2012) vs. RPAS (2023)",
+    "caption": "Demonstração visual do Efeito Manto no ALS aerotransportado (~1–2 pts/m²) frente ao detalhamento intracopa do RPAS-LiDAR (~900+ pts/m²).",
+    "src": "media/figuras/fig_nuvem_05_manto.jpg",
+    "thumb": "media/figuras/thumbs/fig_nuvem_05_manto.jpg"
+  },
+  {
+    "id": "fig_graf_01_areas",
+    "category": "graficos",
+    "title": "Evolução Secular da Cobertura Vegetal (1957–2023)",
+    "caption": "Tendências espaciais das quatro classes funcionais em 66 anos: expansão arbórea (+32,21%) e estabilização do manguezal pós-1978.",
+    "src": "media/figuras/fig_graf_01_areas.jpg",
+    "thumb": "media/figuras/thumbs/fig_graf_01_areas.jpg"
+  },
+  {
+    "id": "fig_graf_02_coalescencia",
+    "category": "graficos",
+    "title": "Métricas de Coalescência Florestal (1957–2023)",
+    "caption": "Redução de 134 manchas (1978) para 14 manchas (2023), com aumento do tamanho médio (MPS) de 0,45 ha para 5,53 ha.",
+    "src": "media/figuras/fig_graf_02_coalescencia.jpg",
+    "thumb": "media/figuras/thumbs/fig_graf_02_coalescencia.jpg"
+  },
+  {
+    "id": "fig_graf_03_vertical",
+    "category": "graficos",
+    "title": "Arquitetura Vertical e Perfis de Altura (RPAS-LiDAR 2023)",
+    "caption": "Comparativo de métricas percentis, LAI, LAD e rugosidade estrutural entre fitofisionomias.",
+    "src": "media/figuras/fig_graf_03_vertical.jpg",
+    "thumb": "media/figuras/thumbs/fig_graf_03_vertical.jpg"
+  },
+  {
+    "id": "fig_graf_04_carbono",
+    "category": "graficos",
+    "title": "Evolução do Estoque de Carbono Aéreo e CO₂e (1957–2023)",
+    "caption": "Acúmulo líquido de biomassa arbórea acima do solo e equivalente atmosférico mitigado na ilha.",
+    "src": "media/figuras/fig_graf_04_carbono.jpg",
+    "thumb": "media/figuras/thumbs/fig_graf_04_carbono.jpg"
+  },
+  {
+    "id": "fig_graf_05_transecto_250m",
+    "category": "graficos",
+    "title": "Perfil Biométrico 2D Integrado — Transecto A–A' (250 m)",
+    "caption": "Seção longitudinal associando cota topográfica hgeoHNOR2020, dossel LiDAR, salinidade edáfica e transição sucessional.",
+    "src": "media/figuras/fig_graf_05_transecto_250m.jpg",
+    "thumb": "media/figuras/thumbs/fig_graf_05_transecto_250m.jpg"
+  }
+]

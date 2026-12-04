@@ -51,6 +51,18 @@ h1, h2, h3, .font-serif-title {
   pointer-events: none;
 }
 
+/* Selo claro para contraste máximo das logos IFC (texto preto) e SEMMAM */
+.institutional-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+}
+
 /* Navegação principal por abas (QR Code / Mobile-first friendly) */
 .portal-nav {
   background: rgba(255, 255, 255, 0.96);
@@ -63,7 +75,7 @@ h1, h2, h3, .font-serif-title {
 
 .tab-scroll {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -76,11 +88,11 @@ h1, h2, h3, .font-serif-title {
 .tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   white-space: nowrap;
-  padding: 0.72rem 1.05rem;
+  padding: 0.68rem 0.95rem;
   border-radius: 0.65rem;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--pnml-muted);
   border: 1px solid transparent;
@@ -97,7 +109,8 @@ h1, h2, h3, .font-serif-title {
 .tab-btn:focus-visible,
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
-.scene-chip:focus-visible {
+.scene-chip:focus-visible,
+.filter-chip:focus-visible {
   outline: 3px solid #0284C7;
   outline-offset: 2px;
 }
@@ -213,6 +226,30 @@ div.pnml-hotspot-tooltip span {
   visibility: visible;
 }
 
+/* Chips de filtro */
+.filter-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--pnml-estuary);
+  color: var(--pnml-estuary);
+}
+
+.filter-chip.active {
+  background-color: var(--pnml-estuary);
+  border-color: var(--pnml-estuary);
+  color: #FFFFFF;
+}
+
 /* Modal <dialog> nativo para leitura da Dissertação */
 dialog.pdf-dialog {
   width: min(94vw, 1120px);
@@ -227,9 +264,73 @@ dialog.pdf-dialog {
   overflow: hidden;
 }
 
-dialog.pdf-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(4px);
+dialog.pdf-dialog::backdrop,
+dialog.lightbox-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+/* Modal <dialog> Lightbox de Fotos, Mapas e Figuras 3D */
+dialog.lightbox-dialog {
+  width: min(95vw, 1180px);
+  max-height: 92vh;
+  max-width: none;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  background: #0F172A;
+  color: #F8FAFC;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+/* Tabelas científicas responsivas */
+details.table-card > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.table-card > summary::-webkit-details-marker {
+  display: none;
+}
+details.table-card[open] .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.pnml-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--pnml-border);
+  border-radius: 0.75rem;
+}
+
+.pnml-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.pnml-table thead th {
+  background: #F1F5F9;
+  color: #1E293B;
+  font-weight: 700;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid #CBD5E1;
+  white-space: nowrap;
+}
+
+.pnml-table tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #E2E8F0;
+  color: #334155;
+  vertical-align: top;
+}
+
+.pnml-table tbody tr:nth-child(even) {
+  background: #F8FAFC;
+}
+
+.pnml-table tbody tr:hover {
+  background: #EFF6F3;
 }
 
 /* Botões utilitários */

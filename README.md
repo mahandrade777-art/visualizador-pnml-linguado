@@ -3,9 +3,9 @@
 **Observatório Geoespacial 3D, Dinâmica da Paisagem (1957–2023), Carbono Azul e Subsídios ao Plano de Manejo**  
 Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / UTM 22S • EPSG:31982 • hgeoHNOR2020`).
 
-🔗 **Portal ao vivo (GitHub Pages):** https://mahandrade777-art.github.io/visualizador-pnml-linguado/  
-🌐 **Atalho direto para o Modelo 3D WebGL:** https://mahandrade777-art.github.io/visualizador-pnml-linguado/webgl/Visualizador_3D_Dossel_e_Terreno.html  
-📸 **Atalho direto para o Álbum 360°:** https://mahandrade777-art.github.io/visualizador-pnml-linguado/360/index.html
+- 🔗 **Portal Público ao Vivo (GitHub Pages):** https://mahandrade777-art.github.io/visualizador-pnml-linguado/
+- 🌐 **Atalho direto para o Modelo 3D WebGL (4K + Outline):** https://mahandrade777-art.github.io/visualizador-pnml-linguado/webgl/Visualizador_3D_Dossel_e_Terreno.html
+- 📸 **Atalho direto para o Álbum 360° Completo:** https://mahandrade777-art.github.io/visualizador-pnml-linguado/360/index.html
 
 ---
 
@@ -14,21 +14,30 @@ Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / U
 ```text
 /
 ├── .nojekyll                                  # Evita processamento Jekyll no GitHub Pages
-├── index.html                                 # Hub principal integrado (4 abas responsivas + QR Code ready)
+├── index.html                                 # Hub público integrado (6 abas responsivas + logos IFC/SEMMAM + QR Code)
 ├── css/
-│   └── style.css                              # Identidade visual costeira, layout 80vh WebGL, hotspots e modal
+│   └── style.css                              # Identidade visual costeira, WebGL 80vh, lightbox e tabelas científicas
 ├── js/
-│   └── app.js                                 # Abas WAI-ARIA, Chart.js, lazy loading, Pannellum 360° e PDFs
+│   └── app.js                                 # Abas WAI-ARIA, 4 gráficos Chart.js, lazy loading, álbum, tabelas CSV e 360°
+├── assets/
+│   ├── og_preview_pnml2.jpg                   # Capa Open Graph / WhatsApp
+│   └── logos/
+│       ├── logo_ifc.png                       # Logomarca oficial do Instituto Federal Catarinense
+│       ├── logo_semmam.png                    # Logomarca oficial da SEMMAM Balneário Barra do Sul
+│       └── qr_portal_pnml2.{png,svg}          # QR Code oficial para Fotolivro e sinalização
 ├── webgl/
-│   └── Visualizador_3D_Dossel_e_Terreno.html  # Visualizador WebGL 3D (1957–2023, 6 Zonas, Explorador .las)
+│   ├── Visualizador_3D_Dossel_e_Terreno.html  # WebGL 3D Ultra-HD (malha 340×233, Outline ON, 1957–2023, 6 Zonas, .las)
+│   └── textures/ortho2023_hd.jpg              # Ortomosaico RPAS 2023 Ultra-HD 4K (4096×2808)
+├── media/
+│   ├── videos/                                # Vídeos 3D MP4 H.264 (ano-base 2023 corrigido) + clipe de campo + posters
+│   ├── album/{full,thumbs}/                   # Álbum público curado (24 fotos: drone, fauna ameaçada, ecossistemas, 360°)
+│   └── figuras/{,thumbs}/                     # 18 pranchas da dissertação (mapas, nuvens LiDAR 3D e gráficos 2023)
+├── data/
+│   ├── album_fotos.json                       # Catálogo de fotos curadas
+│   ├── figuras_dissertacao.json               # Catálogo das 18 pranchas 2023
+│   └── dissertacao_tabelas.json               # 23 tabelas científicas auditadas (Tabela 1–22 + A.1)
 ├── 360/                                       # Tour Pannellum completo (27 panorâmicas + miniaturas + trajetória 3D)
-├── tour360/                                   # Guia de extensão de panoramas (acervo ativo em ../360/panos/)
-├── docs/
-│   ├── Fotolivro_Canal_do_Linguado_PNML_II.pdf                 # Fotolivro Digital otimizado para web (7,47 MB)
-│   ├── Dissertacao_Mestrado_PNML_II_1957_2023_v9_final.pdf     # Dissertação final completa (180 f., 6,75 MB)
-│   ├── Zoneamento_Ambiental_6Zonas_PNMLII.gpkg                 # Vetores 6 Zonas SNUC (1,05 MB)
-│   └── Zoneamento_Estagios_Sucessionais_CONAMA417_PNMLII.gpkg  # Estágios CONAMA 417 / IFFSC (2,51 MB)
-├── webgl.html / 360.html                      # Redirecionamentos de compatibilidade (QR Codes legados)
+├── docs/                                      # Fotolivro PDF, Dissertação v9 PDF e GeoPackages (.gpkg)
 └── README.md
 ```
 
