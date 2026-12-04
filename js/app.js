@@ -310,7 +310,7 @@ function initTabs() {
 }
 
 function copyPortalLink(btn) {
-  const url = 'https://mahandrade777-art.github.io/visualizador-pnml-linguado/';
+  const url = 'https://pnml2.github.io/';
   const orig = btn.textContent;
   const done = () => {
     btn.textContent = '✓ Link Copiado!';

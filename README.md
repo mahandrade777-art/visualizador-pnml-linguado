@@ -3,9 +3,9 @@
 **Observatório Geoespacial 3D, Dinâmica da Paisagem (1957–2023), Carbono Azul e Subsídios ao Plano de Manejo**  
 Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / UTM 22S • EPSG:31982 • hgeoHNOR2020`).
 
-- 🔗 **Portal Público ao Vivo (GitHub Pages):** https://mahandrade777-art.github.io/visualizador-pnml-linguado/
-- 🌐 **Atalho direto para o Modelo 3D WebGL (4K + Outline):** https://mahandrade777-art.github.io/visualizador-pnml-linguado/webgl/Visualizador_3D_Dossel_e_Terreno.html
-- 📸 **Atalho direto para o Álbum 360° Completo:** https://mahandrade777-art.github.io/visualizador-pnml-linguado/360/index.html
+- 🔗 **Portal Público ao Vivo (GitHub Pages):** https://pnml2.github.io/
+- 🌐 **Atalho direto para o Modelo 3D WebGL (4K + Outline):** https://pnml2.github.io/webgl/Visualizador_3D_Dossel_e_Terreno.html
+- 📸 **Atalho direto para o Álbum 360° Completo:** https://pnml2.github.io/360/index.html
 
 ---
 
