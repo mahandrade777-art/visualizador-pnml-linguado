@@ -36,7 +36,8 @@
   <!-- Estilos Customizados do Portal -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-[#F8FAFC] text-slate-900 antialiased min-h-screen flex flex-col">
+<body id="topo-portal" class="bg-[#F8FAFC] text-slate-900 antialiased min-h-screen flex flex-col">
+  <div id="top-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
 
   <!-- ====================================================================== -->
   <!-- CABEÇALHO INSTITUCIONAL COM LOGOS IFC E SEMMAM                         -->
@@ -62,7 +63,7 @@
               </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
+            <h1 id="topo-heading" tabindex="-1" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight focus:outline-none">
               Parque Natural Municipal do Linguado II (PNML II)
             </h1>
             <p class="mt-2 text-sm sm:text-base text-slate-100/95 max-w-3xl font-medium">
@@ -71,20 +72,36 @@
           </div>
         </div>
 
-        <!-- Selo Institucional Claro (IFC + SEMMAM) com contraste garantido -->
-        <div class="institutional-badge self-start lg:self-center shrink-0" aria-label="Instituições Parceiras: Instituto Federal Catarinense e SEMMAM Balneário Barra do Sul">
-          <img src="assets/logos/logo_ifc.png" alt="Instituto Federal Catarinense (IFC)" class="h-12 sm:h-14 w-auto object-contain" />
+        <!-- Selo Institucional Claro (IFC + SEMMAM clicáveis) com contraste garantido -->
+        <div class="institutional-badge self-start lg:self-center shrink-0">
+          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded-lg p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
+            <img src="assets/logos/logo_ifc.png" alt="" class="h-12 sm:h-14 w-auto object-contain" />
+          </a>
           <div class="w-px h-10 bg-slate-200" aria-hidden="true"></div>
-          <img src="assets/logos/logo_semmam.png" alt="Secretaria de Meio Ambiente de Balneário Barra do Sul (SEMMAM)" class="h-12 sm:h-14 w-auto object-contain" />
+          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="rounded-lg p-0.5 hover:opacity-85 transition" aria-label="Site da SEMMAM">
+            <img src="assets/logos/logo_semmam.png" alt="" class="h-12 sm:h-14 w-auto object-contain" />
+          </a>
         </div>
       </div>
 
-      <div class="mt-5 pt-3 border-t border-white/20 text-xs sm:text-[13px] text-slate-100/90 leading-relaxed">
-        <strong>Mestrado Profissional em Ciências Ambientais</strong> (PPGTA / IFC – Campus Araquari)
-        <span class="mx-1.5 text-[#E9D8A6]">•</span>
-        <strong>Dados RPAS-LiDAR (2023):</strong> UNIVALI / Terra Brasil / MPF / Grupo Pró-Babitonga (GPB)
-        <span class="mx-1.5 text-[#E9D8A6]">•</span>
-        <strong>Gestão Municipal:</strong> Prefeitura de Balneário Barra do Sul / SEMMAM (Decreto Municipal nº 2.015/2024)
+      <div class="mt-5 pt-3 border-t border-white/20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="text-xs sm:text-[13px] text-slate-100/90 leading-relaxed">
+          <strong>Mestrado Profissional em Ciências Ambientais</strong> (PPGTA / IFC – Campus Araquari)
+          <span class="mx-1.5 text-[#E9D8A6]">•</span>
+          <strong>Dados RPAS-LiDAR (2023):</strong> UNIVALI / Terra Brasil / MPF / Grupo Pró-Babitonga (GPB)
+          <span class="mx-1.5 text-[#E9D8A6]">•</span>
+          <strong>Gestão Municipal:</strong> Prefeitura de Balneário Barra do Sul / SEMMAM (Decreto Municipal nº 2.015/2024)
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white hover:text-[#1B4332] border border-white/30 text-white transition">
+            <span aria-hidden="true">🎓</span> Mestrado PPGTA / IFC <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#E9D8A6] hover:bg-white text-[#1B4332] transition">
+            <span aria-hidden="true">🏛️</span> Site da SEMMAM <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -1169,19 +1186,29 @@
         Realização, Pesquisa Científica &amp; Apoio Técnico-Institucional
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-center">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="font-bold text-[#1B4332]">Realização &amp; Pesquisa</div>
-          <div class="text-slate-600 mt-0.5">PPGTA / Instituto Federal Catarinense (IFC – Campus Araquari)</div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between items-center gap-2.5">
+          <div>
+            <div class="font-bold text-[#1B4332]">Realização &amp; Pesquisa</div>
+            <div class="text-slate-600 mt-0.5">PPGTA / Instituto Federal Catarinense (IFC – Campus Araquari)</div>
+          </div>
+          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="btn-primary text-xs py-1.5 px-3 w-full">
+            <span aria-hidden="true">🎓</span> Mestrado PPGTA / IFC <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="font-bold text-[#005F73]">Gestão da Unidade de Conservação</div>
-          <div class="text-slate-600 mt-0.5">Prefeitura de Balneário Barra do Sul / SEMMAM (Decreto nº 2.015/2024)</div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between items-center gap-2.5">
+          <div>
+            <div class="font-bold text-[#005F73]">Gestão da Unidade de Conservação</div>
+            <div class="text-slate-600 mt-0.5">Prefeitura de Balneário Barra do Sul / SEMMAM (Decreto nº 2.015/2024)</div>
+          </div>
+          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="btn-secondary text-xs py-1.5 px-3 w-full">
+            <span aria-hidden="true">🏛️</span> Site da SEMMAM <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
           <div class="font-bold text-[#2D6A4F]">Levantamento RPAS-LiDAR (2023)</div>
           <div class="text-slate-600 mt-0.5">UNIVALI &amp; Terra Brasil Serviços de Engenharia</div>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
           <div class="font-bold text-slate-800">Apoio Socioambiental &amp; Referências</div>
           <div class="text-slate-600 mt-0.5">MPF / Grupo Pró-Babitonga (GPB) • Restinga SC (UFSC)</div>
         </div>
@@ -1192,7 +1219,7 @@
   <!-- ====================================================================== -->
   <!-- RODAPÉ INSTITUCIONAL COM LOGOS IFC E SEMMAM                            -->
   <!-- ====================================================================== -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pb-20 sm:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs flex flex-col md:flex-row justify-between gap-4 items-start md:items-center">
       <div class="flex items-center gap-3.5">
         <div class="bg-white rounded-xl p-1.5 shadow shrink-0">
@@ -1204,13 +1231,25 @@
           <span class="text-slate-400">Referencial Geodésico: SIRGAS 2000 / UTM 22S (EPSG:31982) • hgeoHNOR2020</span>
         </div>
       </div>
-      <div class="institutional-badge py-2 px-3">
-        <img src="assets/logos/logo_ifc.png" alt="Logo Instituto Federal Catarinense" loading="lazy" class="h-10 w-auto object-contain" />
-        <div class="w-px h-8 bg-slate-200" aria-hidden="true"></div>
-        <img src="assets/logos/logo_semmam.png" alt="Logo SEMMAM Balneário Barra do Sul" loading="lazy" class="h-10 w-auto object-contain" />
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="institutional-badge py-2 px-3">
+          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
+            <img src="assets/logos/logo_ifc.png" alt="" loading="lazy" class="h-10 w-auto object-contain" />
+          </a>
+          <div class="w-px h-8 bg-slate-200" aria-hidden="true"></div>
+          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Site da SEMMAM">
+            <img src="assets/logos/logo_semmam.png" alt="" loading="lazy" class="h-10 w-auto object-contain" />
+          </a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Botão Flutuante Voltar ao Início (aparece automaticamente ao rolar a página) -->
+  <a id="back-to-top-btn" href="#topo-portal" class="back-to-top" aria-label="Voltar ao início da página">
+    <span aria-hidden="true">↑</span>
+    <span>Topo</span>
+  </a>
 
   <script src="js/app.js"></script>
 </body>

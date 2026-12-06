@@ -1081,6 +1081,38 @@ function initDialogLightDismissFallback() {
   });
 }
 
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top-btn');
+  const sentinel = document.getElementById('top-sentinel');
+  const heading = document.getElementById('topo-heading');
+  if (!btn) return;
+
+  // Fallback IntersectionObserver quando container scroll-state queries não forem suportadas
+  if (sentinel && typeof IntersectionObserver !== 'undefined' && (!window.CSS || !CSS.supports('container-type', 'scroll-state'))) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        document.documentElement.classList.toggle('scrolled', !entry.isIntersecting);
+      });
+    });
+    observer.observe(sentinel);
+  }
+
+  // Preserva foco acessível caso o botão desapareça no topo (ex: tecla Home/PageUp)
+  btn.addEventListener('focusout', (e) => {
+    if (e.relatedTarget === null && window.scrollY < 40 && heading) {
+      heading.focus({ preventScroll: true });
+    }
+  });
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (heading) {
+      heading.focus({ preventScroll: true });
+    }
+  });
+}
+
 // ============================================================================
 // INICIALIZAÇÃO
 // ============================================================================
@@ -1089,6 +1121,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCompareSlider();
   initGlossaryTooltips();
   initDialogLightDismissFallback();
+  initBackToTop();
 
   // Sincroniza dinamicamente o contador de táxons do Quadro 1 a partir do JSON oficial
   loadTabelasCatalogOnce().catch(() => {});
