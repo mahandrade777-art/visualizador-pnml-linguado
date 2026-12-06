@@ -266,10 +266,16 @@ dialog.pdf-dialog {
   overflow: hidden;
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
 dialog.pdf-dialog::backdrop,
 dialog.lightbox-dialog::backdrop {
   background: rgba(15, 23, 42, 0.82);
   backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 /* Modal <dialog> Lightbox de Fotos, Mapas e Figuras 3D */
@@ -384,6 +390,274 @@ details.table-card[open] .chevron-icon {
   background-color: var(--pnml-estuary);
   color: #FFFFFF;
   border-color: var(--pnml-estuary);
+}
+
+/* ============================================================================
+   Comparador Interativo "Antes × Depois" (1957 ↔ 2023) — HTML/CSS/JS Puro
+   ============================================================================ */
+.compare-stage {
+  --compare-pos: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 1072;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--pnml-border);
+  background: #0F172A;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.compare-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.compare-img-before {
+  clip-path: inset(0 calc(100% - var(--compare-pos)) 0 0);
+  z-index: 2;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-pos);
+  width: 3px;
+  background: #FFFFFF;
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.75);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.compare-handle-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: var(--pnml-forest);
+  border: 2.5px solid #FFFFFF;
+  color: #E9D8A6;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.compare-pill {
+  position: absolute;
+  top: 0.75rem;
+  z-index: 4;
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.compare-pill-1957 {
+  left: 0.75rem;
+  background: rgba(15, 23, 42, 0.88);
+  color: #E9D8A6;
+  border: 1px solid rgba(233, 216, 166, 0.5);
+}
+
+.compare-pill-2023 {
+  right: 0.75rem;
+  background: rgba(27, 67, 50, 0.92);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Controle nativo <input type="range"> sobreposto + barra inferior acessível */
+.compare-overlay-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+  touch-action: pan-y;
+}
+
+.compare-stage:has(.compare-overlay-input:focus-visible) {
+  outline: 3px solid #0284C7;
+  outline-offset: 3px;
+}
+
+/* Range slider visível na barra de controle abaixo do mapa (padrão modern-web-guidance) */
+input[type="range"].pnml-range {
+  --slider-track-size: 0.5rem;
+  --slider-thumb-size: 1.35rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #CBD5E1;
+  --slider-fill-color: #1B4332;
+  --slider-thumb-color: #005F73;
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --control-value: attr(value type(<number>), 50);
+  --slider-progress: calc(
+    progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type="range"].pnml-range {
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) /
+      (var(--attr-max) - var(--attr-min)) * 100%
+    );
+  }
+}
+
+input[type="range"].pnml-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+input[type="range"].pnml-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #FFFFFF;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+input[type="range"].pnml-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type="range"].pnml-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"].pnml-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #FFFFFF;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+input[type="range"].pnml-range:focus-visible {
+  outline: 3px solid #0284C7;
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   Tooltips Acessíveis de Glossário Científico (WCAG 1.4.13 — Hover/Focus/Tap/Esc)
+   ============================================================================ */
+.glossary-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.glossary-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0 0.15rem;
+  margin: 0;
+  border: 0;
+  border-bottom: 1.5px dashed var(--pnml-estuary);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: help;
+  border-radius: 0.2rem;
+}
+
+.glossary-term::after {
+  content: "?" / "";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: rgba(0, 95, 115, 0.14);
+  color: var(--pnml-estuary);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.glossary-term:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 2px;
+}
+
+.glossary-tip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(280px, 80vw);
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid #E9D8A6;
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.45);
+  z-index: 50;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  pointer-events: auto;
+}
+
+.glossary-wrap:not(.tip-dismissed):hover .glossary-tip,
+.glossary-wrap:not(.tip-dismissed):focus-within .glossary-tip,
+.glossary-wrap.tip-open .glossary-tip {
+  visibility: visible;
+  opacity: 1;
 }
 
 @media (max-width: 768px) {

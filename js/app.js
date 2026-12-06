@@ -1,7 +1,7 @@
 /* ============================================================================
-   Portal Digital Integrado — PNML II (JavaScript Modular • v10)
-   6 Abas WAI-ARIA, 4 Gráficos Chart.js (v10), WebGL Lazy, Pannellum 360°,
-   Álbum Público (Lightbox), 18 Pranchas Cartográficas & 24 Quadros/Tabelas CSV
+   Portal Digital Integrado — PNML II (JavaScript Modular • v11 Final)
+   6 Abas WAI-ARIA, Comparador 1957↔2023, 4 Gráficos Chart.js (v11), WebGL sob
+   demanda, Pannellum 360°, Glossário Acessível & 25 Quadros/Tabelas CSV
    ============================================================================ */
 
 'use strict';
@@ -224,7 +224,9 @@ const state = {
   figurasData: null,
   figFilter: 'all',
   tabelasData: null,
+  tabelasPromise: null,
   tblFilter: 'all',
+  preferredOpenTableId: null,
   acervoLoaded: false,
   lightboxItems: [],
   lightboxIndex: 0,
@@ -270,8 +272,6 @@ function switchTab(tabId, updateHash = true) {
 
   if (tabId === 'visao-geral' && !state.chartsInited) {
     initCharts();
-  } else if (tabId === 'modelo-3d') {
-    ensureWebGLLoaded();
   } else if (tabId === 'tour-360') {
     ensureTour360Inited();
   } else if (tabId === 'album-fotos') {
@@ -429,7 +429,7 @@ function initCharts() {
     });
   }
 
-  // Gráfico 3: Carbono Azul (Tier 3 Aéreo + Tier 2 Solo)
+  // Gráfico 3: Carbono Azul (Híbrido Tier 2–3 Aéreo + Tier 2 Solo)
   const ctxC = document.getElementById('chart-carbono');
   if (ctxC) {
     new Chart(ctxC, {
@@ -437,8 +437,8 @@ function initCharts() {
       data: {
         labels: PNML_DATA.blueCarbon.labels,
         datasets: [
-          { label: 'Carbono Vegetal Aéreo (Tier 3 — Mg C/ha)', data: PNML_DATA.blueCarbon.agbC, backgroundColor: '#2D6A4F', borderRadius: 3 },
-          { label: 'Carbono Orgânico do Solo até 100 cm (Tier 2 — Mg C/ha)', data: PNML_DATA.blueCarbon.socC, backgroundColor: '#005F73', borderRadius: 3 },
+          { label: 'Carbono Vegetal Aéreo (Híbrido Tier 2–3 — Mg C/ha)', data: PNML_DATA.blueCarbon.agbC, backgroundColor: '#2D6A4F', borderRadius: 3 },
+          { label: 'Carbono Orgânico do Solo 0–100 cm (Tier 2 — Mg C/ha)', data: PNML_DATA.blueCarbon.socC, backgroundColor: '#005F73', borderRadius: 3 },
         ],
       },
       options: {
@@ -458,23 +458,31 @@ function initCharts() {
 }
 
 // ============================================================================
-// 3. MODELO 3D INTERATIVO (WEBGL LAZY LOADING + FULLSCREEN) — ABA 2
+// 3. MODELO 3D INTERATIVO (CAPA LEVE SOB DEMANDA + FULLSCREEN) — ABA 2
 // ============================================================================
-function ensureWebGLLoaded() {
+function loadWebGLNow() {
   const iframe = document.getElementById('webgl-iframe');
-  const overlay = document.getElementById('webgl-placeholder');
+  const cover = document.getElementById('webgl-cover');
+  const loading = document.getElementById('webgl-loading');
   if (!iframe || state.webglLoaded) return;
+
+  if (cover) cover.classList.add('hidden');
+  if (loading) loading.classList.remove('hidden');
+
   iframe.src = iframe.dataset.src;
   state.webglLoaded = true;
   iframe.addEventListener('load', () => {
-    if (overlay) overlay.classList.add('hidden');
+    if (loading) loading.classList.add('hidden');
   }, { once: true });
   setTimeout(() => {
-    if (overlay) overlay.classList.add('hidden');
-  }, 3000);
+    if (loading) loading.classList.add('hidden');
+  }, 4000);
 }
 
 function toggleWebGLFullscreen() {
+  if (!state.webglLoaded) {
+    loadWebGLNow();
+  }
   const stage = document.getElementById('webgl-stage');
   const btn = document.getElementById('btn-webgl-fullscreen');
   if (!stage) return;
@@ -585,8 +593,8 @@ function ensureTour360Inited() {
       },
       scenes: buildPannellumScenes(),
     });
-    state.panoViewer.on('error', (errMsg) => {
-      showTourFallback(`Não foi possível carregar a imagem panorâmica (${errMsg || 'verifique os arquivos em /360/panos/'}).`);
+    state.panoViewer.on('error', () => {
+      showTourFallback('Não foi possível carregar esta cena panorâmica no momento. Utilize o botão abaixo para abrir o álbum 360° em tela cheia.');
     });
     updateFeaturedSceneBanner('344');
   } catch (err) {
@@ -774,25 +782,39 @@ const FIG_BADGES = {
   graficos: { label: 'Gráfico / Perfil', cls: 'bg-amber-700 text-white' },
 };
 
-function ensureAcervoCientificoLoaded() {
-  if (state.acervoLoaded) return;
-  state.acervoLoaded = true;
-
-  fetch('data/figuras_dissertacao.json')
-    .then((r) => r.json())
-    .then((data) => {
-      state.figurasData = data;
-      renderFigurasGrid('all');
-    })
-    .catch(() => {
-      const g = document.getElementById('figuras-grid');
-      if (g) g.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-red-600">Erro ao carregar pranchas da dissertação.</div>';
-    });
-
-  fetch('data/dissertacao_tabelas.json')
+function loadTabelasCatalogOnce() {
+  if (state.tabelasPromise) return state.tabelasPromise;
+  state.tabelasPromise = fetch('data/dissertacao_tabelas.json')
     .then((r) => r.json())
     .then((data) => {
       state.tabelasData = data;
+      const q1 = data.find((t) => t.id === 'quadro-1-flora');
+      const countEl = document.getElementById('quadro1-taxon-count');
+      if (q1 && countEl) {
+        countEl.textContent = String(q1.rows.length);
+      }
+      return data;
+    });
+  return state.tabelasPromise;
+}
+
+function ensureAcervoCientificoLoaded() {
+  if (!state.acervoLoaded) {
+    state.acervoLoaded = true;
+    fetch('data/figuras_dissertacao.json')
+      .then((r) => r.json())
+      .then((data) => {
+        state.figurasData = data;
+        renderFigurasGrid('all');
+      })
+      .catch(() => {
+        const g = document.getElementById('figuras-grid');
+        if (g) g.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-red-600">Erro ao carregar pranchas da dissertação.</div>';
+      });
+  }
+
+  loadTabelasCatalogOnce()
+    .then(() => {
       renderDissertacaoTables();
     })
     .catch(() => {
@@ -833,23 +855,25 @@ function renderFigurasGrid(catFilter) {
 
 function setTableFilter(cat) {
   state.tblFilter = cat || 'all';
+  state.preferredOpenTableId = null;
   document.querySelectorAll('[data-tbl-filter]').forEach((b) => {
     b.classList.toggle('active', b.dataset.tblFilter === state.tblFilter);
   });
   renderDissertacaoTables();
 }
 
-function openFloraTable() {
+function openFloraTable(preferredId = 'quadro-1-flora') {
   state.tblFilter = 'flora';
+  state.preferredOpenTableId = preferredId;
   document.querySelectorAll('[data-tbl-filter]').forEach((b) => {
     b.classList.toggle('active', b.dataset.tblFilter === 'flora');
   });
   switchTab('acervo-cientifico', true);
   renderDissertacaoTables();
-  const box = document.getElementById('tabelas-cientificas-box');
-  if (box) {
-    setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-  }
+  setTimeout(() => {
+    const targetEl = document.getElementById('details-' + preferredId) || document.getElementById('tabelas-cientificas-box');
+    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 140);
 }
 
 function renderDissertacaoTables() {
@@ -870,8 +894,10 @@ function renderDissertacaoTables() {
     return;
   }
 
-  container.innerHTML = filtered.map((t, idx) => `
-    <details class="table-card border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden" ${idx === 0 ? 'open' : ''}>
+  container.innerHTML = filtered.map((t, idx) => {
+    const shouldOpen = state.preferredOpenTableId ? (t.id === state.preferredOpenTableId) : (idx === 0);
+    return `
+    <details id="details-${escapeHtml(t.id)}" class="table-card border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden" ${shouldOpen ? 'open' : ''}>
       <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white hover:bg-slate-50 transition">
         <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
           <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E9D8A6]/60 text-[#1B4332]">${escapeHtml(t.code)}</span>
@@ -881,16 +907,21 @@ function renderDissertacaoTables() {
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="event.preventDefault(); event.stopPropagation(); exportTableCsv('${escapeHtml(t.id)}')"
-            class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[#1B4332] hover:bg-emerald-100">
-            ⬇ CSV
-          </button>
+          <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#1B4332]">CSV</span>
           <span class="chevron-icon text-slate-400 transition-transform text-sm" aria-hidden="true">▾</span>
         </div>
       </summary>
       <div class="p-3 sm:p-4 border-t border-slate-200 bg-white">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-[11px] text-slate-500">Dados auditados — Dissertação v11 Final</span>
+          <button type="button" onclick="exportTableCsv('${escapeHtml(t.id)}')"
+            class="text-[11px] font-semibold px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[#1B4332] hover:bg-emerald-100 cursor-pointer">
+            ⬇ Exportar CSV (${escapeHtml(t.code)})
+          </button>
+        </div>
         <div class="pnml-table-wrap">
           <table class="pnml-table">
+            <caption class="sr-only">${escapeHtml(t.title)}</caption>
             <thead>
               <tr>${t.headers.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr>
             </thead>
@@ -901,7 +932,8 @@ function renderDissertacaoTables() {
         </div>
       </div>
     </details>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function exportTableCsv(tableId) {
@@ -946,7 +978,7 @@ function openDissertacaoModal() {
   if (typeof dlg.showModal === 'function') {
     dlg.showModal();
   } else {
-    window.open('docs/Dissertacao_Mestrado_PNML_II_1957_2023_v10_final.pdf', '_blank', 'noopener');
+    window.open('docs/Dissertacao_Mestrado_PNML_II_1957_2023_v11_final.pdf', '_blank', 'noopener');
   }
 }
 
@@ -958,10 +990,108 @@ function closeDissertacaoModal() {
 }
 
 // ============================================================================
+// 8. COMPARADOR INTERATIVO ANTES × DEPOIS (1957 ↔ 2023) & GLOSSÁRIO ACESSÍVEL
+// ============================================================================
+function setComparePosition(pct) {
+  const val = Math.max(0, Math.min(100, Number(pct)));
+  const stage = document.getElementById('compare-1957-2023');
+  const ov = document.getElementById('compare-slider-overlay');
+  const bar = document.getElementById('compare-slider-bar');
+  const readout = document.getElementById('compare-readout');
+  const valueText = `${val}% 1957 e ${100 - val}% 2023`;
+
+  if (stage) stage.style.setProperty('--compare-pos', `${val}%`);
+  [ov, bar].forEach((input) => {
+    if (!input) return;
+    input.value = String(val);
+    input.setAttribute('aria-valuetext', valueText);
+    input.style.setProperty('--attr-min', input.min || '0');
+    input.style.setProperty('--attr-max', input.max || '100');
+    input.style.setProperty('--control-value', String(val));
+  });
+  if (readout) {
+    readout.textContent = `${val}% 1957 • ${100 - val}% 2023`;
+  }
+}
+
+function initCompareSlider() {
+  const ov = document.getElementById('compare-slider-overlay');
+  const bar = document.getElementById('compare-slider-bar');
+  if (!ov && !bar) return;
+  setComparePosition(50);
+  if (ov) ov.addEventListener('input', () => setComparePosition(ov.value));
+  if (bar) bar.addEventListener('input', () => setComparePosition(bar.value));
+}
+
+function initGlossaryTooltips() {
+  const wraps = Array.from(document.querySelectorAll('.glossary-wrap'));
+  if (!wraps.length) return;
+
+  wraps.forEach((wrap) => {
+    const btn = wrap.querySelector('.glossary-term');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !wrap.classList.contains('tip-open');
+      wraps.forEach((w) => {
+        w.classList.remove('tip-open');
+        w.classList.remove('tip-dismissed');
+      });
+      if (willOpen) wrap.classList.add('tip-open');
+    });
+    wrap.addEventListener('mouseleave', () => wrap.classList.remove('tip-dismissed'));
+    wrap.addEventListener('focusout', () => {
+      wrap.classList.remove('tip-dismissed');
+      wrap.classList.remove('tip-open');
+    });
+  });
+
+  document.addEventListener('click', () => {
+    wraps.forEach((w) => w.classList.remove('tip-open'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      wraps.forEach((w) => {
+        w.classList.remove('tip-open');
+        if (w.matches(':hover, :focus-within')) {
+          w.classList.add('tip-dismissed');
+        }
+      });
+    }
+  });
+}
+
+function initDialogLightDismissFallback() {
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+  document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (!isDialogContent) {
+        dialog.close();
+      }
+    });
+  });
+}
+
+// ============================================================================
 // INICIALIZAÇÃO
 // ============================================================================
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
+  initCompareSlider();
+  initGlossaryTooltips();
+  initDialogLightDismissFallback();
+
+  // Sincroniza dinamicamente o contador de táxons do Quadro 1 a partir do JSON oficial
+  loadTabelasCatalogOnce().catch(() => {});
 
   const heroVid = document.getElementById('hero-video-3d');
   if (heroVid) {
@@ -970,18 +1100,8 @@ document.addEventListener('DOMContentLoaded', () => {
     heroVid.play().catch(() => {});
   }
 
-  const dlg = document.getElementById('dissertacao-dialog');
-  if (dlg) {
-    dlg.addEventListener('click', (e) => {
-      if (e.target === dlg) closeDissertacaoModal();
-    });
-  }
-
   const lb = document.getElementById('media-lightbox');
   if (lb) {
-    lb.addEventListener('click', (e) => {
-      if (e.target === lb) closeLightbox();
-    });
     document.addEventListener('keydown', (e) => {
       if (!lb.open) return;
       if (e.key === 'ArrowRight') stepLightbox(1);

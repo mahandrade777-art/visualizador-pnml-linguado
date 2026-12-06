@@ -5,7 +5,7 @@
     "title": "Quadro 1 – Composição florística do PNML II: espécies registradas nas parcelas de campo, flora ameaçada de extinção e táxons comuns da Floresta de Restinga e Manguezal de Balneário Barra do Sul (SC)",
     "shortTitle": "Composição florística do PNML II: espécies registradas nas parcelas de campo, flora ameaçada de extinção e táxons comuns da Floresta de Restinga e Manguezal de Balneário Barra do Sul (SC)",
     "category": "flora",
-    "categoryLabel": "Flora Ameaçada, Campo & Restinga (SC)",
+    "categoryLabel": "Flora Ameaçada, Campo (n = 2) & Restinga (SC)",
     "headers": [
       "Ambiente / Hábito",
       "Espécie (Nome Científico)",
@@ -307,6 +307,274 @@
         "Araçazeiro / Araçá",
         "Mirtácea comum em sub-bosque e transição de restinga",
         "Flora comum regional (Restinga SC; IFFSC)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Casearia sylvestris",
+        "Chá-de-bugre",
+        "Secundária tardia/generalista (VI = 4,28% nas UAs)",
+        "Parcelas exploratórias (UA 1 e UA 2 — 0,02 ha)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Miconia ligustroides",
+        "Pixirica",
+        "Melastomatácea nativa de restinga (VI = 4,25% nas UAs)",
+        "Parcelas exploratórias (UA 1 e UA 2 — 0,02 ha)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Nectandra sp.",
+        "Canela-do-brejo",
+        "Laurácea nativa de sub-bosque/dossel (VI = 4,31% na UA 2)",
+        "Parcelas exploratórias (UA 2 — 0,02 ha)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Solanum pseudoquina",
+        "Canema",
+        "Solanácea arbórea nativa (VI = 3,08% na UA 2)",
+        "Parcelas exploratórias (UA 2 — 0,02 ha)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Myrsine coriacea",
+        "Capororoca",
+        "Primulácea pioneira de restinga (VI = 2,38% na UA 1)",
+        "Parcelas exploratórias (UA 1 — 0,02 ha)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Ficus luschnathiana",
+        "Figueira-mata-pau",
+        "Morácea nativa zoocórica (VI = 2,14% na UA 2)",
+        "Parcelas exploratórias (UA 2 — 0,02 ha)"
+      ],
+      [
+        "Arbórea (Parcelas n=2)",
+        "Myrcia brasiliensis",
+        "Guamirim",
+        "Mirtácea nativa de restinga arbórea (VI = 2,11% na UA 2)",
+        "Parcelas exploratórias (UA 2 — 0,02 ha)"
+      ]
+    ]
+  },
+  {
+    "id": "quadro-2-fitossociologia",
+    "code": "Quadro 2",
+    "title": "Quadro 2 – Estrutura fitossociológica das 17 espécies arbóreas nativas amostradas nas duas parcelas exploratórias de campo (n = 2; 0,02 ha) no PNML II, ordenadas pelo Valor de Importância (VI)",
+    "shortTitle": "Estrutura fitossociológica das 17 espécies arbóreas nativas amostradas nas duas parcelas exploratórias de campo (n = 2; 0,02 ha) no PNML II, ordenadas pelo Valor de Importância (VI)",
+    "category": "flora",
+    "categoryLabel": "Flora Ameaçada, Campo (n = 2) & Restinga (SC)",
+    "headers": [
+      "Espécie (Nome Científico)",
+      "Nome Popular",
+      "Família",
+      "GE",
+      "N (Fustes)",
+      "DR (%)",
+      "DoR (%)",
+      "FR (%)",
+      "VI (%)"
+    ],
+    "rows": [
+      [
+        "Calophyllum brasiliense",
+        "Olandi",
+        "Calophyllaceae",
+        "C",
+        "5 (5)",
+        "10,00",
+        "36,40",
+        "8,33",
+        "18,24"
+      ],
+      [
+        "Alchornea triplinervia",
+        "Tanheiro",
+        "Euphorbiaceae",
+        "SE",
+        "16 (16)",
+        "32,00",
+        "12,51",
+        "8,33",
+        "17,61"
+      ],
+      [
+        "Syagrus romanzoffiana",
+        "Jerivá",
+        "Arecaceae",
+        "SE",
+        "5 (5)",
+        "10,00",
+        "28,81",
+        "8,33",
+        "15,71"
+      ],
+      [
+        "Pera glabrata",
+        "Seca-ligeiro",
+        "Peraceae",
+        "SE",
+        "4 (4)",
+        "8,00",
+        "2,48",
+        "8,33",
+        "6,27"
+      ],
+      [
+        "Tapirira guianensis",
+        "Copiúva",
+        "Anacardiaceae",
+        "SE",
+        "2 (3)",
+        "4,00",
+        "7,34",
+        "4,17",
+        "5,17"
+      ],
+      [
+        "Euterpe edulis",
+        "Palmito",
+        "Arecaceae",
+        "C / ST",
+        "3 (3)",
+        "6,00",
+        "1,00",
+        "8,33",
+        "5,11"
+      ],
+      [
+        "Nectandra sp.",
+        "Canela-do-brejo",
+        "Lauraceae",
+        "SE",
+        "3 (3)",
+        "6,00",
+        "2,76",
+        "4,17",
+        "4,31"
+      ],
+      [
+        "Casearia sylvestris",
+        "Chá-de-bugre",
+        "Salicaceae",
+        "SE",
+        "2 (2)",
+        "4,00",
+        "0,52",
+        "8,33",
+        "4,28"
+      ],
+      [
+        "Miconia ligustroides",
+        "Pixirica",
+        "Melastomataceae",
+        "P",
+        "2 (2)",
+        "4,00",
+        "0,41",
+        "8,33",
+        "4,25"
+      ],
+      [
+        "Solanum pseudoquina",
+        "Canema",
+        "Solanaceae",
+        "P",
+        "1 (1)",
+        "2,00",
+        "3,09",
+        "4,17",
+        "3,08"
+      ],
+      [
+        "Psidium cattleianum",
+        "Araçá",
+        "Myrtaceae",
+        "P",
+        "1 (3)",
+        "2,00",
+        "1,38",
+        "4,17",
+        "2,52"
+      ],
+      [
+        "Clusia criuva",
+        "Mangue-formiga",
+        "Clusiaceae",
+        "SE",
+        "1 (1)",
+        "2,00",
+        "1,04",
+        "4,17",
+        "2,40"
+      ],
+      [
+        "Myrsine coriacea",
+        "Capororoca",
+        "Primulaceae",
+        "P",
+        "1 (1)",
+        "2,00",
+        "0,98",
+        "4,17",
+        "2,38"
+      ],
+      [
+        "Ocotea pulchella",
+        "Canela-lajeana",
+        "Lauraceae",
+        "SE",
+        "1 (1)",
+        "2,00",
+        "0,63",
+        "4,17",
+        "2,27"
+      ],
+      [
+        "Ficus luschnathiana",
+        "Figueira (SL)",
+        "Moraceae",
+        "SE",
+        "1 (1)",
+        "2,00",
+        "0,26",
+        "4,17",
+        "2,14"
+      ],
+      [
+        "Cryptocarya aschersoniana",
+        "Canela-fogo",
+        "Lauraceae",
+        "SE",
+        "1 (1)",
+        "2,00",
+        "0,23",
+        "4,17",
+        "2,13"
+      ],
+      [
+        "Myrcia brasiliensis",
+        "Guamirim (mb)",
+        "Myrtaceae",
+        "SE",
+        "1 (1)",
+        "2,00",
+        "0,16",
+        "4,17",
+        "2,11"
+      ],
+      [
+        "Total / Síntese (0,02 ha)",
+        "17 espécies",
+        "13 famílias",
+        "Y = 7,56",
+        "50 (53)",
+        "100,00",
+        "100,00",
+        "100,00",
+        "100,00"
       ]
     ]
   },
