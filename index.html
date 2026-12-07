@@ -44,6 +44,14 @@
   <!-- ====================================================================== -->
   <header class="hero-header text-white shadow-lg">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <!-- Seletor de Idioma PT-BR / EN-US -->
+      <div class="flex justify-end mb-3">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language" data-i18n-skip>
+          <span class="lang-switch-icon" aria-hidden="true">🌐</span>
+          <button type="button" class="lang-btn" data-lang-set="pt" aria-pressed="true" lang="pt-BR">PT-BR<span class="sr-only"> — Português (Brasil)</span></button>
+          <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false" lang="en-US">EN-US<span class="sr-only"> — English (United States)</span></button>
+        </div>
+      </div>
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 flex-1">
           <!-- Símbolo Oficial do PNML II -->
@@ -689,6 +697,7 @@
                 🔗 Copiar Link do Portal
               </button>
               <a href="https://wa.me/?text=Conhe%C3%A7a%20o%20Observat%C3%B3rio%20Digital%203D%20do%20Parque%20Natural%20Municipal%20do%20Linguado%20II%20(Balne%C3%A1rio%20Barra%20do%20Sul%20%E2%80%94%20SC)%3A%20https%3A%2F%2Fpnml2.github.io%2F"
+                 data-i18n-href-en="https://wa.me/?text=Discover%20the%203D%20Digital%20Observatory%20of%20Linguado%20II%20Municipal%20Nature%20Park%20(Balne%C3%A1rio%20Barra%20do%20Sul%20%E2%80%94%20SC%2C%20Brazil)%3A%20https%3A%2F%2Fpnml2.github.io%2F%3Flang%3Den"
                  target="_blank" rel="noopener"
                  class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-400 transition">
                 💬 Compartilhar no WhatsApp
@@ -990,6 +999,9 @@
           <button type="button" class="filter-chip" data-tbl-filter="manejo" onclick="setTableFilter('manejo')">Zoneamento SNUC (2)</button>
         </div>
 
+        <p class="i18n-en-only mb-3 text-[11.5px] text-slate-600 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+          <strong>Note:</strong> table contents are shown in the original Portuguese, exactly as published in the thesis (decimal comma notation), and match the CSV exports.
+        </p>
         <div id="tabelas-list" class="space-y-3">
           <div class="text-center py-8 text-xs text-slate-500">Carregando tabelas científicas...</div>
         </div>
@@ -1232,6 +1244,11 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-3">
+        <div class="lang-switch lang-switch-dark" role="group" aria-label="Idioma / Language" data-i18n-skip>
+          <span class="lang-switch-icon" aria-hidden="true">🌐</span>
+          <button type="button" class="lang-btn" data-lang-set="pt" aria-pressed="true" lang="pt-BR">PT-BR<span class="sr-only"> — Português (Brasil)</span></button>
+          <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false" lang="en-US">EN-US<span class="sr-only"> — English (United States)</span></button>
+        </div>
         <div class="institutional-badge py-2 px-3">
           <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
             <img src="assets/logos/logo_ifc.png" alt="" loading="lazy" class="h-10 w-auto object-contain" />
@@ -1251,6 +1268,7 @@
     <span>Topo</span>
   </a>
 
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

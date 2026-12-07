@@ -214,9 +214,12 @@ const PANO_FILES = {
 
 const state = {
   chartsInited: false,
+  chartInstances: [],
   webglLoaded: false,
   tourInited: false,
   panoViewer: null,
+  currentSceneId: '344',
+  panoFilter: 'all',
   fotolivroLoaded: false,
   albumData: null,
   albumFilter: 'all',
@@ -232,6 +235,10 @@ const state = {
   lightboxIndex: 0,
   activeTab: 'visao-geral',
 };
+
+function tr(str) {
+  return window.PNML_I18N ? window.PNML_I18N.t(str) : str;
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -310,11 +317,12 @@ function initTabs() {
 }
 
 function copyPortalLink(btn) {
-  const url = 'https://pnml2.github.io/';
-  const orig = btn.textContent;
+  const isEn = window.PNML_I18N && window.PNML_I18N.lang === 'en';
+  const url = isEn ? 'https://pnml2.github.io/?lang=en' : 'https://pnml2.github.io/';
+  const origLabel = tr('🔗 Copiar Link do Portal');
   const done = () => {
-    btn.textContent = '✓ Link Copiado!';
-    setTimeout(() => { btn.textContent = orig; }, 2200);
+    btn.textContent = tr('✓ Link Copiado!');
+    setTimeout(() => { btn.textContent = tr('🔗 Copiar Link do Portal') || origLabel; }, 2200);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(done).catch(done);
@@ -324,14 +332,20 @@ function copyPortalLink(btn) {
 }
 
 // ============================================================================
-// 2. GRÁFICOS INTERATIVOS (4 GRÁFICOS CHART.JS AUDITADOS v9) — ABA 1
+// 2. GRÁFICOS INTERATIVOS (4 GRÁFICOS CHART.JS AUDITADOS v11) — ABA 1
 // ============================================================================
 function brFmt(num, dec = 2) {
-  return Number(num).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const loc = (window.PNML_I18N && window.PNML_I18N.locale) ? window.PNML_I18N.locale : 'pt-BR';
+  return Number(num).toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 
-function initCharts() {
-  if (state.chartsInited || typeof Chart === 'undefined') return;
+function initCharts(forceRebuild = false) {
+  if (typeof Chart === 'undefined') return;
+  if (state.chartsInited && !forceRebuild) return;
+  if (state.chartInstances.length) {
+    state.chartInstances.forEach((c) => { try { c.destroy(); } catch (e) {} });
+    state.chartInstances = [];
+  }
   state.chartsInited = true;
 
   Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
@@ -340,15 +354,15 @@ function initCharts() {
   // Gráfico 1: Evolução de 66 anos (1957–2023)
   const ctxEv = document.getElementById('chart-evolucao');
   if (ctxEv) {
-    new Chart(ctxEv, {
+    state.chartInstances.push(new Chart(ctxEv, {
       type: 'bar',
       data: {
-        labels: PNML_DATA.evolution.labels,
+        labels: PNML_DATA.evolution.labels.map(tr),
         datasets: [
-          { label: 'Restinga Arbórea (ha)', data: PNML_DATA.evolution.restingaArborea, backgroundColor: '#1B4332', borderRadius: 4 },
-          { label: 'Restinga Herbácea (ha)', data: PNML_DATA.evolution.restingaHerbacea, backgroundColor: '#84CC16', borderRadius: 4 },
-          { label: 'Apicum / Solo Exposto (ha)', data: PNML_DATA.evolution.apicum, backgroundColor: '#E9D8A6', borderColor: '#B45309', borderWidth: 1, borderRadius: 4 },
-          { label: 'Manguezal Estuarino (ha)', data: PNML_DATA.evolution.manguezal, backgroundColor: '#005F73', borderRadius: 4 },
+          { label: tr('Restinga Arbórea (ha)'), data: PNML_DATA.evolution.restingaArborea, backgroundColor: '#1B4332', borderRadius: 4 },
+          { label: tr('Restinga Herbácea (ha)'), data: PNML_DATA.evolution.restingaHerbacea, backgroundColor: '#84CC16', borderRadius: 4 },
+          { label: tr('Apicum / Solo Exposto (ha)'), data: PNML_DATA.evolution.apicum, backgroundColor: '#E9D8A6', borderColor: '#B45309', borderWidth: 1, borderRadius: 4 },
+          { label: tr('Manguezal Estuarino (ha)'), data: PNML_DATA.evolution.manguezal, backgroundColor: '#005F73', borderRadius: 4 },
         ],
       },
       options: {
@@ -358,18 +372,18 @@ function initCharts() {
           legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
           tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${brFmt(ctx.parsed.y)} ha` } },
         },
-        scales: { y: { beginAtZero: true, title: { display: true, text: 'Área (ha)', font: { size: 11, weight: '600' } } } },
+        scales: { y: { beginAtZero: true, title: { display: true, text: tr('Área (ha)'), font: { size: 11, weight: '600' } } } },
       },
-    });
+    }));
   }
 
   // Gráfico 4 (Novo): Estágios Sucessionais CONAMA 417/2009 + IFFSC
   const ctxCon = document.getElementById('chart-conama417');
   if (ctxCon) {
-    new Chart(ctxCon, {
+    state.chartInstances.push(new Chart(ctxCon, {
       type: 'doughnut',
       data: {
-        labels: PNML_DATA.conama417.labels,
+        labels: PNML_DATA.conama417.labels.map(tr),
         datasets: [{
           data: PNML_DATA.conama417.areas,
           backgroundColor: PNML_DATA.conama417.colors,
@@ -387,22 +401,22 @@ function initCharts() {
             callbacks: {
               label: (ctx) => {
                 const i = ctx.dataIndex;
-                return `${PNML_DATA.conama417.labels[i]}: ${brFmt(PNML_DATA.conama417.areas[i])} ha (${brFmt(PNML_DATA.conama417.pcts[i])}%)`;
+                return `${tr(PNML_DATA.conama417.labels[i])}: ${brFmt(PNML_DATA.conama417.areas[i])} ha (${brFmt(PNML_DATA.conama417.pcts[i])}%)`;
               },
             },
           },
         },
       },
-    });
+    }));
   }
 
   // Gráfico 2: Zoneamento em 6 Zonas SNUC
   const ctxZ = document.getElementById('chart-zoneamento');
   if (ctxZ) {
-    new Chart(ctxZ, {
+    state.chartInstances.push(new Chart(ctxZ, {
       type: 'doughnut',
       data: {
-        labels: PNML_DATA.zoning.map((z) => z.zone.split(' (')[0]),
+        labels: PNML_DATA.zoning.map((z) => tr(z.zone.split(' (')[0])),
         datasets: [{
           data: PNML_DATA.zoning.map((z) => z.area),
           backgroundColor: PNML_DATA.zoning.map((z) => z.color),
@@ -420,25 +434,25 @@ function initCharts() {
             callbacks: {
               label: (ctx) => {
                 const item = PNML_DATA.zoning[ctx.dataIndex];
-                return `${item.zone}: ${brFmt(item.area)} ha (${brFmt(item.pct)}%)`;
+                return `${tr(item.zone)}: ${brFmt(item.area)} ha (${brFmt(item.pct)}%)`;
               },
             },
           },
         },
       },
-    });
+    }));
   }
 
   // Gráfico 3: Carbono Azul (Híbrido Tier 2–3 Aéreo + Tier 2 Solo)
   const ctxC = document.getElementById('chart-carbono');
   if (ctxC) {
-    new Chart(ctxC, {
+    state.chartInstances.push(new Chart(ctxC, {
       type: 'bar',
       data: {
-        labels: PNML_DATA.blueCarbon.labels,
+        labels: PNML_DATA.blueCarbon.labels.map(tr),
         datasets: [
-          { label: 'Carbono Vegetal Aéreo (Híbrido Tier 2–3 — Mg C/ha)', data: PNML_DATA.blueCarbon.agbC, backgroundColor: '#2D6A4F', borderRadius: 3 },
-          { label: 'Carbono Orgânico do Solo 0–100 cm (Tier 2 — Mg C/ha)', data: PNML_DATA.blueCarbon.socC, backgroundColor: '#005F73', borderRadius: 3 },
+          { label: tr('Carbono Vegetal Aéreo (Híbrido Tier 2–3 — Mg C/ha)'), data: PNML_DATA.blueCarbon.agbC, backgroundColor: '#2D6A4F', borderRadius: 3 },
+          { label: tr('Carbono Orgânico do Solo 0–100 cm (Tier 2 — Mg C/ha)'), data: PNML_DATA.blueCarbon.socC, backgroundColor: '#005F73', borderRadius: 3 },
         ],
       },
       options: {
@@ -450,10 +464,10 @@ function initCharts() {
         },
         scales: {
           x: { stacked: true, ticks: { font: { size: 10 } } },
-          y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Estoque (Mg C/ha)', font: { size: 11, weight: '600' } } },
+          y: { stacked: true, beginAtZero: true, title: { display: true, text: tr('Estoque (Mg C/ha)'), font: { size: 11, weight: '600' } } },
         },
       },
-    });
+    }));
   }
 }
 
@@ -493,20 +507,20 @@ function toggleWebGLFullscreen() {
   if (isNativeFs) {
     if (document.exitFullscreen) document.exitFullscreen();
     else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    if (btn) btn.textContent = '⛶ Tela Cheia';
+    if (btn) btn.textContent = tr('⛶ Tela Cheia');
   } else if (isCssFs) {
     stage.classList.remove('css-fullscreen');
-    if (btn) btn.textContent = '⛶ Tela Cheia';
+    if (btn) btn.textContent = tr('⛶ Tela Cheia');
   } else if (stage.requestFullscreen) {
     stage.requestFullscreen().then(() => {
-      if (btn) btn.textContent = '✕ Sair da Tela Cheia';
+      if (btn) btn.textContent = tr('✕ Sair da Tela Cheia');
     }).catch(() => {
       stage.classList.add('css-fullscreen');
-      if (btn) btn.textContent = '✕ Sair da Tela Cheia';
+      if (btn) btn.textContent = tr('✕ Sair da Tela Cheia');
     });
   } else {
     stage.classList.add('css-fullscreen');
-    if (btn) btn.textContent = '✕ Sair da Tela Cheia';
+    if (btn) btn.textContent = tr('✕ Sair da Tela Cheia');
   }
 }
 
@@ -542,7 +556,7 @@ function buildPannellumScenes() {
   const scenesConfig = {};
   Object.values(FEATURED_360_SCENES).forEach((sc) => {
     scenesConfig[sc.id] = {
-      title: sc.title,
+      title: tr(sc.title),
       type: 'equirectangular',
       panorama: sc.panorama,
       pitch: sc.pitch,
@@ -554,7 +568,7 @@ function buildPannellumScenes() {
         yaw: hs.yaw,
         type: 'info',
         createTooltipFunc: createHotspotEl,
-        createTooltipArgs: { title: hs.title, text: hs.text },
+        createTooltipArgs: { title: tr(hs.title), text: tr(hs.text) },
       })),
     };
   });
@@ -562,7 +576,7 @@ function buildPannellumScenes() {
   ALL_27_PANOS.forEach(([id, , title]) => {
     if (!scenesConfig[id]) {
       scenesConfig[id] = {
-        title,
+        title: tr(title),
         type: 'equirectangular',
         panorama: '360/panos/' + PANO_FILES[id],
         autoLoad: true,
@@ -610,24 +624,25 @@ function showTourFallback(reason) {
 }
 
 function updateFeaturedSceneBanner(sceneId) {
-  const sc = FEATURED_360_SCENES[sceneId];
+  state.currentSceneId = sceneId || state.currentSceneId || '344';
+  const sc = FEATURED_360_SCENES[state.currentSceneId];
   const titleEl = document.getElementById('tour-scene-title');
   const descEl = document.getElementById('tour-scene-desc');
   const badgeEl = document.getElementById('tour-scene-badge');
 
   document.querySelectorAll('.scene-chip').forEach((c) => {
-    c.classList.toggle('active', c.dataset.scene === sceneId);
+    c.classList.toggle('active', c.dataset.scene === state.currentSceneId);
   });
 
   if (sc) {
-    if (titleEl) titleEl.textContent = sc.title;
-    if (descEl) descEl.textContent = sc.summary;
-    if (badgeEl) badgeEl.textContent = sc.badge;
+    if (titleEl) titleEl.textContent = tr(sc.title);
+    if (descEl) descEl.textContent = tr(sc.summary);
+    if (badgeEl) badgeEl.textContent = tr(sc.badge);
   } else {
-    const match = ALL_27_PANOS.find(([id]) => id === sceneId);
-    if (titleEl) titleEl.textContent = match ? match[2] : `Ponto #${sceneId}`;
-    if (descEl) descEl.textContent = 'Registro equiretangular em campo (expedição científica no Parque Natural Municipal do Linguado II).';
-    if (badgeEl) badgeEl.textContent = match ? match[1] : '360° Campo';
+    const match = ALL_27_PANOS.find(([id]) => id === state.currentSceneId);
+    if (titleEl) titleEl.textContent = tr(match ? match[2] : `Ponto #${state.currentSceneId}`);
+    if (descEl) descEl.textContent = tr('Registro equiretangular em campo (expedição científica no Parque Natural Municipal do Linguado II).');
+    if (badgeEl) badgeEl.textContent = tr(match ? match[1] : '360° Campo');
   }
 }
 
@@ -642,6 +657,8 @@ function loadFeaturedScene(sceneId) {
 }
 
 function renderAll27Grid(filterCat) {
+  state.panoFilter = filterCat || state.panoFilter || 'all';
+  filterCat = state.panoFilter;
   const grid = document.getElementById('tour-all27-grid');
   if (!grid) return;
 
@@ -919,7 +936,7 @@ function renderDissertacaoTables() {
             ⬇ Exportar CSV (${escapeHtml(t.code)})
           </button>
         </div>
-        <div class="pnml-table-wrap">
+        <div class="pnml-table-wrap" data-i18n-skip lang="pt-BR">
           <table class="pnml-table">
             <caption class="sr-only">${escapeHtml(t.title)}</caption>
             <thead>
@@ -1122,6 +1139,46 @@ document.addEventListener('DOMContentLoaded', () => {
   initGlossaryTooltips();
   initDialogLightDismissFallback();
   initBackToTop();
+
+  document.addEventListener('pnml:langchange', () => {
+    if (state.chartsInited) {
+      initCharts(true);
+    }
+    if (state.tourInited) {
+      updateFeaturedSceneBanner(state.currentSceneId || '344');
+      renderAll27Grid(state.panoFilter || 'all');
+      if (state.panoViewer && typeof pannellum !== 'undefined') {
+        try {
+          const curScene = state.panoViewer.getScene ? state.panoViewer.getScene() : (state.currentSceneId || '344');
+          state.panoViewer.destroy();
+          state.panoViewer = pannellum.viewer('pnml-panorama', {
+            default: {
+              firstScene: curScene || '344',
+              author: 'Matheus Andrade Holowka / PPGTA-IFC',
+              sceneFadeDuration: 350,
+              autoRotate: -0.7,
+              compass: false,
+            },
+            scenes: buildPannellumScenes(),
+          });
+        } catch (e) {}
+      }
+    }
+    if (state.albumLoaded && state.albumData) {
+      renderAlbumGrid(state.albumFilter);
+    }
+    if (state.acervoLoaded && state.figurasData) {
+      renderFigurasGrid(state.figFilter);
+    }
+    if (state.tabelasData && state.activeTab === 'acervo-cientifico') {
+      renderDissertacaoTables();
+    }
+    if (state.lightboxItems.length && document.getElementById('media-lightbox')?.open) {
+      updateLightboxView();
+    }
+    const bar = document.getElementById('compare-slider-bar');
+    if (bar) setComparePosition(bar.value);
+  });
 
   // Sincroniza dinamicamente o contador de táxons do Quadro 1 a partir do JSON oficial
   loadTabelasCatalogOnce().catch(() => {});

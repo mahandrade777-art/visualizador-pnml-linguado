@@ -726,6 +726,71 @@ html.scrolled .back-to-top {
   }
 }
 
+/* ============================================================================
+   Seletor de Idioma (PT-BR ⇄ EN-US)
+   ============================================================================ */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.lang-switch-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.lang-switch-icon {
+  font-size: 0.82rem;
+  line-height: 1;
+  margin-right: 0.1rem;
+}
+
+.lang-btn {
+  min-block-size: 1.65rem;
+  min-inline-size: 3.1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--pnml-sand);
+  color: var(--pnml-forest);
+  border-color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.lang-btn:focus-visible {
+  outline: 3px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+.i18n-en-only {
+  display: none;
+}
+
+html[lang="en-US"] .i18n-en-only {
+  display: block;
+}
+
 @media (max-width: 768px) {
   .webgl-stage {
     height: 70vh;
