@@ -36,6 +36,8 @@
     "Prefeitura de Balneário Barra do Sul / SEMMAM (Decreto Municipal nº 2.015/2024)": "City of Balneário Barra do Sul / SEMMAM (Municipal Decree No. 2.015/2024)",
     "Mestrado PPGTA / IFC": "PPGTA / IFC Master's Program",
     "Site da SEMMAM": "SEMMAM Website",
+    "Grupo Pró-Babitonga": "Pro-Babitonga Group (GPB)",
+    "MPF Joinville": "Federal Prosecutor (MPF Joinville)",
     "Símbolo do Parque Natural Municipal do Linguado II — Santa Catarina, Brasil": "Emblem of Linguado II Municipal Nature Park — Santa Catarina, Brazil",
 
     // ---- Navegação ----
