@@ -19,9 +19,9 @@
   const DICT = {
     // ---- Head / metadados ----
     "PNML II — Observatório Geoespacial 3D, Flora, Carbono Azul e Plano de Manejo": "PNML II — 3D Geospatial Observatory, Flora, Blue Carbon & Management Plan",
-    "Observatório Digital Público do Parque Natural Municipal do Linguado II (Balneário Barra do Sul, SC — Dissertação v12 Final): Modelo 3D RPAS-LiDAR 4K, Comparador 1957↔2023, Tour Virtual 360°, Flora Ameaçada e Parcelas de Campo (n=2), Carbono Azul e Fotolivro.": "Public Digital Observatory of Linguado II Municipal Nature Park (Balneário Barra do Sul, SC, Brazil — Final Thesis v12): 4K RPAS-LiDAR 3D model, 1957↔2023 comparison, 360° virtual tour, threatened flora and field plots (n=2), Blue Carbon and photobook.",
+    "Observatório Digital Público do Parque Natural Municipal do Linguado II (Balneário Barra do Sul, SC — Dissertação v13 Final): Modelo 3D RPAS-LiDAR 4K, Comparador 1957↔2023, Tour Virtual 360°, Flora Ameaçada e Parcelas de Campo (n=2), Carbono Azul e Fotolivro.": "Public Digital Observatory of Linguado II Municipal Nature Park (Balneário Barra do Sul, SC, Brazil — Final Thesis v13): 4K RPAS-LiDAR 3D model, 1957↔2023 comparison, 360° virtual tour, threatened flora and field plots (n=2), Blue Carbon and photobook.",
     "Parque Natural Municipal do Linguado II — Observatório Geoespacial 3D, Flora & Carbono Azul": "Linguado II Municipal Nature Park — 3D Geospatial Observatory, Flora & Blue Carbon",
-    "Explore o modelo 3D RPAS-LiDAR 4K, comparador histórico 1957↔2023, tour virtual 360°, flora ameaçada, parcelas de campo (n=2) e dados auditados da Dissertação v12 Final (PPGTA/IFC & SEMMAM).": "Explore the 4K RPAS-LiDAR 3D model, the 1957↔2023 historical comparison, the 360° virtual tour, threatened flora, field plots (n=2) and audited data from the Final Thesis v12 (PPGTA/IFC & SEMMAM).",
+    "Explore o modelo 3D RPAS-LiDAR 4K, comparador histórico 1957↔2023, tour virtual 360°, flora ameaçada, parcelas de campo (n=2) e dados auditados da Dissertação v13 Final (PPGTA/IFC & SEMMAM).": "Explore the 4K RPAS-LiDAR 3D model, the 1957↔2023 historical comparison, the 360° virtual tour, threatened flora, field plots (n=2) and audited data from the Final Thesis v13 (PPGTA/IFC & SEMMAM).",
     "Parque Natural Municipal do Linguado II — Observatório Digital 3D": "Linguado II Municipal Nature Park — 3D Digital Observatory",
     "Dinâmica costeira 1957–2023, RPAS-LiDAR 3D, Flora da Restinga, Carbono Azul e Subsídios ao Plano de Manejo (Balneário Barra do Sul, SC).": "Coastal dynamics 1957–2023, 3D RPAS-LiDAR, Restinga flora, Blue Carbon and support for the Management Plan (Balneário Barra do Sul, SC, Brazil).",
 
@@ -157,7 +157,7 @@
     // ---- Carbono Azul ----
     "Valoração Híbrida de Carbono Azul": "Hybrid Blue Carbon Valuation",
     "Híbrido Tier 2–3 (RPAS-LiDAR espacial Tier 3 + alometria regional IFFSC) + Tier 2 Solo (0–100 cm)": "Hybrid Tier 2–3 (spatial RPAS-LiDAR Tier 3 + regional IFFSC allometry) + Tier 2 Soil (0–100 cm)",
-    "±16,28% Incerteza": "±16,28% Uncertainty",
+    "±16,47% Incerteza": "±16,47% Uncertainty",
     "Gráfico de estoque de carbono azul por fitofisionomia": "Chart of blue carbon stock by vegetation type",
     "Estoque Total Consolidado PNML II:": "Total Consolidated PNML II Stock:",
     "Equivalente Atmosférico (CO₂e):": "Atmospheric Equivalent (CO₂e):",
@@ -182,7 +182,7 @@
     "1978 (Aerofoto SPU)": "1978 (SPU Aerial Photo)",
 
     // ---- Âncora de campo ----
-    "Verdade Terrestre Presencial • Dissertação v12 Final": "On-site Ground Truth • Final Thesis v12",
+    "Verdade Terrestre Presencial • Dissertação v13 Final": "On-site Ground Truth • Final Thesis v13",
     "Âncora Empírica de Campo (n = 2 • 0,02 ha) — Convergência Campo × RPAS-LiDAR": "Empirical Field Anchor (n = 2 • 0,02 ha) — Field × RPAS-LiDAR Convergence",
     "Duas unidades amostrais exploratórias de 10 m × 10 m (CAP ≥ 12 cm; SIRGAS 2000 / UTM 22S):": "Two exploratory 10 m × 10 m sample units (CBH ≥ 12 cm; SIRGAS 2000 / UTM 22S):",
     "UA 1": "SU 1",
@@ -437,11 +437,11 @@
     "Próxima imagem": "Next image",
 
     // ---- Aba 5: Mapas & Tabelas ----
-    "Mapas Cartográficos, Nuvens LiDAR 3D & Gráficos — Dissertação v12 Final": "Cartographic Maps, 3D LiDAR Clouds & Charts — Final Thesis v12",
+    "Mapas Cartográficos, Nuvens LiDAR 3D & Gráficos — Dissertação v13 Final": "Cartographic Maps, 3D LiDAR Clouds & Charts — Final Thesis v13",
     "Seleção curada de": "Curated selection of",
     "18 pranchas principais": "18 main plates",
     "dentre as": "out of the",
-    "28 figuras da Dissertação v12 Final": "28 figures in the Final Thesis v12",
+    "28 figuras da Dissertação v13 Final": "28 figures in the Final Thesis v13",
     "(base 2023), otimizadas para inspeção em tela cheia. Clique para ampliar.": "(2023 base), optimized for full-screen inspection. Click to enlarge.",
     "Filtros das Figuras da Dissertação": "Thesis figure filters",
     "Seleção Curada (18 / 28)": "Curated Selection (18 / 28)",
@@ -453,7 +453,7 @@
     "Mapa Cartográfico": "Cartographic Map",
     "Nuvem LiDAR 3D": "3D LiDAR Cloud",
     "Gráfico / Perfil": "Chart / Profile",
-    "Quadros de Flora/Fitossociologia e Tabelas da Dissertação v12 Final (25 Conjuntos)": "Flora/Phytosociology Charts and Tables from the Final Thesis v12 (25 Datasets)",
+    "Quadros de Flora/Fitossociologia e Tabelas da Dissertação v13 Final (25 Conjuntos)": "Flora/Phytosociology Charts and Tables from the Final Thesis v13 (25 Datasets)",
     "Flora geral (Quadro 1), fitossociologia das 17 espécies em 2 parcelas de campo (Quadro 2), dinâmica 1957–2023, LiDAR 3D, Carbono Azul, Olofsson e 6 zonas SNUC.": "General flora (Chart 1), phytosociology of the 17 species in 2 field plots (Chart 2), 1957–2023 dynamics, 3D LiDAR, Blue Carbon, Olofsson and 6 SNUC zones.",
     "Buscar nas tabelas e nos quadros florísticos": "Search the tables and floristic charts",
     "🔎 Filtrar (ex: Calophyllum, Euterpe, Carbono, Olofsson)...": "🔎 Filter (e.g., Calophyllum, Euterpe, Carbono, Olofsson)...",
@@ -468,7 +468,7 @@
     "Carregando tabelas científicas...": "Loading scientific tables...",
     "Erro ao carregar tabelas científicas.": "Error loading scientific tables.",
     "Nenhuma tabela encontrada para este filtro.": "No tables found for this filter.",
-    "Dados auditados — Dissertação v12 Final": "Audited data — Final Thesis v12",
+    "Dados auditados — Dissertação v13 Final": "Audited data — Final Thesis v13",
 
     // ---- Aba 6: Fotolivro & Downloads ----
     "Produto Técnico-Tecnológico • PPGTA / IFC": "Technical-Technological Product • PPGTA / IFC",
@@ -490,11 +490,11 @@
     "ou": "or",
     "Abrir PDF em Tela Cheia": "Open PDF in Full Screen",
     "ao lado.": "buttons alongside.",
-    "Documento Principal • 190 f.": "Main Document • 190 pp.",
-    "Dissertação de Mestrado (PDF Final v12)": "Master's Thesis (Final PDF v12)",
-    "Texto integral ABNT (28 figuras, 2 quadros florístico-fitossociológicos, 22 tabelas + A.1, 14 fórmulas e 179 referências): dinâmica 1957–2023, parcelas exploratórias (n = 2), CONAMA 261 e 417, Carbono Azul (Tier 2–3) e Plano de Manejo.": "Full ABNT-formatted text in Portuguese (28 figures, 2 floristic-phytosociological charts, 22 tables + A.1, 14 formulas and 179 references): 1957–2023 dynamics, exploratory plots (n = 2), CONAMA 261 and 417, Blue Carbon (Tier 2–3) and Management Plan.",
+    "Documento Principal • 194 f.": "Main Document • 194 pp.",
+    "Dissertação de Mestrado (PDF Final v13)": "Master's Thesis (Final PDF v13)",
+    "Texto integral ABNT (28 figuras, 4 quadros, 22 tabelas + A.1, 14 fórmulas e 180 referências): dinâmica 1957–2023, parcelas exploratórias (n = 2), CONAMA 261 e 417, Carbono Azul (Tier 2–3) e Plano de Manejo.": "Full ABNT-formatted text in Portuguese (28 figures, 4 charts, 22 tables + A.1, 14 formulas and 180 references): 1957–2023 dynamics, exploratory plots (n = 2), CONAMA 261 and 417, Blue Carbon (Tier 2–3) and Management Plan.",
     "👁️ Ler no Portal": "👁️ Read in the Portal",
-    "⬇ PDF (6,86 MB)": "⬇ PDF (6,86 MB)",
+    "⬇ PDF (6,91 MB)": "⬇ PDF (6,91 MB)",
     "Base Vetorial SIG • EPSG:31982": "GIS Vector Layer • EPSG:31982",
     "Zoneamento Ambiental 6 Zonas (GeoPackage)": "6-Zone Environmental Zoning (GeoPackage)",
     "Camada vetorial oficial das 6 zonas SNUC (ZI, ZPE, ZRA, ZOCF, ZSCA e ZUE) com fechamento topológico exato (Δ = 0,000000 m² em 176,27 ha), pronta para QGIS.": "Official vector layer of the 6 SNUC zones (ZI, ZPE, ZRA, ZOCF, ZSCA and ZUE) with exact topological closure (Δ = 0,000000 m² over 176,27 ha), ready for QGIS.",
@@ -512,8 +512,8 @@
     "Arquivos em alta resolução com correção de erro nível H para inserção direta nas páginas impressas do Fotolivro e placas do PNML II.": "High-resolution files with level-H error correction for direct insertion into the printed photobook pages and PNML II signs.",
     "⬇ SVG Vetor": "⬇ SVG Vector",
     "Dissertação de Mestrado — PNML II (1957–2023)": "Master's Thesis — PNML II (1957–2023)",
-    "Versão Final v12 (190 f.) • PPGTA / IFC – Campus Araquari": "Final Version v12 (190 pp.) • PPGTA / IFC – Araquari Campus",
-    "Leitor PDF da Dissertação de Mestrado do PNML II (Versão 12 Final)": "PDF reader for the PNML II Master's Thesis (Final Version 12)",
+    "Versão Final v13 (194 f.) • PPGTA / IFC – Campus Araquari": "Final Version v13 (194 pp.) • PPGTA / IFC – Araquari Campus",
+    "Leitor PDF da Dissertação de Mestrado do PNML II (Versão 13 Final)": "PDF reader for the PNML II Master's Thesis (Final Version 13)",
     "⬇ Baixar": "⬇ Download",
 
     // ---- Rodapé ----
