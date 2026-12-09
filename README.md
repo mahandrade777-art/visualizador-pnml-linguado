@@ -36,13 +36,13 @@ Balneário Barra do Sul, Santa Catarina — Baía da Babitonga (`SIRGAS 2000 / U
 │   ├── comparador/mapa_{1957,2023}_alinhado.jpg # Mapas co-registrados 1957 ↔ 2023 para o slider Antes × Depois
 │   ├── videos/                                # Vídeos 3D MP4 H.264 (ano-base 2023 corrigido) + clipe de campo + posters
 │   ├── album/{full,thumbs}/                   # Álbum público curado (24 fotos: drone, fauna ameaçada, ecossistemas, 360°)
-│   └── figuras/{,thumbs}/                     # Seleção curada de 18 pranchas dentre as 28 figuras da dissertação v11
+│   └── figuras/{,thumbs}/                     # Seleção curada de 18 pranchas dentre as 28 figuras da dissertação v12
 ├── data/
 │   ├── album_fotos.json                       # Catálogo de fotos curadas
 │   ├── figuras_dissertacao.json               # Catálogo das 18 pranchas curadas (base 2023)
 │   └── dissertacao_tabelas.json               # 25 conjuntos: Quadro 1 (Flora, 49 táxons), Quadro 2 (Fitossociologia n=2, 17 spp) + 23 tabelas
 ├── 360/                                       # Tour Pannellum completo (27 panorâmicas + miniaturas + trajetória 3D)
-├── docs/                                      # Fotolivro PDF, Dissertação v11 PDF (187 f.) e GeoPackages (.gpkg)
+├── docs/                                      # Fotolivro PDF, Dissertação v12 PDF (190 f.) e GeoPackages (.gpkg)
 └── README.md
 ```
 

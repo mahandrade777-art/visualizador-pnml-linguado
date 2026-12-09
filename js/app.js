@@ -1,6 +1,6 @@
 /* ============================================================================
-   Portal Digital Integrado — PNML II (JavaScript Modular • v11 Final)
-   6 Abas WAI-ARIA, Comparador 1957↔2023, 4 Gráficos Chart.js (v11), WebGL sob
+   Portal Digital Integrado — PNML II (JavaScript Modular • v12 Final)
+   6 Abas WAI-ARIA, Comparador 1957↔2023, 4 Gráficos Chart.js (v12), WebGL sob
    demanda, Pannellum 360°, Glossário Acessível & 25 Quadros/Tabelas CSV
    ============================================================================ */
 
@@ -332,7 +332,7 @@ function copyPortalLink(btn) {
 }
 
 // ============================================================================
-// 2. GRÁFICOS INTERATIVOS (4 GRÁFICOS CHART.JS AUDITADOS v11) — ABA 1
+// 2. GRÁFICOS INTERATIVOS (4 GRÁFICOS CHART.JS AUDITADOS v12) — ABA 1
 // ============================================================================
 function brFmt(num, dec = 2) {
   const loc = (window.PNML_I18N && window.PNML_I18N.locale) ? window.PNML_I18N.locale : 'pt-BR';
@@ -930,7 +930,7 @@ function renderDissertacaoTables() {
       </summary>
       <div class="p-3 sm:p-4 border-t border-slate-200 bg-white">
         <div class="flex items-center justify-between gap-2 mb-2.5">
-          <span class="text-[11px] text-slate-500">Dados auditados — Dissertação v11 Final</span>
+          <span class="text-[11px] text-slate-500">Dados auditados — Dissertação v12 Final</span>
           <button type="button" onclick="exportTableCsv('${escapeHtml(t.id)}')"
             class="text-[11px] font-semibold px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[#1B4332] hover:bg-emerald-100 cursor-pointer">
             ⬇ Exportar CSV (${escapeHtml(t.code)})
@@ -995,7 +995,7 @@ function openDissertacaoModal() {
   if (typeof dlg.showModal === 'function') {
     dlg.showModal();
   } else {
-    window.open('docs/Dissertacao_Mestrado_PNML_II_1957_2023_v11_final.pdf', '_blank', 'noopener');
+    window.open('docs/Dissertacao_Mestrado_PNML_II_1957_2023_v12_final.pdf', '_blank', 'noopener');
   }
 }
 
