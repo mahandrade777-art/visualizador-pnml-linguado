@@ -872,9 +872,13 @@ function renderFigurasGrid(catFilter) {
 
 function setTableFilter(cat) {
   state.tblFilter = cat || 'all';
+  state.floraThreatFilter = 'all';
   state.preferredOpenTableId = null;
   document.querySelectorAll('[data-tbl-filter]').forEach((b) => {
     b.classList.toggle('active', b.dataset.tblFilter === state.tblFilter);
+  });
+  document.querySelectorAll('[data-flora-threat]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.floraThreat === 'all');
   });
   renderDissertacaoTables();
 }
@@ -898,8 +902,31 @@ function renderDissertacaoTables() {
   if (!container || !state.tabelasData) return;
 
   const q = (document.getElementById('table-search-input')?.value || '').trim().toLowerCase();
+  const threatFilter = state.floraThreatFilter || 'all';
+  const matchesFloraThreat = (row) => {
+    if (threatFilter === 'all') return true;
+    const statusTxt = String(row[3] || '').toLowerCase();
+    const srcTxt = String(row[4] || '').toLowerCase();
+    if (threatFilter === 'cren') return /\b(cr|en)\b|criticamente em perigo|em perigo/.test(statusTxt);
+    if (threatFilter === 'vu') return /\bvu\b|vulnerável|vulneravel/.test(statusTxt);
+    if (threatFilter === 'endemica') return statusTxt.includes('endêmica') || statusTxt.includes('endemica');
+    if (threatFilter === 'campo') return srcTxt.includes('parcelas') || srcTxt.includes('campo');
+    return true;
+  };
+  const formatFloraCell = (tableId, colIdx, cellVal) => {
+    const safe = escapeHtml(cellVal);
+    if (tableId !== 'quadro-1-flora' || colIdx !== 3) return safe;
+    const badges = [];
+    if (/\bCR\b|Criticamente em Perigo/i.test(cellVal)) badges.push('<span class="threat-badge threat-cr">CR</span>');
+    if (/\bEN\b|Em Perigo(?!\s*\(CR)/i.test(cellVal) && !/Criticamente em Perigo/i.test(cellVal)) badges.push('<span class="threat-badge threat-en">EN</span>');
+    if (/\bVU\b|Vulnerável/i.test(cellVal)) badges.push('<span class="threat-badge threat-vu">VU</span>');
+    if (/Endêmica/i.test(cellVal)) badges.push('<span class="threat-badge threat-end">Endêmica</span>');
+    return badges.length ? `${badges.join('')}${safe}` : safe;
+  };
+
   const filtered = state.tabelasData.filter((t) => {
     if (state.tblFilter !== 'all' && t.category !== state.tblFilter) return false;
+    if (threatFilter !== 'all' && t.id !== 'quadro-1-flora') return false;
     if (!q) return true;
     if (t.title.toLowerCase().includes(q) || t.categoryLabel.toLowerCase().includes(q)) return true;
     return t.headers.some((h) => h.toLowerCase().includes(q)) ||
@@ -912,7 +939,10 @@ function renderDissertacaoTables() {
   }
 
   container.innerHTML = filtered.map((t, idx) => {
-    const shouldOpen = state.preferredOpenTableId ? (t.id === state.preferredOpenTableId) : (idx === 0);
+    const visibleRows = t.id === 'quadro-1-flora'
+      ? t.rows.filter((r) => matchesFloraThreat(r) && (!q || r.some((c) => String(c).toLowerCase().includes(q)) || t.title.toLowerCase().includes(q)))
+      : t.rows;
+    const shouldOpen = (threatFilter !== 'all' && t.id === 'quadro-1-flora') || (state.preferredOpenTableId ? (t.id === state.preferredOpenTableId) : (idx === 0));
     return `
     <details id="details-${escapeHtml(t.id)}" class="table-card border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden" ${shouldOpen ? 'open' : ''}>
       <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white hover:bg-slate-50 transition">
@@ -920,7 +950,7 @@ function renderDissertacaoTables() {
           <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E9D8A6]/60 text-[#1B4332]">${escapeHtml(t.code)}</span>
           <div class="min-w-0">
             <div class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${escapeHtml(t.shortTitle)}</div>
-            <div class="text-[11px] text-[#005F73] font-medium">${escapeHtml(t.categoryLabel)} • ${t.rows.length} linhas</div>
+            <div class="text-[11px] text-[#005F73] font-medium">${escapeHtml(t.categoryLabel)} • ${visibleRows.length} linhas</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -943,7 +973,7 @@ function renderDissertacaoTables() {
               <tr>${t.headers.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr>
             </thead>
             <tbody>
-              ${t.rows.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+              ${visibleRows.map((r) => `<tr>${r.map((c, ci) => `<td>${formatFloraCell(t.id, ci, c)}</td>`).join('')}</tr>`).join('')}
             </tbody>
           </table>
         </div>
@@ -1133,12 +1163,238 @@ function initBackToTop() {
 // ============================================================================
 // INICIALIZAÇÃO
 // ============================================================================
+// 10. FILTRO FLORA (QUADRO 1), BUSCA GLOBAL, COMO CITAR & COPY BUTTON (MWG)
+// ============================================================================
+function setFloraThreatFilter(threat) {
+  state.floraThreatFilter = threat || 'all';
+  if (state.floraThreatFilter !== 'all') {
+    state.tblFilter = 'flora';
+    state.preferredOpenTableId = 'quadro-1-flora';
+    document.querySelectorAll('[data-tbl-filter]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tblFilter === 'flora');
+    });
+  }
+  document.querySelectorAll('[data-flora-threat]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.floraThreat === state.floraThreatFilter);
+  });
+  renderDissertacaoTables();
+}
+
+const CITATIONS = {
+  abnt: 'HOLOWKA, M. A. Análise espaço-temporal da dinâmica da paisagem e modelagem tridimensional por RPAS-LiDAR no Parque Natural Municipal do Linguado II (1957–2023): subsídios ao Plano de Manejo e valoração do Carbono Azul. 2026. 194 f. Dissertação (Mestrado Profissional em Ciências Ambientais) – Instituto Federal Catarinense, Campus Araquari, Araquari, 2026. Observatório Digital disponível em: https://pnml2.github.io/.',
+  apa: 'Holowka, M. A. (2026). Análise espaço-temporal da dinâmica da paisagem e modelagem tridimensional por RPAS-LiDAR no Parque Natural Municipal do Linguado II (1957–2023): subsídios ao Plano de Manejo e valoração do Carbono Azul [Master\'s thesis, Instituto Federal Catarinense – Campus Araquari]. PNML II Digital Observatory. https://pnml2.github.io/',
+  bibtex: `@mastersthesis{holowka2026pnml2,
+  author  = {Holowka, Matheus Andrade},
+  title   = {Análise espaço-temporal da dinâmica da paisagem e modelagem tridimensional por RPAS-LiDAR no Parque Natural Municipal do Linguado II (1957--2023): subsídios ao Plano de Manejo e valoração do Carbono Azul},
+  school  = {Instituto Federal Catarinense -- Campus Araquari (PPGTA)},
+  year    = {2026},
+  address = {Araquari, SC, Brasil},
+  pages   = {194},
+  url     = {https://pnml2.github.io/}
+}`,
+};
+
+function setCitationFormat(fmt) {
+  const box = document.getElementById('citation-box');
+  if (!box || !CITATIONS[fmt]) return;
+  box.textContent = CITATIONS[fmt];
+  document.querySelectorAll('[data-cite-fmt]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.citeFmt === fmt);
+  });
+}
+
+function initCopyButtons() {
+  const timers = new WeakMap();
+  let lastMessage = '';
+
+  function legacyCopy(text) {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement('textarea'), { value: text });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+
+  function report(button, ok) {
+    const tip = button.nextElementSibling;
+    if (!tip) return;
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    const isEn = document.documentElement.lang === 'en-US';
+    let message = ok ? (isEn ? 'Copied' : 'Copiado') : (isEn ? 'Copy failed' : 'Falha ao copiar');
+    if (message === lastMessage) message += '\u00A0';
+    lastMessage = message;
+    tip.textContent = '';
+    void button.offsetWidth;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(() => { tip.textContent = message; });
+    timers.set(button, setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      tip.textContent = '';
+    }, 2200));
+  }
+
+  async function copy(button, target) {
+    const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      if (legacyCopy(text)) report(button, true);
+      else report(button, false);
+    }
+  }
+
+  if ('CommandEvent' in window) {
+    document.addEventListener('command', (event) => {
+      if (event.command === '--copy') copy(event.source, event.target);
+    }, true);
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command="--copy"]');
+      if (!button) return;
+      const target = document.getElementById(button.getAttribute('commandfor'));
+      if (target) copy(button, target);
+    });
+  }
+}
+
+const STATIC_SEARCH_ITEMS = [
+  { title: 'Dinâmica Multitemporal 1957–2023 (4 Macroclasses)', cat: 'Visão Geral', kw: '1957 1978 2012 2023 restinga manguezal apicum evolucao grafico', tab: 'visao-geral', anchor: 'sec-graficos' },
+  { title: 'Linha do Tempo Histórica (1907–2024)', cat: 'Visão Geral', kw: 'timeline historico canal linguado 1907 1935 decreto 2015', tab: 'visao-geral', anchor: 'sec-timeline' },
+  { title: 'Comparador Antes × Depois (1957 ↔ 2023)', cat: 'Visão Geral', kw: 'comparador cortina antes depois 1957 2023 mapa', tab: 'visao-geral', anchor: 'sec-comparador' },
+  { title: 'Zoneamento Ambiental (6 Zonas SNUC)', cat: 'Visão Geral', kw: 'zoneamento snuc zi zpe zra zocf zsca zue vila antenor sambaqui pedreira br-280', tab: 'visao-geral', anchor: 'sec-zoneamento' },
+  { title: 'Valoração Híbrida de Carbono Azul (18.816,45 Mg C)', cat: 'Visão Geral', kw: 'carbono azul co2e ipcc tier solo gleissolo biomassa agb incerteza', tab: 'visao-geral', anchor: 'sec-carbono' },
+  { title: 'Flora Ameaçada & Parcelas de Campo (n = 2)', cat: 'Visão Geral', kw: 'flora ameacada parcelas campo calophyllum euterpe ocotea bromelia mma consema', tab: 'visao-geral', anchor: 'sec-flora' },
+  { title: 'Linha de Base Zero (Baseline Zero) — Canal do Linguado', cat: 'Visão Geral', kw: 'baseline zero dragagem reabertura avs sem sulfetos metais hgeohnor2020', tab: 'visao-geral', anchor: 'sec-baseline' },
+  { title: 'Educação Ambiental, Escolas & Ficha Metodológica', cat: 'Visão Geral', kw: 'educacao escolas professores metodologia florestasc iffsc monitorasc', tab: 'visao-geral', anchor: 'sec-educacao' },
+  { title: 'Modelo 3D Interativo RPAS-LiDAR 4K & Vídeos', cat: 'Modelo 3D', kw: 'modelo 3d webgl lidar nuvem pontos mdt mds video sobrevoo', tab: 'modelo-3d' },
+  { title: 'Tour Virtual 360° (27 Pontos Geotagados)', cat: 'Tour 360°', kw: 'tour 360 panoramica pannellum manguezal restinga canal orla', tab: 'tour-360' },
+  { title: 'Galeria de Fotos Aéreas, Drone & Fauna Ameaçada (24 fotos)', cat: 'Galeria', kw: 'fotos drone guara guaiamum fauna album little planet', tab: 'album-fotos' },
+  { title: 'Dissertação de Mestrado PDF (v13 Final • 194 f.)', cat: 'Downloads', kw: 'dissertacao pdf download tese mestrado v13 abnt', tab: 'fotolivro-acervo' },
+  { title: 'Fotolivro Digital Gratuito (32 páginas)', cat: 'Downloads', kw: 'fotolivro livro pdf historia 32 paginas', tab: 'fotolivro-acervo' },
+  { title: 'GeoPackages SIG (.gpkg) — 6 Zonas SNUC & CONAMA 417', cat: 'Dados Abertos', kw: 'geopackage gpkg qgis sig vetorial conama 417 zonas', tab: 'fotolivro-acervo' },
+  { title: 'Como Citar (ABNT, APA, BibTeX) & Licença CC BY 4.0', cat: 'Referência', kw: 'como citar referencia abnt apa bibtex licenca cc by 4.0', tab: 'fotolivro-acervo', anchor: 'sec-como-citar' },
+];
+
+let globalSearchMatches = [];
+
+function runGlobalSearch(raw) {
+  const box = document.getElementById('global-search-results');
+  if (!box) return;
+  const q = String(raw || '').trim().toLowerCase();
+  if (q.length < 2) {
+    box.classList.add('hidden');
+    box.innerHTML = '';
+    globalSearchMatches = [];
+    return;
+  }
+
+  const hits = [];
+  STATIC_SEARCH_ITEMS.forEach((item) => {
+    if (item.title.toLowerCase().includes(q) || item.kw.includes(q)) {
+      hits.push(item);
+    }
+  });
+
+  if (state.tabelasData) {
+    state.tabelasData.forEach((t) => {
+      if (t.title.toLowerCase().includes(q) || t.code.toLowerCase().includes(q)) {
+        hits.push({ title: `${t.code}: ${t.shortTitle}`, cat: 'Tabelas CSV', tab: 'acervo-cientifico', tableId: t.id });
+      }
+      if (t.id === 'quadro-1-flora') {
+        t.rows.forEach((r) => {
+          const joined = r.join(' ').toLowerCase();
+          if (joined.includes(q)) {
+            hits.push({ title: `${r[1]} (${r[2]})`, cat: 'Flora • Quadro 1', tab: 'acervo-cientifico', tableId: 'quadro-1-flora', tableQuery: r[1] });
+          }
+        });
+      }
+    });
+  }
+
+  globalSearchMatches = hits.slice(0, 10);
+  if (!globalSearchMatches.length) {
+    box.innerHTML = '<div class="p-3 text-xs text-slate-500">Nenhum resultado encontrado no portal.</div>';
+    box.classList.remove('hidden');
+    return;
+  }
+
+  box.innerHTML = globalSearchMatches.map((m, idx) => `
+    <button type="button" class="global-search-item" onclick="selectGlobalSearch(${idx})">
+      <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(m.title)}</span>
+      <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#1B4332] border border-emerald-200">${escapeHtml(m.cat)}</span>
+    </button>
+  `).join('');
+  box.classList.remove('hidden');
+}
+
+function selectGlobalSearch(idx) {
+  const item = globalSearchMatches[idx];
+  const box = document.getElementById('global-search-results');
+  if (box) box.classList.add('hidden');
+  if (!item) return;
+
+  if (item.tableId) {
+    state.tblFilter = item.tableId === 'quadro-1-flora' ? 'flora' : 'all';
+    state.floraThreatFilter = 'all';
+    state.preferredOpenTableId = item.tableId;
+    document.querySelectorAll('[data-tbl-filter]').forEach((b) => b.classList.toggle('active', b.dataset.tblFilter === state.tblFilter));
+    document.querySelectorAll('[data-flora-threat]').forEach((b) => b.classList.toggle('active', b.dataset.floraThreat === 'all'));
+    const tblInput = document.getElementById('table-search-input');
+    if (tblInput) tblInput.value = item.tableQuery || '';
+    switchTab('acervo-cientifico', true);
+    renderDissertacaoTables();
+    setTimeout(() => {
+      document.getElementById('details-' + item.tableId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+    return;
+  }
+
+  switchTab(item.tab || 'visao-geral', true);
+  if (item.anchor) {
+    setTimeout(() => {
+      document.getElementById(item.anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const box = document.getElementById('global-search-results');
+  const inp = document.getElementById('global-portal-search');
+  if (box && !box.classList.contains('hidden') && !box.contains(e.target) && e.target !== inp) {
+    box.classList.add('hidden');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const box = document.getElementById('global-search-results');
+    if (box) box.classList.add('hidden');
+  }
+});
+
+// ============================================================================
+// 11. INICIALIZAÇÃO DO PORTAL
+// ============================================================================
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
   initCompareSlider();
   initGlossaryTooltips();
   initDialogLightDismissFallback();
   initBackToTop();
+  initCopyButtons();
 
   document.addEventListener('pnml:langchange', () => {
     if (state.chartsInited) {

@@ -40,86 +40,52 @@
   <div id="top-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
 
   <!-- ====================================================================== -->
-  <!-- CABEÇALHO INSTITUCIONAL COM LOGOS IFC E SEMMAM                         -->
+  <!-- FAIXA INSTITUCIONAL SUPERIOR COMPACTA + CABEÇALHO ENXUTO               -->
   <!-- ====================================================================== -->
-  <header class="hero-header text-white shadow-lg">
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <!-- Seletor de Idioma PT-BR / EN-US -->
-      <div class="flex justify-end mb-3">
-        <div class="lang-switch" role="group" aria-label="Idioma / Language" data-i18n-skip>
-          <span class="lang-switch-icon" aria-hidden="true">🌐</span>
-          <button type="button" class="lang-btn" data-lang-set="pt" aria-pressed="true" lang="pt-BR">PT-BR<span class="sr-only"> — Português (Brasil)</span></button>
-          <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false" lang="en-US">EN-US<span class="sr-only"> — English (United States)</span></button>
-        </div>
+  <div class="bg-[#0F241A] text-slate-200 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <span class="font-bold text-[#E9D8A6]">Observatório Digital Público</span>
+        <span class="opacity-50" aria-hidden="true">•</span>
+        <span>Decreto Municipal nº 2.015/2024 • Balneário Barra do Sul (SC) • PPGTA / IFC</span>
       </div>
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 flex-1">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language" data-i18n-skip>
+        <span class="lang-switch-icon" aria-hidden="true">🌐</span>
+        <button type="button" class="lang-btn" data-lang-set="pt" aria-pressed="true" lang="pt-BR">PT-BR<span class="sr-only"> — Português (Brasil)</span></button>
+        <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false" lang="en-US">EN-US<span class="sr-only"> — English (United States)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero-header text-white shadow-md">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div class="flex items-center gap-3.5 flex-1 min-w-0">
           <!-- Símbolo Oficial do PNML II -->
-          <div class="self-start sm:self-center shrink-0 bg-white rounded-2xl p-2 sm:p-2.5 shadow-xl ring-2 ring-white/35">
+          <div class="shrink-0 bg-white rounded-xl p-1.5 shadow-lg ring-1 ring-white/40">
             <img src="assets/logos/logo_pnml2.png"
               alt="Símbolo do Parque Natural Municipal do Linguado II — Santa Catarina, Brasil"
-              class="h-20 sm:h-24 lg:h-28 w-auto object-contain block" />
+              class="h-12 sm:h-14 w-auto object-contain block" />
           </div>
 
           <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center gap-2 mb-2.5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#E9D8A6]">
-                Observatório Digital Público • Decreto Municipal nº 2.015/2024
-              </span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-black/20 border border-white/15 text-slate-100">
-                Balneário Barra do Sul • Baía da Babitonga (SC)
-              </span>
-            </div>
-
-            <h1 id="topo-heading" tabindex="-1" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight focus:outline-none">
+            <h1 id="topo-heading" tabindex="-1" class="text-xl sm:text-2xl lg:text-[1.65rem] font-black tracking-tight text-white leading-tight focus:outline-none">
               Parque Natural Municipal do Linguado II (PNML II)
             </h1>
-            <p class="mt-2 text-sm sm:text-base text-slate-100/95 max-w-3xl font-medium">
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-100/95 max-w-3xl font-medium">
               Observatório Geoespacial 3D, Dinâmica da Paisagem (1957–2023), Carbono Azul e Subsídios ao Plano de Manejo
             </p>
           </div>
         </div>
 
-        <!-- Selo Institucional Claro (IFC + SEMMAM clicáveis) com contraste garantido -->
-        <div class="institutional-badge self-start lg:self-center shrink-0">
-          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded-lg p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
-            <img src="assets/logos/logo_ifc.png" alt="" class="h-12 sm:h-14 w-auto object-contain" />
+        <!-- Selo Institucional Compacto (IFC + SEMMAM clicáveis) -->
+        <div class="institutional-badge self-start md:self-center shrink-0 py-1.5 px-3 gap-2.5">
+          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
+            <img src="assets/logos/logo_ifc.png" alt="" class="h-9 sm:h-10 w-auto object-contain" />
           </a>
-          <div class="w-px h-10 bg-slate-200" aria-hidden="true"></div>
-          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="rounded-lg p-0.5 hover:opacity-85 transition" aria-label="Site da SEMMAM">
-            <img src="assets/logos/logo_semmam.png" alt="" class="h-12 sm:h-14 w-auto object-contain" />
-          </a>
-        </div>
-      </div>
-
-      <div class="mt-5 pt-3 border-t border-white/20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="text-xs sm:text-[13px] text-slate-100/90 leading-relaxed">
-          <strong>Mestrado Profissional em Ciências Ambientais</strong> (PPGTA / IFC – Campus Araquari)
-          <span class="mx-1.5 text-[#E9D8A6]">•</span>
-          <strong>Dados RPAS-LiDAR (2023):</strong> UNIVALI / Terra Brasil / MPF / Grupo Pró-Babitonga (GPB)
-          <span class="mx-1.5 text-[#E9D8A6]">•</span>
-          <strong>Gestão Municipal:</strong> Prefeitura de Balneário Barra do Sul / SEMMAM (Decreto Municipal nº 2.015/2024)
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white hover:text-[#1B4332] border border-white/30 text-white transition">
-            <span aria-hidden="true">🎓</span> Mestrado PPGTA / IFC <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#E9D8A6] hover:bg-white text-[#1B4332] transition">
-            <span aria-hidden="true">🏛️</span> Site da SEMMAM <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://portal.univali.br/pesquisa" target="_blank" rel="noopener"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white hover:text-[#1B4332] border border-white/30 text-white transition">
-            <span aria-hidden="true">🔬</span> Pesquisa UNIVALI <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.grupoprobabitonga.com" target="_blank" rel="noopener"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white hover:text-[#1B4332] border border-white/30 text-white transition">
-            <span aria-hidden="true">🌊</span> Grupo Pró-Babitonga <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-sc/municipios/procuradoria-da-republica-no-municipio-de-joinville" target="_blank" rel="noopener"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white hover:text-[#1B4332] border border-white/30 text-white transition">
-            <span aria-hidden="true">⚖️</span> MPF Joinville <span aria-hidden="true">↗</span>
+          <div class="w-px h-8 bg-slate-200" aria-hidden="true"></div>
+          <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Site da SEMMAM">
+            <img src="assets/logos/logo_semmam.png" alt="" class="h-9 sm:h-10 w-auto object-contain" />
           </a>
         </div>
       </div>
@@ -127,30 +93,48 @@
   </header>
 
   <!-- ====================================================================== -->
-  <!-- NAVEGAÇÃO PRINCIPAL POR 6 ABAS (STICKY + QR-CODE / MOBILE FRIENDLY)    -->
+  <!-- NAVEGAÇÃO PRINCIPAL POR 6 ABAS (ÍCONES SVG + SEM CORTE EM 1280PX)      -->
   <!-- ====================================================================== -->
   <nav class="portal-nav" aria-label="Seções do Observatório do PNML II">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
       <div class="tab-scroll" role="tablist" aria-label="Módulos do Portal PNML II">
         <button id="tab-visao-geral" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-visao-geral" data-tab="visao-geral">
-          <span>📊</span><span>Visão Geral &amp; Gráficos</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          <span>Visão Geral</span>
         </button>
         <button id="tab-modelo-3d" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-modelo-3d" data-tab="modelo-3d" tabindex="-1">
-          <span>🌐</span><span>Modelo 3D &amp; Vídeos</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Modelo 3D</span>
         </button>
         <button id="tab-tour-360" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-tour-360" data-tab="tour-360" tabindex="-1">
-          <span>📸</span><span>Tour Virtual 360°</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>Tour 360°</span>
         </button>
         <button id="tab-album-fotos" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-album-fotos" data-tab="album-fotos" tabindex="-1">
-          <span>🚁</span><span>Álbum de Fotos &amp; Drone</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>
+          <span>Galeria Drone</span>
         </button>
         <button id="tab-acervo-cientifico" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-acervo-cientifico" data-tab="acervo-cientifico" tabindex="-1">
-          <span>🔬</span><span>Mapas &amp; Tabelas</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg>
+          <span>Mapas &amp; Tabelas</span>
         </button>
         <button id="tab-fotolivro-acervo" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fotolivro-acervo" data-tab="fotolivro-acervo" tabindex="-1">
-          <span>📖</span><span>Fotolivro &amp; Downloads</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Acervo &amp; Downloads</span>
         </button>
       </div>
+
+      <!-- Busca Global Instantânea ("O que você procura?") -->
+      <search class="relative w-full lg:w-64 shrink-0">
+        <label for="global-portal-search" class="sr-only">Buscar no portal PNML II</label>
+        <input id="global-portal-search" type="search" autocomplete="off"
+          placeholder="Buscar espécie, mapa, dado..."
+          oninput="runGlobalSearch(this.value)"
+          onfocus="runGlobalSearch(this.value)"
+          class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4332]" />
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <div id="global-search-results" class="global-search-results hidden" role="region" aria-live="polite" aria-label="Resultados da busca no portal"></div>
+      </search>
     </div>
   </nav>
 
@@ -213,8 +197,22 @@
         </div>
       </div>
 
+      <!-- Faixa de Navegação Interna ("Nesta página:") -->
+      <nav class="on-this-page" aria-label="Navegação rápida desta aba">
+        <span class="font-bold text-slate-500 uppercase tracking-wider text-[10.5px]">Nesta página:</span>
+        <a href="#sec-kpis">Indicadores</a>
+        <a href="#sec-graficos">Dinâmica 1957–2023</a>
+        <a href="#sec-timeline">Linha do Tempo</a>
+        <a href="#sec-comparador">Comparador</a>
+        <a href="#sec-zoneamento">Zoneamento SNUC</a>
+        <a href="#sec-carbono">Carbono Azul</a>
+        <a href="#sec-flora">Flora Ameaçada</a>
+        <a href="#sec-baseline">Baseline Zero</a>
+        <a href="#sec-educacao">Educação &amp; Escolas</a>
+      </nav>
+
       <!-- Cards KPI Principais (com traduções de escala e Glossário Científico) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div id="sec-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <article class="kpi-card border-l-4 border-l-[#1B4332]">
           <div class="text-xs font-bold uppercase tracking-wider text-[#2D6A4F]">Área Física Consolidada</div>
           <div class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">176,27 ha</div>
@@ -263,7 +261,7 @@
       </div>
 
       <!-- Resumo Quantitativo das 4 Macroclasses + Estágios Sucessionais CONAMA 417 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div id="sec-graficos" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
@@ -324,8 +322,53 @@
         </div>
       </div>
 
+      <!-- Linha do Tempo Histórica e Cartográfica (1907–2024) -->
+      <section id="sec-timeline" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm" aria-label="Linha do Tempo Histórica do Canal do Linguado e do PNML II">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1B4332]">
+              Histórico Socioambiental • 117 Anos de Transformação Costeira
+            </span>
+            <h2 class="mt-1 text-lg sm:text-xl font-bold text-[#1B4332]">Linha do Tempo — Canal do Linguado &amp; PNML II (1907–2024)</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">Da barreira ferroviária à Proteção Integral</span>
+        </div>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+          <li class="p-3 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-amber-600">
+            <div class="font-extrabold text-amber-800 text-sm">1907–1935</div>
+            <div class="font-bold text-slate-900 mt-0.5">Aterramento do Canal</div>
+            <p class="text-slate-600 mt-1 leading-snug">Fechamento hidrodinâmico para a Estrada de Ferro São Paulo–Rio Grande, induzindo assoreamento acelerado.</p>
+          </li>
+          <li class="p-3 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-slate-500">
+            <div class="font-extrabold text-slate-700 text-sm">1957</div>
+            <div class="font-bold text-slate-900 mt-0.5">Aerofoto DSG</div>
+            <p class="text-slate-600 mt-1 leading-snug">Marco cartográfico inicial: <strong>58,61 ha</strong> de Restinga Arbórea e <strong>19,38 ha</strong> de Manguezal.</p>
+          </li>
+          <li class="p-3 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-slate-600">
+            <div class="font-extrabold text-slate-800 text-sm">1978</div>
+            <div class="font-bold text-slate-900 mt-0.5">Mosaico SPU</div>
+            <p class="text-slate-600 mt-1 leading-snug">Avanço da Restinga Herbácea (<strong>74,30 ha</strong>) e consolidação inicial dos paleocordões arenosos.</p>
+          </li>
+          <li class="p-3 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-[#005F73]">
+            <div class="font-extrabold text-[#005F73] text-sm">2012</div>
+            <div class="font-bold text-slate-900 mt-0.5">LiDAR ALS (SDS/SC)</div>
+            <p class="text-slate-600 mt-1 leading-snug">Primeiro perfilamento 3D estadual (2,4 pts/m²): coalescência florestal atinge <strong>76,26 ha</strong>.</p>
+          </li>
+          <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 border-t-4 border-t-[#2D6A4F]">
+            <div class="font-extrabold text-[#1B4332] text-sm">2023</div>
+            <div class="font-bold text-slate-900 mt-0.5">RPAS-LiDAR (UNIVALI)</div>
+            <p class="text-slate-600 mt-1 leading-snug">80,4 pts/m² em hgeoHNOR2020: <strong>77,49 ha</strong> (+32,21%) de Restinga Arbórea e <strong>18.816,45 Mg C</strong>.</p>
+          </li>
+          <li class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 border-t-4 border-t-[#1B4332]">
+            <div class="font-extrabold text-[#1B4332] text-sm">2024</div>
+            <div class="font-bold text-slate-900 mt-0.5">Decreto nº 2.015/2024</div>
+            <p class="text-slate-600 mt-1 leading-snug">Criação oficial do <strong>PNML II</strong> (176,27 ha) sob regime de Proteção Integral do SNUC.</p>
+          </li>
+        </ol>
+      </section>
+
       <!-- Comparador Interativo "Antes × Depois" (1957 ↔ 2023) -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div id="sec-comparador" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
             <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E9D8A6]/60 text-[#1B4332]">
@@ -384,7 +427,7 @@
       <!-- Grade Dupla: Zoneamento 6 Zonas + Carbono Azul -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Zoneamento Ambiental 6 Zonas -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+        <div id="sec-zoneamento" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="text-lg font-bold text-[#1B4332]">Zoneamento Ambiental (6 Zonas SNUC)</h2>
@@ -424,7 +467,7 @@
         </div>
 
         <!-- Carbono Azul -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+        <div id="sec-carbono" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="text-lg font-bold text-[#005F73]">Valoração Híbrida de Carbono Azul</h2>
@@ -502,7 +545,7 @@
       </div>
 
       <!-- Vitrine Botânica: Flora Ameaçada & Tesouros Botânicos do PNML II -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div id="sec-flora" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1B4332]">
@@ -576,7 +619,7 @@
       </div>
 
       <!-- Quadro-Síntese: Linha de Base Zero (Baseline Zero) -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div id="sec-baseline" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-[#1B4332]">Linha de Base Zero (<em>Baseline Zero</em>) — Condicionantes Técnico-Jurídicas</h2>
@@ -633,6 +676,82 @@
           </div>
         </div>
       </div>
+
+      <!-- Educação Ambiental, Escolas & Ficha Metodológica Resumida -->
+      <section id="sec-educacao" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4" aria-label="Educação Ambiental, Escolas e Ficha Metodológica">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-100 text-[#005F73]">
+              Divulgação Científica &amp; Rede Escolar
+            </span>
+            <h2 class="mt-1 text-lg sm:text-xl font-bold text-[#1B4332]">Educação Ambiental, Escolas &amp; Ficha Metodológica</h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Roteiro pronto para professores, estudantes e visitantes explorarem o PNML II em sala de aula ou por QR Code nas trilhas educativas.
+            </p>
+          </div>
+          <button type="button" onclick="switchTab('fotolivro-acervo', true); setTimeout(() => document.getElementById('sec-como-citar')?.scrollIntoView({behavior:'smooth'}), 120);"
+            class="btn-secondary text-xs cursor-pointer">
+            Como Citar &amp; Dados Abertos
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <div class="font-bold text-[#1B4332] text-sm">1. Aula Imersiva com Tour 360°</div>
+            <p class="mt-1 text-slate-700 leading-relaxed">
+              Navegue pelos 27 pontos geotagados (Restinga, Manguezal e Orla do Canal) com hotspots educativos explicando apicum, maré de sizígia e espécies ameaçadas.
+            </p>
+            <button type="button" onclick="switchTab('tour-360', true)" class="mt-2.5 text-xs font-bold text-[#1B4332] underline hover:text-[#005F73] cursor-pointer">
+              Abrir Tour 360° →
+            </button>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <div class="font-bold text-amber-900 text-sm">2. Leitura do Fotolivro (32 páginas)</div>
+            <p class="mt-1 text-slate-700 leading-relaxed">
+              Material gratuito com a história do Canal do Linguado (1907–2023), guia visual da flora de restinga, fauna estuarina e pranchas de drone para impressão.
+            </p>
+            <button type="button" onclick="switchTab('fotolivro-acervo', true)" class="mt-2.5 text-xs font-bold text-amber-900 underline hover:text-[#1B4332] cursor-pointer">
+              Abrir Fotolivro →
+            </button>
+          </div>
+          <div class="p-4 rounded-xl bg-cyan-50/60 border border-cyan-200">
+            <div class="font-bold text-[#005F73] text-sm">3. Laboratório de Paisagem &amp; Clima</div>
+            <p class="mt-1 text-slate-700 leading-relaxed">
+              Use o comparador 1957 ↔ 2023 e os dados de Carbono Azul (68.993,67 t CO₂e) para trabalhar regeneração natural, mudanças climáticas e gestão de UCs.
+            </p>
+            <a href="#sec-comparador" class="inline-block mt-2.5 text-xs font-bold text-[#005F73] underline hover:text-[#1B4332]">
+              Ir ao Comparador 1957 ↔ 2023 →
+            </a>
+          </div>
+        </div>
+
+        <details class="border border-slate-200 rounded-xl bg-slate-50/80 px-4 py-3 text-xs text-slate-700">
+          <summary class="font-bold text-[#1B4332] cursor-pointer select-none">
+            Ficha Metodológica Resumida (Protocolo Científico, Referenciais &amp; Calibração FlorestaSC/IFFSC)
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 leading-relaxed">
+            <div>
+              <strong class="text-slate-900">Sensores &amp; Geodesia:</strong><br />
+              Aerofotos 1957 (DSG) e 1978 (SPU), LiDAR ALS 2012 (SDS/SC; 2,4 pts/m²) e RPAS-LiDAR 2023 (UNIVALI; 80,4 pts/m²), harmonizados em SIRGAS 2000 / UTM 22S e hgeoHNOR2020 (+0,34 m).
+            </div>
+            <div>
+              <strong class="text-slate-900">Acurácia &amp; Validação:</strong><br />
+              Auditoria temática independente por Olofsson et al. (2014) (n = 311; OAw = 94,14%) + holdout espacial 70/30 no Random Forest CONAMA 417 (OA = 92,83%, consistência algorítmica).
+            </div>
+            <div>
+              <strong class="text-slate-900">Carbono Azul &amp; Incerteza:</strong><br />
+              Arranjo híbrido IPCC Tier 2–3 aéreo (5.200,72 ± 795,44 Mg C; ±15,29%) + Tier 2 solo 0–100 cm (13.615,73 Mg C), consolidando 18.816,45 ± 3.099,27 Mg C (±16,47%).
+            </div>
+            <div>
+              <strong class="text-slate-900">Integração Estadual (SC):</strong><br />
+              Calibração dendrométrica e florística alinhada ao
+              <a href="https://florestasc-furb.github.io/" target="_blank" rel="noopener" class="font-bold text-[#1B4332] underline">Programa FlorestaSC (IFFSC/FURB)</a>
+              e ao mapa estadual de restinga no
+              <a href="https://monitora.furb.br/maps/47/view#/" target="_blank" rel="noopener" class="font-bold text-[#005F73] underline">MonitoraSC</a>.
+            </div>
+          </div>
+        </details>
+      </section>
 
       <!-- Bloco de 3 Cards: Localização (SIBBS), Como Cuidar & Guia Flora Restinga SC -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1001,7 +1120,7 @@
           </search>
         </div>
 
-        <div class="flex flex-wrap gap-1.5 mb-4" role="group" aria-label="Categorias das Tabelas Científicas">
+        <div class="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Categorias das Tabelas Científicas">
           <button type="button" class="filter-chip active" data-tbl-filter="all" onclick="setTableFilter('all')">Todas (25)</button>
           <button type="button" class="filter-chip" data-tbl-filter="flora" onclick="setTableFilter('flora')">🌿 Flora &amp; Campo (2)</button>
           <button type="button" class="filter-chip" data-tbl-filter="dinamica" onclick="setTableFilter('dinamica')">Dinâmica 1957–2023 (10)</button>
@@ -1009,6 +1128,16 @@
           <button type="button" class="filter-chip" data-tbl-filter="carbono" onclick="setTableFilter('carbono')">Carbono Azul (2)</button>
           <button type="button" class="filter-chip" data-tbl-filter="acuracia" onclick="setTableFilter('acuracia')">Acurácia &amp; Olofsson (3)</button>
           <button type="button" class="filter-chip" data-tbl-filter="manejo" onclick="setTableFilter('manejo')">Zoneamento SNUC (2)</button>
+        </div>
+
+        <!-- Filtros rápidos de Status de Ameaça para o Quadro 1 (Flora) -->
+        <div id="flora-threat-bar" class="flex flex-wrap items-center gap-1.5 mb-4 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs" role="group" aria-label="Filtros de conservação da Flora (Quadro 1)">
+          <span class="font-bold text-[#1B4332] text-[11px] mr-1">Filtro Flora (Quadro 1):</span>
+          <button type="button" class="filter-chip active" data-flora-threat="all" onclick="setFloraThreatFilter('all')">Todos (49)</button>
+          <button type="button" class="filter-chip" data-flora-threat="cren" onclick="setFloraThreatFilter('cren')">CR / EN (Ameaçadas)</button>
+          <button type="button" class="filter-chip" data-flora-threat="vu" onclick="setFloraThreatFilter('vu')">VU (Vulneráveis)</button>
+          <button type="button" class="filter-chip" data-flora-threat="endemica" onclick="setFloraThreatFilter('endemica')">Endêmicas SC</button>
+          <button type="button" class="filter-chip" data-flora-threat="campo" onclick="setFloraThreatFilter('campo')">Parcelas de Campo</button>
         </div>
 
         <p class="i18n-en-only mb-3 text-[11.5px] text-slate-600 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
@@ -1142,6 +1271,50 @@
           </div>
         </article>
       </div>
+
+      <!-- Bloco "Como Citar" (ABNT / APA / BibTeX) + Licença Aberta CC BY 4.0 -->
+      <section id="sec-como-citar" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4" aria-label="Como Citar este Portal e os Dados Abertos">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1B4332]">Referência Científica &amp; Dados Abertos</span>
+              <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener"
+                class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 transition">
+                Licença CC BY 4.0 ↗
+              </a>
+            </div>
+            <h3 class="mt-1.5 text-base sm:text-lg font-bold text-[#1B4332]">Como Citar a Dissertação, o Portal e os GeoPackages</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Os arquivos vetoriais (.gpkg), tabelas (.csv), pranchas e publicações deste portal são disponibilizados em acesso aberto mediante atribuição de fonte (CC BY 4.0).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Formato da citação">
+            <button type="button" class="filter-chip active" data-cite-fmt="abnt" onclick="setCitationFormat('abnt')">ABNT</button>
+            <button type="button" class="filter-chip" data-cite-fmt="apa" onclick="setCitationFormat('apa')">APA</button>
+            <button type="button" class="filter-chip" data-cite-fmt="bibtex" onclick="setCitationFormat('bibtex')">BibTeX</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <pre id="citation-box" data-i18n-skip class="text-xs font-mono text-slate-800 whitespace-pre-wrap break-words leading-relaxed m-0">HOLOWKA, M. A. Análise espaço-temporal da dinâmica da paisagem e modelagem tridimensional por RPAS-LiDAR no Parque Natural Municipal do Linguado II (1957–2023): subsídios ao Plano de Manejo e valoração do Carbono Azul. 2026. 194 f. Dissertação (Mestrado Profissional em Ciências Ambientais) – Instituto Federal Catarinense, Campus Araquari, Araquari, 2026. Observatório Digital disponível em: https://pnml2.github.io/.</pre>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+            <span class="copy-wrap">
+              <button type="button" class="copy-button" command="--copy" commandfor="citation-box">
+                <svg class="icon-copy w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copiar Citação</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+              <span>Referências estaduais integradas:</span>
+              <a href="https://florestasc-furb.github.io/" target="_blank" rel="noopener" class="font-bold text-[#1B4332] underline hover:text-[#005F73]">FlorestaSC (FURB) ↗</a>
+              <a href="https://monitora.furb.br/maps/47/view#/" target="_blank" rel="noopener" class="font-bold text-[#005F73] underline hover:text-[#1B4332]">MonitoraSC Restinga ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
   </main>
@@ -1240,14 +1413,17 @@
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between items-center gap-2.5">
           <div>
             <div class="font-bold text-slate-800">Apoio Socioambiental &amp; Referências</div>
-            <div class="text-slate-600 mt-0.5">MPF / Grupo Pró-Babitonga (GPB) • Restinga SC (UFSC)</div>
+            <div class="text-slate-600 mt-0.5">MPF / Grupo Pró-Babitonga (GPB) • FlorestaSC (FURB) • Restinga SC</div>
           </div>
           <div class="flex flex-wrap gap-1.5 w-full">
-            <a href="https://www.grupoprobabitonga.com" target="_blank" rel="noopener" class="btn-primary text-xs py-1.5 px-2.5 flex-1">
-              <span aria-hidden="true">🌊</span> Grupo Pró-Babitonga <span aria-hidden="true">↗</span>
+            <a href="https://www.grupoprobabitonga.com" target="_blank" rel="noopener" class="btn-primary text-xs py-1.5 px-2 flex-1">
+              Grupo Pró-Babitonga ↗
             </a>
-            <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-sc/municipios/procuradoria-da-republica-no-municipio-de-joinville" target="_blank" rel="noopener" class="btn-secondary text-xs py-1.5 px-2.5 flex-1">
-              <span aria-hidden="true">⚖️</span> MPF Joinville <span aria-hidden="true">↗</span>
+            <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-sc/municipios/procuradoria-da-republica-no-municipio-de-joinville" target="_blank" rel="noopener" class="btn-secondary text-xs py-1.5 px-2 flex-1">
+              MPF Joinville ↗
+            </a>
+            <a href="https://florestasc-furb.github.io/" target="_blank" rel="noopener" class="btn-secondary text-xs py-1.5 px-2 w-full">
+              FlorestaSC / IFFSC (FURB) ↗
             </a>
           </div>
         </div>
@@ -1256,33 +1432,75 @@
   </section>
 
   <!-- ====================================================================== -->
-  <!-- RODAPÉ INSTITUCIONAL COM LOGOS IFC E SEMMAM                            -->
+  <!-- RODAPÉ INSTITUCIONAL ESTRUTURADO EM 4 COLUNAS                          -->
   <!-- ====================================================================== -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pb-20 sm:pb-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs flex flex-col md:flex-row justify-between gap-4 items-start md:items-center">
-      <div class="flex items-center gap-3.5">
-        <div class="bg-white rounded-xl p-1.5 shadow shrink-0">
-          <img src="assets/logos/logo_pnml2.png" alt="Símbolo PNML II" loading="lazy" width="44" height="48" class="h-12 w-auto object-contain block" />
+  <footer class="bg-[#0F241A] text-slate-300 border-t border-white/10 pb-20 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Coluna 1: Identidade, Idioma & Licença -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="bg-white rounded-xl p-1.5 shadow shrink-0">
+            <img src="assets/logos/logo_pnml2.png" alt="Símbolo PNML II" loading="lazy" width="44" height="48" class="h-11 w-auto object-contain block" />
+          </div>
+          <div>
+            <strong class="text-white text-sm leading-snug block">PNML II — Observatório Digital</strong>
+            <span class="text-[11px] text-[#E9D8A6]">Balneário Barra do Sul (SC)</span>
+          </div>
         </div>
-        <div>
-          <strong class="text-white text-sm">Portal Digital Integrado — Parque Natural Municipal do Linguado II (PNML II)</strong><br />
-          Autor: Matheus Andrade Holowka • Contato: <a href="mailto:matheusholowka@hotmail.com" class="text-[#E9D8A6] underline hover:text-white">matheusholowka@hotmail.com</a> • PPGTA / IFC – Campus Araquari • Balneário Barra do Sul (SC)<br />
-          <span class="text-slate-400">Referencial Geodésico: SIRGAS 2000 / UTM 22S (EPSG:31982) • hgeoHNOR2020</span>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
+        <p class="text-slate-400 leading-relaxed">
+          Dados geoespaciais, modelos 3D RPAS-LiDAR e subsídios científicos ao Plano de Manejo sob licença aberta <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener" class="text-[#E9D8A6] underline hover:text-white">CC BY 4.0</a>.
+        </p>
         <div class="lang-switch lang-switch-dark" role="group" aria-label="Idioma / Language" data-i18n-skip>
           <span class="lang-switch-icon" aria-hidden="true">🌐</span>
           <button type="button" class="lang-btn" data-lang-set="pt" aria-pressed="true" lang="pt-BR">PT-BR<span class="sr-only"> — Português (Brasil)</span></button>
           <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false" lang="en-US">EN-US<span class="sr-only"> — English (United States)</span></button>
         </div>
-        <div class="institutional-badge py-2 px-3">
+      </div>
+
+      <!-- Coluna 2: Acesso Rápido às Abas -->
+      <div>
+        <h3 class="text-white font-bold uppercase tracking-wider text-[11px] mb-2.5 font-sans">Acesso Rápido</h3>
+        <ul class="space-y-1.5">
+          <li><button type="button" onclick="switchTab('visao-geral', true)" class="hover:text-[#E9D8A6] transition cursor-pointer">Visão Geral &amp; Indicadores</button></li>
+          <li><button type="button" onclick="switchTab('modelo-3d', true)" class="hover:text-[#E9D8A6] transition cursor-pointer">Modelo 3D Interativo (WebGL)</button></li>
+          <li><button type="button" onclick="switchTab('tour-360', true)" class="hover:text-[#E9D8A6] transition cursor-pointer">Tour Virtual 360° (27 Pontos)</button></li>
+          <li><button type="button" onclick="switchTab('album-fotos', true)" class="hover:text-[#E9D8A6] transition cursor-pointer">Galeria Drone &amp; Fauna</button></li>
+          <li><button type="button" onclick="switchTab('acervo-cientifico', true)" class="hover:text-[#E9D8A6] transition cursor-pointer">Mapas, Pranchas &amp; 25 Tabelas CSV</button></li>
+          <li><button type="button" onclick="switchTab('fotolivro-acervo', true)" class="hover:text-[#E9D8A6] transition cursor-pointer">Fotolivro, Dissertação &amp; Como Citar</button></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Plataformas & Parceiros -->
+      <div>
+        <h3 class="text-white font-bold uppercase tracking-wider text-[11px] mb-2.5 font-sans">Plataformas &amp; Parceiros</h3>
+        <ul class="space-y-1.5">
+          <li><a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="hover:text-[#E9D8A6] transition">Mestrado PPGTA / IFC – Araquari ↗</a></li>
+          <li><a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="hover:text-[#E9D8A6] transition">SEMMAM — Balneário Barra do Sul ↗</a></li>
+          <li><a href="https://florestasc-furb.github.io/" target="_blank" rel="noopener" class="hover:text-[#E9D8A6] transition">Programa FlorestaSC / IFFSC (FURB) ↗</a></li>
+          <li><a href="https://monitora.furb.br/maps/47/view#/" target="_blank" rel="noopener" class="hover:text-[#E9D8A6] transition">MonitoraSC — Restinga de SC ↗</a></li>
+          <li><a href="https://portal.univali.br/pesquisa" target="_blank" rel="noopener" class="hover:text-[#E9D8A6] transition">Pesquisa UNIVALI ↗</a></li>
+          <li><a href="https://www.grupoprobabitonga.com" target="_blank" rel="noopener" class="hover:text-[#E9D8A6] transition">Grupo Pró-Babitonga (GPB) ↗</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 4: Contato & Referencial Geodésico -->
+      <div class="space-y-3">
+        <h3 class="text-white font-bold uppercase tracking-wider text-[11px] mb-2.5 font-sans">Contato &amp; Referencial</h3>
+        <div class="space-y-1 text-slate-300 leading-relaxed">
+          <div><strong class="text-white">Autor:</strong> Matheus Andrade Holowka</div>
+          <div><strong class="text-white">E-mail:</strong> <a href="mailto:matheusholowka@hotmail.com" class="text-[#E9D8A6] underline hover:text-white">matheusholowka@hotmail.com</a></div>
+          <div class="text-slate-400 text-[11px] pt-1">
+            SIRGAS 2000 / UTM 22S (EPSG:31982)<br />
+            Datum Vertical: Imbituba / hgeoHNOR2020
+          </div>
+        </div>
+        <div class="institutional-badge py-1.5 px-2.5 gap-2">
           <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
-            <img src="assets/logos/logo_ifc.png" alt="" loading="lazy" class="h-10 w-auto object-contain" />
+            <img src="assets/logos/logo_ifc.png" alt="" loading="lazy" class="h-8 w-auto object-contain" />
           </a>
-          <div class="w-px h-8 bg-slate-200" aria-hidden="true"></div>
+          <div class="w-px h-7 bg-slate-200" aria-hidden="true"></div>
           <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Site da SEMMAM">
-            <img src="assets/logos/logo_semmam.png" alt="" loading="lazy" class="h-10 w-auto object-contain" />
+            <img src="assets/logos/logo_semmam.png" alt="" loading="lazy" class="h-8 w-auto object-contain" />
           </a>
         </div>
       </div>
