@@ -57,7 +57,7 @@ h1, h2, h3, .font-serif-title {
 
 @media (min-width: 1024px) {
   .hero-header {
-    min-height: 335px;
+    min-height: 360px;
   }
 }
 
@@ -89,14 +89,14 @@ h1, h2, h3, .font-serif-title {
 }
 
 .hero-logo-pnml {
-  height: 92px;
+  height: 108px;
   width: auto;
   object-fit: contain;
   display: block;
 }
 
 .hero-logo-partner {
-  height: 62px;
+  height: 74px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -113,10 +113,10 @@ h1, h2, h3, .font-serif-title {
 
 @media (min-width: 640px) {
   .hero-logo-pnml {
-    height: 136px;
+    height: 164px;
   }
   .hero-logo-partner {
-    height: 96px;
+    height: 118px;
   }
 }
 
