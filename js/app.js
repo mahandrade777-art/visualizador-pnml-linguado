@@ -1469,6 +1469,13 @@ const HERO_SCENES = {
     badgePt: 'Fauna Estuarina em Movimento • PNML II (176,27 ha)',
     badgeEn: 'Living Estuarine Wildlife • PNML II (176.27 ha)',
   },
+  mangue: {
+    type: 'video',
+    src: 'media/videos/PNML_II_Raizes_Manguezal_web.mp4',
+    poster: 'media/videos/poster_raizes_manguezal.jpg',
+    badgePt: 'Rizóforos & Fluxo de Maré • Carbono Azul (264,98 Mg C/ha)',
+    badgeEn: 'Prop Roots & Tidal Flow • Blue Carbon (264.98 Mg C/ha)',
+  },
   dossel: {
     type: 'video',
     src: 'media/videos/PNML_II_Cenario_Costeiro_web.mp4',

@@ -165,6 +165,7 @@
           <!-- Seletor de Cena Ambiente + Controle Pausar/Reproduzir (WCAG 2.2.2) -->
           <div class="hero-ambient-bar" role="group" aria-label="Cenas de fundo do painel de abertura">
             <button type="button" class="hero-scene-btn active" data-hero-scene="guaras" onclick="setHeroScene('guaras')">Guarás</button>
+            <button type="button" class="hero-scene-btn" data-hero-scene="mangue" onclick="setHeroScene('mangue')">Manguezal</button>
             <button type="button" class="hero-scene-btn" data-hero-scene="dossel" onclick="setHeroScene('dossel')">Dossel</button>
             <button type="button" class="hero-scene-btn" data-hero-scene="drone" onclick="setHeroScene('drone')">Drone</button>
             <button type="button" id="hero-ambient-toggle" class="hero-pause-btn" onclick="toggleHeroAmbientPlayback()">Pausar</button>
@@ -1089,6 +1090,24 @@
                 <p class="text-xs text-slate-600 mt-1">Perspectiva ascendente do fuste maduro, lianas e estrato epifítico denso sob o dossel fechado característico dos estágios Avançado e Primário.</p>
               </div>
               <a href="media/videos/PNML_II_Cenario_Costeiro_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe HD (2,47 MB)</a>
+            </div>
+          </article>
+
+          <!-- Vídeo 6: Fluxo de Maré entre Raízes do Manguezal -->
+          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+            <div class="aspect-video bg-black">
+              <video loading="lazy" controls width="1280" height="720" preload="metadata" playsinline loop poster="media/videos/poster_raizes_manguezal.jpg" class="w-full h-full object-cover">
+                <source src="media/videos/PNML_II_Raizes_Manguezal_web.mp4" type="video/mp4" />
+                Seu navegador não suporta vídeo HTML5.
+              </video>
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-100 text-[#005F73]">Carbono Azul • 264,98 Mg C/ha</span>
+                <h4 class="mt-1.5 text-sm font-bold text-slate-900">Fluxo de Maré entre Rizóforos e Pneumatóforos</h4>
+                <p class="text-xs text-slate-600 mt-1">Circulação estuarina sob raízes-escoras e pneumatóforos do manguezal (MDT ≤ 0,80 m), berçário marinho e maior reservatório de Carbono Azul da ilha.</p>
+              </div>
+              <a href="media/videos/PNML_II_Raizes_Manguezal_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe HD (2,08 MB)</a>
             </div>
           </article>
         </div>

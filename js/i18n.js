@@ -646,6 +646,10 @@
     "Dossel Clímax da Restinga Arbórea & Epifitismo": "Climax Arboreal Restinga Canopy & Epiphytism",
     "Perspectiva ascendente do fuste maduro, lianas e estrato epifítico denso sob o dossel fechado característico dos estágios Avançado e Primário.": "Upward view of a mature trunk, lianas, and dense epiphytic layer beneath the closed canopy typical of Advanced and Primary stages.",
     "⬇ Baixar Clipe HD (2,47 MB)": "⬇ Download HD Clip (2.47 MB)",
+    "Carbono Azul • 264,98 Mg C/ha": "Blue Carbon • 264.98 Mg C/ha",
+    "Fluxo de Maré entre Rizóforos e Pneumatóforos": "Tidal Flow Through Prop Roots & Pneumatophores",
+    "Circulação estuarina sob raízes-escoras e pneumatóforos do manguezal (MDT ≤ 0,80 m), berçário marinho e maior reservatório de Carbono Azul da ilha.": "Estuarine tidal flow among mangrove prop roots and pneumatophores (DTM ≤ 0.80 m), marine nursery and the island's highest Blue Carbon pool.",
+    "⬇ Baixar Clipe HD (2,08 MB)": "⬇ Download HD Clip (2.08 MB)",
 
     // ---- Álbum (JSON) ----
     "Acervo 360° / Fotolivro PNML II": "360° Collection / PNML II Photobook",
