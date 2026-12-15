@@ -41,7 +41,7 @@ h1, h2, h3, .font-serif-title {
   background:
     linear-gradient(135deg, rgba(27, 67, 50, 0.82) 0%, rgba(45, 106, 79, 0.72) 48%, rgba(0, 95, 115, 0.82) 100%),
     url('../assets/og_preview_pnml2.jpg') center 45% / cover no-repeat;
-  min-height: 230px;
+  min-height: 185px;
   display: flex;
   align-items: center;
   position: relative;
@@ -51,13 +51,13 @@ h1, h2, h3, .font-serif-title {
 
 @media (min-width: 640px) {
   .hero-header {
-    min-height: 300px;
+    min-height: 245px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-header {
-    min-height: 360px;
+    min-height: 270px;
   }
 }
 
@@ -89,34 +89,43 @@ h1, h2, h3, .font-serif-title {
 }
 
 .hero-logo-pnml {
-  height: 108px;
+  height: 72px;
   width: auto;
   object-fit: contain;
   display: block;
 }
 
 .hero-logo-partner {
-  height: 74px;
+  height: 48px;
   width: auto;
   object-fit: contain;
   display: block;
 }
 
 .hero-title-main {
-  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
-  line-height: 1.1;
+  font-size: clamp(1.35rem, 2.35vw, 2.25rem);
+  line-height: 1.15;
 }
 
 .hero-subtitle-main {
-  font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+  font-size: clamp(0.82rem, 1.05vw, 1.05rem);
 }
 
 @media (min-width: 640px) {
   .hero-logo-pnml {
-    height: 164px;
+    height: 104px;
   }
   .hero-logo-partner {
-    height: 118px;
+    height: 68px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-logo-pnml {
+    height: 116px;
+  }
+  .hero-logo-partner {
+    height: 78px;
   }
 }
 
