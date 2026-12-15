@@ -88,6 +88,38 @@ h1, h2, h3, .font-serif-title {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.68);
 }
 
+.hero-logo-pnml {
+  height: 92px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-logo-partner {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-title-main {
+  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
+  line-height: 1.1;
+}
+
+.hero-subtitle-main {
+  font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+}
+
+@media (min-width: 640px) {
+  .hero-logo-pnml {
+    height: 136px;
+  }
+  .hero-logo-partner {
+    height: 96px;
+  }
+}
+
 .hero-header::after {
   content: '';
   position: absolute;
