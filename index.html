@@ -58,34 +58,37 @@
   </div>
 
   <header class="hero-header text-white shadow-md">
-    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="flex items-center gap-4 sm:gap-5 flex-1 min-w-0">
+    <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" poster="media/videos/poster_flow_dossel_brisa.jpg" aria-hidden="true">
+      <source src="media/videos/Flow_Dossel_Brisa_web.mp4" type="video/mp4" />
+    </video>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div class="flex items-center gap-3.5 flex-1 min-w-0">
           <!-- Símbolo Oficial do PNML II -->
-          <div class="shrink-0 bg-white rounded-2xl p-2 shadow-xl ring-2 ring-white/50">
+          <div class="shrink-0 bg-white rounded-xl p-1.5 shadow-lg ring-1 ring-white/40">
             <img src="assets/logos/logo_pnml2.png"
               alt="Símbolo do Parque Natural Municipal do Linguado II — Santa Catarina, Brasil"
-              class="h-20 sm:h-24 lg:h-28 w-auto object-contain block" />
+              class="h-12 sm:h-14 w-auto object-contain block" />
           </div>
 
           <div class="flex-1 min-w-0">
-            <h1 id="topo-heading" tabindex="-1" class="text-2xl sm:text-4xl lg:text-[2.55rem] font-black tracking-tight text-white leading-tight focus:outline-none">
+            <h1 id="topo-heading" tabindex="-1" class="text-xl sm:text-2xl lg:text-[1.65rem] font-black tracking-tight text-white leading-tight focus:outline-none">
               Parque Natural Municipal do Linguado II (PNML II)
             </h1>
-            <p class="mt-2 text-sm sm:text-base lg:text-lg text-white/95 max-w-3xl font-semibold leading-snug">
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-100/95 max-w-3xl font-medium">
               Observatório Geoespacial 3D, Dinâmica da Paisagem (1957–2023), Carbono Azul e Subsídios ao Plano de Manejo
             </p>
           </div>
         </div>
 
-        <!-- Selo Institucional Ampliado (IFC + SEMMAM clicáveis) -->
-        <div class="institutional-badge self-start lg:self-center shrink-0 py-2.5 px-4 gap-4">
+        <!-- Selo Institucional Compacto (IFC + SEMMAM clicáveis) -->
+        <div class="institutional-badge self-start md:self-center shrink-0 py-1.5 px-3 gap-2.5">
           <a href="https://ppgta.ifc.edu.br/" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Mestrado PPGTA / IFC">
-            <img src="assets/logos/logo_ifc.png" alt="" class="h-14 sm:h-16 lg:h-20 w-auto object-contain" />
+            <img src="assets/logos/logo_ifc.png" alt="" class="h-9 sm:h-10 w-auto object-contain" />
           </a>
-          <div class="w-px h-14 sm:h-16 bg-slate-300" aria-hidden="true"></div>
+          <div class="w-px h-8 bg-slate-200" aria-hidden="true"></div>
           <a href="https://balneariobarradosul.atende.net/subportal/secretaria-de-meio-ambiente-semmam" target="_blank" rel="noopener" class="rounded p-0.5 hover:opacity-85 transition" aria-label="Site da SEMMAM">
-            <img src="assets/logos/logo_semmam.png" alt="" class="h-14 sm:h-16 lg:h-20 w-auto object-contain" />
+            <img src="assets/logos/logo_semmam.png" alt="" class="h-9 sm:h-10 w-auto object-contain" />
           </a>
         </div>
       </div>
@@ -148,32 +151,17 @@
     <!-- ==================================================================== -->
     <section id="panel-visao-geral" role="tabpanel" aria-labelledby="tab-visao-geral" class="tab-panel space-y-8">
 
-      <!-- Vitrine Visual de Abertura: Vídeo Ambiente (Guarás / Dossel / Drone) + Vídeo 3D do Parque -->
+      <!-- Vitrine Visual de Abertura: Foto Aérea Panorâmica + Vídeo 3D do Parque -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <figure class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 min-h-[280px] sm:min-h-[340px] flex flex-col justify-end group">
-          <img id="hero-drone-photo" src="media/album/full/01_drone_panorama_ilha_linguado.jpg"
+        <figure class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 min-h-[260px] sm:min-h-[320px] flex flex-col justify-end group">
+          <img src="media/album/full/01_drone_panorama_ilha_linguado.jpg"
             alt="Vista aérea panorâmica do Parque Natural Municipal do Linguado II e Canal do Linguado na Baía da Babitonga"
             fetchpriority="high" width="1600" height="900"
-            class="absolute inset-0 w-full h-full object-cover" />
-          <video id="hero-ambient-video" autoplay muted loop playsinline width="1280" height="720"
-            poster="media/videos/poster_guaras_manguezal.jpg" preload="auto" aria-hidden="true"
-            class="absolute inset-0 w-full h-full object-cover hero-ambient-video">
-            <source id="hero-ambient-src" src="media/videos/PNML_II_Guaras_Manguezal_web.mp4" type="video/mp4" />
-          </video>
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/20" aria-hidden="true"></div>
-
-          <!-- Seletor de Cena Ambiente + Controle Pausar/Reproduzir (WCAG 2.2.2) -->
-          <div class="hero-ambient-bar" role="group" aria-label="Cenas de fundo do painel de abertura">
-            <button type="button" class="hero-scene-btn active" data-hero-scene="guaras" onclick="setHeroScene('guaras')">Guarás</button>
-            <button type="button" class="hero-scene-btn" data-hero-scene="mangue" onclick="setHeroScene('mangue')">Manguezal</button>
-            <button type="button" class="hero-scene-btn" data-hero-scene="dossel" onclick="setHeroScene('dossel')">Dossel</button>
-            <button type="button" class="hero-scene-btn" data-hero-scene="drone" onclick="setHeroScene('drone')">Drone</button>
-            <button type="button" id="hero-ambient-toggle" class="hero-pause-btn" onclick="toggleHeroAmbientPlayback()">Pausar</button>
-          </div>
-
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" aria-hidden="true"></div>
           <figcaption class="relative z-10 p-4 sm:p-5 text-white">
-            <span id="hero-scene-badge" class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E9D8A6] text-[#1B4332]">
-              Fauna Estuarina em Movimento • PNML II (176,27 ha)
+            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E9D8A6] text-[#1B4332]">
+              Vista Aérea Oficial • PNML II (176,27 ha)
             </span>
             <h2 class="mt-1.5 text-base sm:text-xl font-bold text-white leading-snug">
               Ilha do Linguado — Mosaico de Restinga Arbórea, Manguezal e Apicum na Baía da Babitonga
@@ -194,7 +182,7 @@
 
         <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
           <div class="relative aspect-video lg:flex-1 bg-black">
-            <video id="hero-video-3d" autoplay muted loop playsinline controls width="1280" height="720" preload="auto" poster="media/videos/poster_orto_3d_2023.jpg"
+            <video id="hero-video-3d" autoplay muted loop playsinline controls preload="auto" poster="media/videos/poster_orto_3d_2023.jpg"
               class="w-full h-full object-cover">
               <source src="media/videos/Video_3D_PNML_II_2023_Ortomosaico_LiDAR_web.mp4" type="video/mp4" />
               Seu navegador não suporta vídeo HTML5.
@@ -546,12 +534,18 @@
 
         <!-- Carbono Azul -->
         <div id="sec-carbono" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-lg font-bold text-[#005F73]">Valoração Híbrida de Carbono Azul</h2>
-              <p class="text-xs text-slate-600">Híbrido Tier 2–3 (RPAS-LiDAR espacial Tier 3 + alometria regional IFFSC) + Tier 2 Solo (0–100 cm)</p>
+          <div class="ambient-banner rounded-xl p-4 mb-4 text-white shadow-sm">
+            <video class="ambient-banner-video" autoplay muted loop playsinline preload="metadata" poster="media/videos/poster_flow_mare_canal.jpg" aria-hidden="true">
+              <source src="media/videos/Flow_Mare_Canal_web.mp4" type="video/mp4" />
+            </video>
+            <div class="ambient-banner-overlay-estuary" aria-hidden="true"></div>
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-white drop-shadow-sm">Valoração Híbrida de Carbono Azul</h2>
+                <p class="text-xs text-slate-100/95 mt-0.5">Híbrido Tier 2–3 (RPAS-LiDAR espacial Tier 3 + alometria regional IFFSC) + Tier 2 Solo (0–100 cm)</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/20 backdrop-blur border border-white/30 text-white">±16,47% Incerteza</span>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-100 text-[#005F73]">±16,47% Incerteza</span>
           </div>
 
           <div class="chart-box mb-4">
@@ -624,19 +618,25 @@
 
       <!-- Vitrine Botânica: Flora Ameaçada & Tesouros Botânicos do PNML II -->
       <div id="sec-flora" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1B4332]">
-              Patrimônio Botânico • MMA nº 148/2022 &amp; CONSEMA nº 51/2014 (SC)
-            </span>
-            <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-[#1B4332]">Flora Ameaçada &amp; Tesouros Botânicos do PNML II</h2>
-            <p class="text-xs text-slate-600 mt-0.5 max-w-3xl">
-              Em alinhamento ao <strong>DSA/PMMA (SIBBS)</strong> e ao <strong>IFFSC</strong>, Balneário Barra do Sul é classificado em <strong>Floresta de Restinga</strong> e <strong>Manguezal</strong> (com faixa de transição para Floresta Ombrófila Densa de Terras Baixas no morrote cristalino). Nas parcelas preliminares de campo foram registradas espécies ameaçadas e endêmicas protegidas por lei.
-            </p>
+        <div class="ambient-banner rounded-xl p-4 sm:p-5 mb-5 text-white shadow-sm">
+          <video class="ambient-banner-video" autoplay muted loop playsinline preload="metadata" poster="media/videos/poster_flow_luz_floresta.jpg" aria-hidden="true">
+            <source src="media/videos/Flow_Luz_Floresta_web.mp4" type="video/mp4" />
+          </video>
+          <div class="ambient-banner-overlay-forest" aria-hidden="true"></div>
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E9D8A6] text-[#1B4332]">
+                Patrimônio Botânico • MMA nº 148/2022 &amp; CONSEMA nº 51/2014 (SC)
+              </span>
+              <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-white drop-shadow-sm">Flora Ameaçada &amp; Tesouros Botânicos do PNML II</h2>
+              <p class="text-xs text-slate-100/95 mt-1 max-w-3xl">
+                Em alinhamento ao <strong>DSA/PMMA (SIBBS)</strong> e ao <strong>IFFSC</strong>, Balneário Barra do Sul é classificado em <strong>Floresta de Restinga</strong> e <strong>Manguezal</strong> (com faixa de transição para Floresta Ombrófila Densa de Terras Baixas no morrote cristalino). Nas parcelas preliminares de campo foram registradas espécies ameaçadas e endêmicas protegidas por lei.
+              </p>
+            </div>
+            <button id="btn-flora-quadro1" type="button" onclick="openFloraTable('quadro-1-flora')" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-[#E9D8A6] hover:bg-white text-[#1B4332] shadow-sm transition shrink-0 cursor-pointer">
+              🌿 Ver Lista Completa da Flora (Quadro 1 • <span id="quadro1-taxon-count">49</span> Táxons)
+            </button>
           </div>
-          <button id="btn-flora-quadro1" type="button" onclick="openFloraTable('quadro-1-flora')" class="btn-primary text-xs shrink-0 cursor-pointer">
-            🌿 Ver Lista Completa da Flora (Quadro 1 • <span id="quadro1-taxon-count">49</span> Táxons)
-          </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
@@ -996,17 +996,17 @@
       <div id="galeria-videos" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 class="text-lg font-bold text-[#1B4332]">Vídeos 3D (Base RPAS-LiDAR 2023), Dossel &amp; Fauna do PNML II</h3>
-            <p class="text-xs text-slate-600">Renderizações cinemáticas em alta definição (data auditada 2023) e cenas de natureza nos bosques de mangue e restinga.</p>
+            <h3 class="text-lg font-bold text-[#1B4332]">Vídeos 3D de Sobrevoo (Base RPAS-LiDAR 2023) &amp; Expedição</h3>
+            <p class="text-xs text-slate-600">Renderizações cinemáticas em alta definição (data auditada 2023) e registro de campo nos bosques de mangue.</p>
           </div>
           <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-100 text-[#005F73]">MP4 H.264 • Streaming Rápido</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Vídeo 3D 1: Ortomosaico RPAS/LiDAR 2023 -->
           <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
             <div class="aspect-video bg-black">
-              <video loading="lazy" autoplay muted loop playsinline controls width="1280" height="720" preload="metadata" poster="media/videos/poster_orto_3d_2023.jpg" class="w-full h-full object-contain">
+              <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_orto_3d_2023.jpg" class="w-full h-full object-contain">
                 <source src="media/videos/Video_3D_PNML_II_2023_Ortomosaico_LiDAR_web.mp4" type="video/mp4" />
                 Seu navegador não suporta vídeo HTML5.
               </video>
@@ -1024,7 +1024,7 @@
           <!-- Vídeo 3D 2: Mapa Consolidado 4 Classes 2023 -->
           <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
             <div class="aspect-video bg-black">
-              <video loading="lazy" autoplay muted loop playsinline controls width="1280" height="720" preload="metadata" poster="media/videos/poster_4classes_3d_2023.jpg" class="w-full h-full object-contain">
+              <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_4classes_3d_2023.jpg" class="w-full h-full object-contain">
                 <source src="media/videos/Video_3D_PNML_II_2023_Mapa_4Classes_web.mp4" type="video/mp4" />
                 Seu navegador não suporta vídeo HTML5.
               </video>
@@ -1042,7 +1042,7 @@
           <!-- Vídeo 3: Expedição Manguezal & Fauna -->
           <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
             <div class="aspect-video bg-slate-900 flex items-center justify-center">
-              <video loading="lazy" controls width="1280" height="720" preload="metadata" playsinline poster="media/videos/poster_expedicao_manguezal.jpg" class="h-full max-h-full w-auto mx-auto">
+              <video controls preload="metadata" playsinline poster="media/videos/poster_expedicao_manguezal.jpg" class="h-full max-h-full w-auto mx-auto">
                 <source src="media/videos/Expedicao_Manguezal_Ave_web.mp4" type="video/mp4" />
                 Seu navegador não suporta vídeo HTML5.
               </video>
@@ -1054,60 +1054,6 @@
                 <p class="text-xs text-slate-600 mt-1">Registro direto da avifauna silvestre associada ao bosque de mangue-vermelho no cinturão perimetral de manguezal na Zona de Intangibilidade (ZI).</p>
               </div>
               <a href="media/videos/Expedicao_Manguezal_Ave_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe (4,76 MB)</a>
-            </div>
-          </article>
-
-          <!-- Vídeo 4: Guarás no Manguezal (Eudocimus ruber) -->
-          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
-            <div class="aspect-video bg-black">
-              <video loading="lazy" controls width="1280" height="720" preload="metadata" playsinline loop poster="media/videos/poster_guaras_manguezal.jpg" class="w-full h-full object-cover">
-                <source src="media/videos/PNML_II_Guaras_Manguezal_web.mp4" type="video/mp4" />
-                Seu navegador não suporta vídeo HTML5.
-              </video>
-            </div>
-            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-rose-100 text-rose-900">Fauna Ameaçada • EN-SC</span>
-                <h4 class="mt-1.5 text-sm font-bold text-slate-900">Guarás (Eudocimus ruber) no Manguezal Estuarino</h4>
-                <p class="text-xs text-slate-600 mt-1">Forrageamento de guarás nas margens lodosas entremarés junto às raízes-escoras do manguezal, espécie-bandeira do complexo da Baía da Babitonga.</p>
-              </div>
-              <a href="media/videos/PNML_II_Guaras_Manguezal_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe HD (1,17 MB)</a>
-            </div>
-          </article>
-
-          <!-- Vídeo 5: Dossel Clímax da Restinga Arbórea -->
-          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
-            <div class="aspect-video bg-black">
-              <video loading="lazy" controls width="1280" height="720" preload="metadata" playsinline loop poster="media/videos/poster_cenario_costeiro.jpg" class="w-full h-full object-cover">
-                <source src="media/videos/PNML_II_Cenario_Costeiro_web.mp4" type="video/mp4" />
-                Seu navegador não suporta vídeo HTML5.
-              </video>
-            </div>
-            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-[#1B4332]">Restinga Clímax • CONAMA 417</span>
-                <h4 class="mt-1.5 text-sm font-bold text-slate-900">Dossel Clímax da Restinga Arbórea &amp; Epifitismo</h4>
-                <p class="text-xs text-slate-600 mt-1">Perspectiva ascendente do fuste maduro, lianas e estrato epifítico denso sob o dossel fechado característico dos estágios Avançado e Primário.</p>
-              </div>
-              <a href="media/videos/PNML_II_Cenario_Costeiro_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe HD (2,47 MB)</a>
-            </div>
-          </article>
-
-          <!-- Vídeo 6: Fluxo de Maré entre Raízes do Manguezal -->
-          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
-            <div class="aspect-video bg-black">
-              <video loading="lazy" controls width="1280" height="720" preload="metadata" playsinline loop poster="media/videos/poster_raizes_manguezal.jpg" class="w-full h-full object-cover">
-                <source src="media/videos/PNML_II_Raizes_Manguezal_web.mp4" type="video/mp4" />
-                Seu navegador não suporta vídeo HTML5.
-              </video>
-            </div>
-            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-100 text-[#005F73]">Carbono Azul • 264,98 Mg C/ha</span>
-                <h4 class="mt-1.5 text-sm font-bold text-slate-900">Fluxo de Maré entre Rizóforos e Pneumatóforos</h4>
-                <p class="text-xs text-slate-600 mt-1">Circulação estuarina sob raízes-escoras e pneumatóforos do manguezal (MDT ≤ 0,80 m), berçário marinho e maior reservatório de Carbono Azul da ilha.</p>
-              </div>
-              <a href="media/videos/PNML_II_Raizes_Manguezal_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe HD (2,08 MB)</a>
             </div>
           </article>
         </div>
@@ -1633,8 +1579,12 @@
   <!-- ====================================================================== -->
   <!-- RODAPÉ INSTITUCIONAL ESTRUTURADO EM 4 COLUNAS                          -->
   <!-- ====================================================================== -->
-  <footer class="bg-[#0F241A] text-slate-300 border-t border-white/10 pb-20 sm:pb-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  <footer class="footer-ambient bg-[#0F241A] text-slate-300 border-t border-white/10 pb-20 sm:pb-16">
+    <video class="footer-ambient-video" autoplay muted loop playsinline preload="metadata" poster="media/videos/poster_flow_mare_canal.jpg" aria-hidden="true">
+      <source src="media/videos/Flow_Mare_Canal_web.mp4" type="video/mp4" />
+    </video>
+    <div class="footer-ambient-overlay" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Coluna 1: Identidade, Idioma & Licença -->
       <div class="space-y-3">
         <div class="flex items-center gap-3">
