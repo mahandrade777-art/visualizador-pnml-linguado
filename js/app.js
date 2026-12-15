@@ -1446,6 +1446,8 @@ document.addEventListener('DOMContentLoaded', () => {
     heroVid.play().catch(() => {});
   }
 
+  initHeroAmbientVideo();
+
   const lb = document.getElementById('media-lightbox');
   if (lb) {
     document.addEventListener('keydown', (e) => {
@@ -1455,3 +1457,135 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+/* ============================================================================
+ * VÍDEO AMBIENTE NO HERO (GUARÁS / DOSSEL / DRONE) + REDUCED MOTION (WCAG 2.2.2)
+ * ============================================================================ */
+const HERO_SCENES = {
+  guaras: {
+    type: 'video',
+    src: 'media/videos/PNML_II_Guaras_Manguezal_web.mp4',
+    poster: 'media/videos/poster_guaras_manguezal.jpg',
+    badgePt: 'Fauna Estuarina em Movimento • PNML II (176,27 ha)',
+    badgeEn: 'Living Estuarine Wildlife • PNML II (176.27 ha)',
+  },
+  dossel: {
+    type: 'video',
+    src: 'media/videos/PNML_II_Cenario_Costeiro_web.mp4',
+    poster: 'media/videos/poster_cenario_costeiro.jpg',
+    badgePt: 'Dossel Clímax da Restinga Arbórea • PNML II (176,27 ha)',
+    badgeEn: 'Climax Arboreal Restinga Canopy • PNML II (176.27 ha)',
+  },
+  drone: {
+    type: 'image',
+    badgePt: 'Vista Aérea Oficial • PNML II (176,27 ha)',
+    badgeEn: 'Official Aerial View • PNML II (176.27 ha)',
+  },
+};
+
+let currentHeroScene = 'guaras';
+let heroReducedMotion = false;
+
+function updateHeroToggleLabel() {
+  const btn = document.getElementById('hero-ambient-toggle');
+  const vid = document.getElementById('hero-ambient-video');
+  if (!btn || !vid) return;
+  const isEn = document.documentElement.lang === 'en-US';
+  if (currentHeroScene === 'drone') {
+    btn.hidden = true;
+    return;
+  }
+  btn.hidden = false;
+  btn.textContent = vid.paused
+    ? (isEn ? 'Play' : 'Reproduzir')
+    : (isEn ? 'Pause' : 'Pausar');
+}
+
+function setHeroScene(key) {
+  const cfg = HERO_SCENES[key] || HERO_SCENES.guaras;
+  currentHeroScene = key;
+
+  document.querySelectorAll('[data-hero-scene]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.heroScene === key);
+  });
+
+  const badge = document.getElementById('hero-scene-badge');
+  if (badge) {
+    const isEn = document.documentElement.lang === 'en-US';
+    badge.textContent = isEn ? cfg.badgeEn : cfg.badgePt;
+  }
+
+  const vid = document.getElementById('hero-ambient-video');
+  const srcEl = document.getElementById('hero-ambient-src');
+  if (!vid || !srcEl) return;
+
+  if (cfg.type === 'image') {
+    vid.pause();
+    vid.classList.add('is-hidden');
+    updateHeroToggleLabel();
+    return;
+  }
+
+  vid.classList.remove('is-hidden');
+  if (srcEl.getAttribute('src') !== cfg.src) {
+    vid.poster = cfg.poster;
+    srcEl.setAttribute('src', cfg.src);
+    vid.load();
+  }
+  vid.muted = true;
+  vid.loop = true;
+  if (!heroReducedMotion) {
+    vid.play().then(updateHeroToggleLabel).catch(updateHeroToggleLabel);
+  } else {
+    vid.pause();
+    updateHeroToggleLabel();
+  }
+}
+
+function toggleHeroAmbientPlayback() {
+  const vid = document.getElementById('hero-ambient-video');
+  if (!vid || currentHeroScene === 'drone') return;
+  if (vid.paused) {
+    vid.play().then(updateHeroToggleLabel).catch(updateHeroToggleLabel);
+  } else {
+    vid.pause();
+    updateHeroToggleLabel();
+  }
+}
+
+function initHeroAmbientVideo() {
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncReducedMotion(prefersReducedMotion) {
+    heroReducedMotion = prefersReducedMotion;
+    for (const video of document.querySelectorAll('video[autoplay]')) {
+      if (prefersReducedMotion) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+    }
+    updateHeroToggleLabel();
+  }
+  syncReducedMotion(reducedMotionQuery.matches);
+  reducedMotionQuery.addEventListener('change', (event) => {
+    syncReducedMotion(event.matches);
+  });
+
+  const vid = document.getElementById('hero-ambient-video');
+  if (vid) {
+    vid.addEventListener('play', updateHeroToggleLabel);
+    vid.addEventListener('pause', updateHeroToggleLabel);
+    if (!heroReducedMotion) {
+      vid.muted = true;
+      vid.loop = true;
+      vid.play().catch(() => {});
+    }
+  }
+  document.addEventListener('pnml:langchange', () => {
+    const cfg = HERO_SCENES[currentHeroScene];
+    const badge = document.getElementById('hero-scene-badge');
+    if (cfg && badge) {
+      badge.textContent = document.documentElement.lang === 'en-US' ? cfg.badgeEn : cfg.badgePt;
+    }
+    updateHeroToggleLabel();
+  });
+}

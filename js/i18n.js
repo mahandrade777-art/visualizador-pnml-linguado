@@ -629,6 +629,24 @@
     "Grupo Pró-Babitonga (GPB) ↗": "Grupo Pró-Babitonga (GPB) ↗",
     "Referencial & Contato": "Reference & Contact",
 
+    // ---- Vídeo ambiente no Hero e novos clipes (Guarás & Dossel) ----
+    "Cenas de fundo do painel de abertura": "Opening hero background scenes",
+    "Guarás": "Scarlet Ibises",
+    "Dossel": "Canopy",
+    "Pausar": "Pause",
+    "Reproduzir": "Play",
+    "Fauna Estuarina em Movimento • PNML II (176,27 ha)": "Living Estuarine Wildlife • PNML II (176.27 ha)",
+    "Vídeos 3D (Base RPAS-LiDAR 2023), Dossel & Fauna do PNML II": "3D Videos (2023 RPAS-LiDAR), Canopy & Wildlife of PNML II",
+    "Renderizações cinemáticas em alta definição (data auditada 2023) e cenas de natureza nos bosques de mangue e restinga.": "High-definition cinematic renderings (audited 2023 baseline) and nature scenes in the mangrove and restinga forests.",
+    "Fauna Ameaçada • EN-SC": "Threatened Wildlife • EN-SC",
+    "Guarás (Eudocimus ruber) no Manguezal Estuarino": "Scarlet Ibises (Eudocimus ruber) in the Estuarine Mangrove",
+    "Forrageamento de guarás nas margens lodosas entremarés junto às raízes-escoras do manguezal, espécie-bandeira do complexo da Baía da Babitonga.": "Scarlet ibises foraging on intertidal mudflats among mangrove prop roots, a flagship species of the Babitonga Bay complex.",
+    "⬇ Baixar Clipe HD (1,17 MB)": "⬇ Download HD Clip (1.17 MB)",
+    "Restinga Clímax • CONAMA 417": "Climax Restinga • CONAMA 417",
+    "Dossel Clímax da Restinga Arbórea & Epifitismo": "Climax Arboreal Restinga Canopy & Epiphytism",
+    "Perspectiva ascendente do fuste maduro, lianas e estrato epifítico denso sob o dossel fechado característico dos estágios Avançado e Primário.": "Upward view of a mature trunk, lianas, and dense epiphytic layer beneath the closed canopy typical of Advanced and Primary stages.",
+    "⬇ Baixar Clipe HD (2,47 MB)": "⬇ Download HD Clip (2.47 MB)",
+
     // ---- Álbum (JSON) ----
     "Acervo 360° / Fotolivro PNML II": "360° Collection / PNML II Photobook",
     "Acervo RPAS / PNML II (DJI)": "RPAS Collection / PNML II (DJI)",
