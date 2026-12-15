@@ -36,36 +36,115 @@ h1, h2, h3, .font-serif-title {
   font-family: 'Merriweather', Georgia, serif;
 }
 
-/* Cabeçalho institucional amplo com foto aérea panorâmica da Ilha do Linguado + gradiente Baía da Babitonga */
+/* Cabeçalho institucional com cena imersiva viva (Google Flow) + gradiente Baía da Babitonga */
 .hero-header {
   background:
-    linear-gradient(135deg, rgba(15, 42, 31, 0.64) 0%, rgba(27, 67, 50, 0.48) 50%, rgba(0, 74, 92, 0.64) 100%),
-    url('../assets/og_preview_pnml2.jpg') center 45% / cover no-repeat;
-  min-height: 210px;
-  display: flex;
-  align-items: center;
+    linear-gradient(135deg, rgba(27, 67, 50, 0.86) 0%, rgba(45, 106, 79, 0.80) 48%, rgba(0, 95, 115, 0.86) 100%),
+    url('../assets/og_preview_pnml2.jpg') center 42% / cover no-repeat;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
-@media (min-width: 640px) {
-  .hero-header {
-    min-height: 265px;
-  }
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.52;
+  filter: saturate(1.08) contrast(1.02);
 }
 
-.hero-header h1,
-.hero-header p {
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+.hero-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(15, 36, 26, 0.78) 0%, rgba(27, 67, 50, 0.58) 52%, rgba(0, 95, 115, 0.72) 100%);
+  pointer-events: none;
 }
 
 .hero-header::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: radial-gradient(circle at 85% 20%, rgba(233, 216, 166, 0.16), transparent 55%),
               radial-gradient(circle at 12% 85%, rgba(255, 255, 255, 0.08), transparent 45%);
   pointer-events: none;
+}
+
+/* Faixas e banners de seção com cena imersiva viva ao fundo */
+.ambient-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #132F23;
+}
+
+.ambient-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.ambient-banner-overlay-forest {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, rgba(15, 36, 26, 0.88) 0%, rgba(27, 67, 50, 0.72) 55%, rgba(15, 36, 26, 0.62) 100%);
+  pointer-events: none;
+}
+
+.ambient-banner-overlay-estuary {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, rgba(0, 62, 78, 0.88) 0%, rgba(0, 95, 115, 0.72) 55%, rgba(15, 36, 26, 0.70) 100%);
+  pointer-events: none;
+}
+
+.footer-ambient {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footer-ambient-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  filter: saturate(0.9);
+}
+
+.footer-ambient-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(15, 36, 26, 0.88) 0%, rgba(15, 36, 26, 0.94) 100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video,
+  .ambient-banner-video,
+  .footer-ambient-video {
+    display: none;
+  }
 }
 
 /* Selo claro para contraste máximo das logos IFC (texto preto) e SEMMAM */
@@ -977,71 +1056,6 @@ html[lang="en-US"] .i18n-en-only {
 .threat-en { background: #FFEDD5; color: #9A3412; border: 1px solid #FDBA74; }
 .threat-vu { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
 .threat-end { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
-
-/* Vídeo ambiente no Hero + controles acessíveis (WCAG 2.2.2) */
-.hero-ambient-video {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-ambient-video {
-    transition: opacity 0.35s ease-out;
-  }
-}
-
-.hero-ambient-video.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero-ambient-bar {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  z-index: 15;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 9999px;
-  background: rgba(15, 36, 26, 0.78);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.hero-scene-btn,
-.hero-pause-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.28rem 0.62rem;
-  border-radius: 9999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.hero-scene-btn:hover,
-.hero-pause-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-}
-
-.hero-scene-btn.active {
-  background: #E9D8A6;
-  color: #1B4332;
-}
-
-.hero-pause-btn {
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 0 9999px 9999px 0;
-  padding-left: 0.68rem;
-}
 
 @media (max-width: 768px) {
   .webgl-stage {
