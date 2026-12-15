@@ -201,6 +201,7 @@
       <nav class="on-this-page" aria-label="Navegação rápida desta aba">
         <span class="font-bold text-slate-500 uppercase tracking-wider text-[10.5px]">Nesta página:</span>
         <a href="#sec-kpis">Indicadores</a>
+        <a href="#sec-flow-videos">Vídeos Imersivos</a>
         <a href="#sec-graficos">Dinâmica 1957–2023</a>
         <a href="#sec-timeline">Linha do Tempo</a>
         <a href="#sec-comparador">Comparador</a>
@@ -259,6 +260,68 @@
           </p>
         </article>
       </div>
+
+      <!-- Destaque na Página Inicial: Vídeos Imersivos Google Flow -->
+      <section id="sec-flow-videos" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm" aria-label="Vídeos Imersivos do PNML II gerados no Google Flow">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1B4332]">
+              Google Flow • Animações Imersivas (1080p)
+            </span>
+            <h2 class="mt-1 text-lg sm:text-xl font-bold text-[#1B4332]">Imersão Visual nos Ambientes do PNML II</h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Cenas atmosféricas animadas no Google Flow para divulgação científica — do sub-bosque sombreado da Restinga Arbórea à franja de manguezal e marismas.
+            </p>
+          </div>
+          <button type="button" onclick="switchTab('modelo-3d', true); setTimeout(() => document.getElementById('galeria-videos')?.scrollIntoView({behavior:'smooth'}), 120);" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-[#1B4332] hover:border-[#1B4332] cursor-pointer">
+            🎬 Galeria Completa &amp; Downloads →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+            <div class="aspect-video bg-black">
+              <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_flow_dossel_brisa.jpg" class="w-full h-full object-cover">
+                <source src="media/videos/Flow_Dossel_Brisa_web.mp4" type="video/mp4" />
+                Seu navegador não suporta vídeo HTML5.
+              </video>
+            </div>
+            <div class="p-3">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-[#1B4332]">Restinga Arbórea • Google Flow</span>
+              <h3 class="mt-1 text-sm font-bold text-slate-900">Brisa no Sub-bosque da Restinga</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Samambaias, troncos musgosos e luz dourada sob o dossel fechado.</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+            <div class="aspect-video bg-black">
+              <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_flow_luz_floresta.jpg" class="w-full h-full object-cover">
+                <source src="media/videos/Flow_Luz_Floresta_web.mp4" type="video/mp4" />
+                Seu navegador não suporta vídeo HTML5.
+              </video>
+            </div>
+            <div class="p-3">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-100 text-[#005F73]">Interior Florestal • Google Flow</span>
+              <h3 class="mt-1 text-sm font-bold text-slate-900">Luz Filtrada, Bromélias e Folhedo</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Estrato sombreado da mata madura com epífitas e tapete de samambaias.</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+            <div class="aspect-video bg-black">
+              <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_flow_mare_canal.jpg" class="w-full h-full object-cover">
+                <source src="media/videos/Flow_Mare_Canal_web.mp4" type="video/mp4" />
+                Seu navegador não suporta vídeo HTML5.
+              </video>
+            </div>
+            <div class="p-3">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-100 text-[#005F73]">Orla Estuarina • Google Flow</span>
+              <h3 class="mt-1 text-sm font-bold text-slate-900">Maré, Marismas e Franja de Manguezal</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Reflexo da maré no sedimento lodoso, gramíneas de marisma e bosque de mangue.</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <!-- Resumo Quantitativo das 4 Macroclasses + Estágios Sucessionais CONAMA 417 -->
       <div id="sec-graficos" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -915,7 +978,7 @@
       </div>
 
       <!-- Galeria de Vídeos 3D (2023 corrigido) e Registro de Campo -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div id="galeria-videos" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h3 class="text-lg font-bold text-[#1B4332]">Vídeos 3D de Sobrevoo (Base RPAS-LiDAR 2023) &amp; Expedição</h3>
@@ -978,6 +1041,73 @@
               <a href="media/videos/Expedicao_Manguezal_Ave_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Clipe (4,76 MB)</a>
             </div>
           </article>
+        </div>
+
+        <!-- Bloco 2: Animações Imersivas Google Flow (Full HD 1080p) -->
+        <div class="mt-6 pt-6 border-t border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h4 class="text-base font-bold text-[#1B4332]">Cenas Imersivas — Google Flow (Divulgação Científica)</h4>
+              <p class="text-xs text-slate-600">Animações atmosféricas em Full HD (1920×1080) inspiradas nos ambientes da Restinga Arbórea, marismas e manguezal do PNML II.</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#1B4332]">Google Flow • 1080p Full HD</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Vídeo Flow 1: Brisa no Sub-bosque da Restinga -->
+            <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+              <div class="aspect-video bg-black">
+                <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_flow_dossel_brisa.jpg" class="w-full h-full object-cover">
+                  <source src="media/videos/Flow_Dossel_Brisa_web.mp4" type="video/mp4" />
+                  Seu navegador não suporta vídeo HTML5.
+                </video>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-[#1B4332]">Google Flow • Restinga Arbórea</span>
+                  <h4 class="mt-1.5 text-sm font-bold text-slate-900">Brisa no Sub-bosque da Restinga Arbórea</h4>
+                  <p class="text-xs text-slate-600 mt-1">Animação atmosférica retratando o movimento suave das samambaias, troncos musgosos e luz filtrada no interior da floresta (1080p).</p>
+                </div>
+                <a href="media/videos/Flow_Dossel_Brisa_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Vídeo Full HD (5,50 MB)</a>
+              </div>
+            </article>
+
+            <!-- Vídeo Flow 2: Luz Filtrada, Bromélias e Folhedo -->
+            <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+              <div class="aspect-video bg-black">
+                <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_flow_luz_floresta.jpg" class="w-full h-full object-cover">
+                  <source src="media/videos/Flow_Luz_Floresta_web.mp4" type="video/mp4" />
+                  Seu navegador não suporta vídeo HTML5.
+                </video>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-teal-100 text-[#005F73]">Google Flow • Interior Florestal</span>
+                  <h4 class="mt-1.5 text-sm font-bold text-slate-900">Luz Filtrada, Bromélias e Folhedo na Mata Madura</h4>
+                  <p class="text-xs text-slate-600 mt-1">Animação imersiva destacando os estratos do interior da Restinga Arbórea: solo com folhedo, samambaias e bromélias epífitas nos troncos (1080p).</p>
+                </div>
+                <a href="media/videos/Flow_Luz_Floresta_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Vídeo Full HD (8,10 MB)</a>
+              </div>
+            </article>
+
+            <!-- Vídeo Flow 3: Maré, Marismas e Franja de Manguezal -->
+            <article class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+              <div class="aspect-video bg-black">
+                <video autoplay muted loop playsinline controls preload="metadata" poster="media/videos/poster_flow_mare_canal.jpg" class="w-full h-full object-cover">
+                  <source src="media/videos/Flow_Mare_Canal_web.mp4" type="video/mp4" />
+                  Seu navegador não suporta vídeo HTML5.
+                </video>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="text-[10.5px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-100 text-[#005F73]">Google Flow • Orla Estuarina</span>
+                  <h4 class="mt-1.5 text-sm font-bold text-slate-900">Maré, Marismas e Franja de Manguezal</h4>
+                  <p class="text-xs text-slate-600 mt-1">Animação imersiva a partir de registro na orla do PNML II, evidenciando o reflexo da maré sobre o lodo, as gramíneas de marisma e o bosque de mangue (1080p).</p>
+                </div>
+                <a href="media/videos/Flow_Mare_Canal_web.mp4" download class="btn-secondary text-xs w-full">⬇ Baixar Vídeo Full HD (9,25 MB)</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
